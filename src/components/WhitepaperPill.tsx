@@ -49,9 +49,6 @@ export const WhitepaperPill = ({ onDismiss }: WhitepaperPillProps) => {
             <DialogTitle>{t("whitepaper.headline")}</DialogTitle>
           </DialogHeader>
           <WhitepaperSignupForm variant="modal" onSuccess={handleSuccess} />
-          <p className="text-sm text-muted-foreground mt-2">
-            {t("whitepaper.trust")}
-          </p>
         </DialogContent>
       </Dialog>
     </>

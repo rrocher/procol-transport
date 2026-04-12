@@ -6,7 +6,6 @@ import { StickyCtaBar } from "@/components/StickyCtaBar";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { DirtyDataSection } from "@/components/sections/DirtyDataSection";
 import { IntegrationsSection } from "@/components/sections/IntegrationsSection";
-import { ControlTowerSection } from "@/components/sections/ControlTowerSection";
 import { ManualTaskSection } from "@/components/sections/ManualTaskSection";
 import { DashboardSection } from "@/components/sections/DashboardSection";
 import { CalculatorSection } from "@/components/sections/CalculatorSection";
@@ -72,7 +71,6 @@ const Index = () => {
       <WhoIsProcolForSection />
       <CaseStudiesSection />
       <WhitepaperSection />
-      <ControlTowerSection />
       <ManualTaskSection />
       <IntegrationsSection />
       <FaqSection />

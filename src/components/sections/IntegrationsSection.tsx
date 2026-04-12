@@ -1,6 +1,9 @@
 import { useLanguage } from "@/contexts/LanguageContext";
+import { CALENDLY_URL } from "@/lib/constants";
 import { motion } from "framer-motion";
-import { Truck, Cpu, Database, ArrowRight } from "lucide-react";
+import { ArrowRight, Cpu, Database, Truck } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
 
 const logos = [
   { name: "TruckMate", subtitle: "McLeod" },
@@ -94,10 +97,28 @@ export const IntegrationsSection = () => {
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.3 }}
           viewport={{ once: true }}
-          className="text-center text-muted-foreground max-w-2xl mx-auto"
+          className="text-center text-muted-foreground max-w-2xl mx-auto mb-8"
         >
-          {t('integrations.tagline')}
+          {t("integrations.tagline")}
         </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.15 }}
+          viewport={{ once: true }}
+          className="flex justify-center"
+        >
+          <Button
+            type="button"
+            size="lg"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold glow-on-hover"
+            onClick={() => window.open(CALENDLY_URL, "_blank")}
+          >
+            {t("integrations.cta")}
+            <ArrowRight className="ml-2 h-5 w-5" />
+          </Button>
+        </motion.div>
       </div>
     </section>
   );

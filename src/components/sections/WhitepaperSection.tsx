@@ -56,9 +56,6 @@ export const WhitepaperSection = () => {
             className="bg-card border border-border rounded-xl p-6 md:p-8 shadow-sm"
           >
             <WhitepaperSignupForm variant="inline" />
-            <p className="mt-4 text-sm text-muted-foreground">
-              {t("whitepaper.trust")}
-            </p>
           </motion.div>
         </motion.div>
       </div>

@@ -158,8 +158,8 @@ export const CalculatorSection = () => {
                 <p className="text-sm text-muted-foreground mb-3">
                   {t('calculator.result.suffix')}
                 </p>
-                <p className="text-sm font-medium text-foreground">
-                  {t('calculator.resultCta')}
+                <p className="text-sm font-bold text-foreground">
+                  {t("calculator.resultBold")}
                 </p>
               </div>
 

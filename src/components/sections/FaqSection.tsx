@@ -7,7 +7,7 @@ import {
 import { useLanguage } from "@/contexts/LanguageContext";
 import { motion } from "framer-motion";
 
-const FAQ_IDS = [1, 2, 3, 4, 5, 6] as const;
+const FAQ_IDS = [1, 2, 3, 4, 5, 6, 7] as const;
 
 export const FaqSection = () => {
   const { t } = useLanguage();

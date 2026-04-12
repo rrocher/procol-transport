@@ -20,7 +20,7 @@ export const HeroSection = () => {
   const sampleTotal = language === "fr" ? "42,58 $" : "CA$42.58";
 
   return (
-    <section className="min-h-screen flex items-center bg-background pt-16 pb-20 relative overflow-hidden">
+    <section id="home" className="min-h-screen flex items-center bg-background pt-16 pb-20 relative overflow-hidden">
       <div className="absolute inset-0 bg-[linear-gradient(to_bottom_right,var(--background),hsl(var(--primary)/0.03))] pointer-events-none" aria-hidden />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,hsl(var(--primary)/0.06),transparent)] pointer-events-none" aria-hidden />
       <div className="container mx-auto px-4 relative z-10">
@@ -31,27 +31,26 @@ export const HeroSection = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
           >
-            {/* Tagline: smart document management — creative pill + split line */}
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.1 }}
+              transition={{ duration: 0.4, delay: 0.05 }}
               className="mb-5"
             >
-              <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-primary/20 bg-primary/5 px-4 py-2.5 text-sm shadow-sm max-w-xl">
-                <Sparkles className="h-4 w-4 text-primary shrink-0" aria-hidden />
+              <div className="inline-flex max-w-xl flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-primary/20 bg-primary/5 px-4 py-2.5 text-sm shadow-sm">
+                <Sparkles className="h-4 w-4 shrink-0 text-primary" aria-hidden />
                 <span className="font-semibold text-primary">{t("hero.taglineLead")}</span>
-                <span className="text-muted-foreground font-normal">{t("hero.taglineRest")}</span>
+                <span className="font-normal text-muted-foreground">{t("hero.taglineRest")}</span>
               </div>
             </motion.div>
 
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.1] mb-6">
-              {t("hero.headline1")}
-              <br />
-              <span className="text-primary">{t("hero.headline2")}</span>
+            <h1
+              id="hero-heading"
+              className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.1] mb-6 max-w-xl text-balance"
+            >
+              {t("hero.headline")}
             </h1>
-
-            <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
+            <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed text-pretty">
               {t("hero.subheadline")}
             </p>
 

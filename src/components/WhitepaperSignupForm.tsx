@@ -83,6 +83,7 @@ export const WhitepaperSignupForm = ({
         }}
         className="space-y-4"
       >
+        <p className="text-sm text-muted-foreground">{t("whitepaper.emailHint")}</p>
         {hasFormAction && (
           <>
             {!isMailchimp && (
@@ -130,6 +131,7 @@ export const WhitepaperSignupForm = ({
             >
               {t("whitepaper.cta")}
             </Button>
+            <p className="text-sm text-muted-foreground">{t("whitepaper.trust")}</p>
           </>
         )}
         {!hasFormAction && (
@@ -160,6 +162,7 @@ export const WhitepaperSignupForm = ({
             >
               {t("whitepaper.cta")}
             </Button>
+            <p className="text-sm text-muted-foreground">{t("whitepaper.trust")}</p>
           </>
         )}
       </form>

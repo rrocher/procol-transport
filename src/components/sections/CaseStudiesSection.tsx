@@ -40,30 +40,24 @@ export const CaseStudiesSection = () => {
               viewport={{ once: true }}
               className="rounded-xl border border-border bg-card p-6 flex flex-col shadow-sm"
             >
-              <div className="space-y-4 flex-1 text-sm">
+              <div className="space-y-4 flex-1 text-sm text-muted-foreground leading-relaxed">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-1">
                     {t("cases.labelSituation")}
                   </p>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {t(`cases.study${n}.situation`)}
-                  </p>
+                  <p>{t(`cases.study${n}.situation`)}</p>
                 </div>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-1">
                     {t("cases.labelComplication")}
                   </p>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {t(`cases.study${n}.complication`)}
-                  </p>
+                  <p>{t(`cases.study${n}.complication`)}</p>
                 </div>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-1">
                     {t("cases.labelResolution")}
                   </p>
-                  <p className="text-foreground leading-relaxed font-medium">
-                    {t(`cases.study${n}.resolution`)}
-                  </p>
+                  <p>{t(`cases.study${n}.resolution`)}</p>
                 </div>
               </div>
               <Button

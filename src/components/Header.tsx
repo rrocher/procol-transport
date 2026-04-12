@@ -19,8 +19,8 @@ const scrollTo = (id: string) => {
 
 const navLinks = [
   { hash: "dirty-data", key: "nav.dirtydata" as const },
+  { hash: "manual-tasks", key: "nav.manual" as const },
   { hash: "integrations", key: "nav.integrations" as const },
-  { hash: "features", key: "nav.controltower" as const },
   { hash: "dashboard", key: "nav.dashboard" as const },
   { hash: "calculator", key: "nav.calculator" as const },
 ] as const;

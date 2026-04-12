@@ -11,9 +11,13 @@ interface LanguageContextType {
 const translations: Record<Language, Record<string, string>> = {
   en: {
     // Hero
-    'hero.headline1': 'Eliminate manual document management tasks.',
-    'hero.headline2': 'Automate the transition from delivery to invoicing in 24 hours.',
-    'hero.subheadline': 'No more incomplete delivery files: our AI organizes and validates your documents and unblocks your invoicing.',
+    'hero.taglineLead': 'Smart document management',
+    'hero.taglineRest': 'for the transport and distribution industries.',
+    'hero.headline': 'Turn completed deliveries into invoices automatically',
+    'hero.subheadline': 'Procol captures PODs from email, your TMS, paper, portals, and more—so you bill faster with less manual work between delivery and payment.',
+    'hero.proof1': '95% of invoices auto-cleared',
+    'hero.proof2': 'Go from delivery to invoice in hours, not days',
+    'hero.proof3': 'Works with your existing tools',
     'hero.cta.primary': 'Get your free audit',
     'hero.cta.secondary': 'See how it works',
     'hero.avant': 'Before',
@@ -26,28 +30,42 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.invoiceAddr': 'Address',
     'hero.invoiceEmitter': 'Sender',
     'hero.invoiceSigned': 'Received/Signed by',
-    'hero.taglineLead': 'Smart document management',
-    'hero.taglineRest': 'for the transport and distribution industries.',
-    'hero.proof1': '95% of invoices auto-cleared',
-    'hero.proof2': '24h from delivery to invoice',
-    'hero.proof3': 'Works with your existing tools',
     // Dirty Data Section
-    'dirtydata.headline': 'We read what others cannot.',
+    'dirtydata.headline': 'How Procol handles your documents',
     'dirtydata.subtext': 'Generic OCR fails on logistics documents. Procol is trained on millions of "messy" LTL manifests.',
+    'dirtydata.step1.title': 'Capture from anywhere',
+    'dirtydata.step1.body': 'Ingest PODs from email inboxes, TMS workflows, partner portals, EDI, mobile uploads, or scans—one pipeline, no chasing every attachment by hand.',
+    'dirtydata.step2.title': 'Extract and validate data',
+    'dirtydata.step2.body': 'We read your documents and check that everything is complete and correct.',
+    'dirtydata.step3.title': 'Send to your systems automatically',
+    'dirtydata.step3.body': 'Clean data and documents are sent to your TMS, ERP, or customers.',
     'dirtydata.before': 'Before: Unreadable manifest',
     'dirtydata.after': 'After: Data extracted',
     'dirtydata.extractedBadge': 'Data extracted — ready for TruckMate/TMW',
-    'dirtydata.cta': 'Book a live demo',
+    'dirtydata.cta': 'Automate your POD workflow',
     'dirtydata.dragHint': 'Drag to compare',
     'dirtydata.invoiceSoldTo': 'Sold to',
     'dirtydata.invoiceDeliveredTo': 'Delivered to',
     'dirtydata.invoiceOrder': 'Order',
 
+    // Multi-source capture diagram
+    'multiSource.title': 'Multi-channel capture',
+    'multiSource.subtitle': 'PODs and delivery proof from every channel you already use',
+    'multiSource.email': 'Email',
+    'multiSource.tms': 'TMS',
+    'multiSource.portal': 'Portals',
+    'multiSource.edi': 'EDI',
+    'multiSource.mobile': 'Driver apps',
+    'multiSource.scan': 'Scans & photos',
+    'multiSource.hub': 'Procol',
+    'multiSource.hubTagline': 'One pipeline for every source',
+    'multiSource.output': 'TMS · ERP · Billing',
+
     // Stats bar
     'stats.invoicesCleared': '95%',
     'stats.invoicesClearedLabel': 'invoices auto-cleared',
-    'stats.toInvoice': '24h',
-    'stats.toInvoiceLabel': 'to invoice',
+    'stats.toInvoice': 'Hours',
+    'stats.toInvoiceLabel': 'delivery to invoice',
     'stats.unlocked': '$2M+',
     'stats.unlockedLabel': 'unlocked for carriers',
     'stats.podsDigitized': '1M+',
@@ -55,7 +73,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     'socialProof.headline': 'Trusted by teams across transport and distribution',
 
-    'whoFor.headline': 'Who is Procol for?',
+    'whoFor.headline': 'Built for teams that can\'t invoice without PODs',
     'whoFor.subtext': 'Built for operations and finance leaders who need clean proof of delivery and faster billing.',
     'whoFor.card1.title': 'LTL and truckload carriers',
     'whoFor.card1.b1': 'High volume of BOLs, PODs, and delivery receipts',
@@ -67,8 +85,8 @@ const translations: Record<Language, Record<string, string>> = {
     'whoFor.card3.b1': 'Tired of manual reconciliation and missing scans',
     'whoFor.card3.b2': 'Want exceptions only—not every line reviewed by hand',
 
-    'cases.headline': 'From paper chaos to cleared invoices',
-    'cases.subtext': 'Real patterns we see with carriers and distributors—get the full stories in our whitepaper.',
+    'cases.headline': 'From delayed invoices to same-day billing',
+    'cases.subtext': 'Some real situations we see every day.',
     'cases.labelSituation': 'Situation',
     'cases.labelComplication': 'Complication',
     'cases.labelResolution': 'Resolution',
@@ -96,6 +114,8 @@ const translations: Record<Language, Record<string, string>> = {
     'faq.a5': 'We follow industry-standard security practices. We can discuss retention, regions, and compliance requirements during onboarding.',
     'faq.q6': 'What languages do you support?',
     'faq.a6': 'Our team and product support English and French for North American operations.',
+    'faq.q7': 'Can Procol capture PODs that arrive in different places?',
+    'faq.a7': 'Yes. We ingest proofs of delivery from email, TMS exports and workflows, customer portals, EDI, driver apps, and scans—so billing does not depend on a single inbox or system.',
 
     // Common labels
     'common.line': 'Line',
@@ -105,29 +125,23 @@ const translations: Record<Language, Record<string, string>> = {
     // Integrations
     'integrations.headline': 'We overlay your existing software. We don\'t replace it.',
     'integrations.tagline': 'Bi-directional sync. We can develop integration layers with all ERPs and third-party transport and billing software.',
+    'integrations.cta': 'Automate your POD workflow',
     'integrations.driver': 'Transport systems',
     'integrations.logic': 'Procol Logic',
     'integrations.erp': 'Your ERP',
 
-    // Features
-    'features.headline': 'The Control Tower',
-    'features.exception.title': 'Don\'t review everything.',
-    'features.exception.copy': 'Your team only sees the 5% of invoices that don\'t match. We automatically clear the other 95%.',
-    'features.diff.title': 'Instant verification.',
-    'features.diff.copy': 'Side-by-side view. Click a data field to zoom instantly to the proof on the document.',
-    'features.quickpay.title': 'Sub-contractor payouts.',
-    'features.quickpay.copy': 'Pay sub-contractors faster when documents are validated sooner. Reduce turnover and demand cleaner data.',
-
     // Manual task reduction
     'manual.headline': 'Less manual work, more impact.',
     'manual.subtext': 'Automation doesn’t replace your team — it frees them to focus on what matters.',
-    'manual.benefit1': 'Stop chasing missing PODs and reconciling by hand; our AI matches and validates documents for you.',
+    'manual.benefit1': 'Whether PODs arrive by email, TMS, or another channel, our AI pulls them into one flow and matches and validates them for you.',
     'manual.benefit2': 'Your staff only handles the few exceptions that need human judgment, not the 95% that clear automatically.',
     'manual.benefit3': 'Faster invoicing means faster payment and less time spent on administrative back-and-forth.',
+    'manual.ctaLead': 'Ready to capture PODs from every channel you already use?',
+    'manual.cta': 'Automate your POD workflow',
 
     // Dashboard
     'dashboard.headline': 'See your cash flow in real time',
-    'dashboard.subtext': 'Monitor blocked revenue, resolve exceptions instantly, and keep your billing on track.',
+    'dashboard.subtext': 'See exactly what\'s missing, fix it fast, and keep cash moving.',
     'dashboard.imageAlt': 'Procol dashboard showing cash flow monitoring and exception handling',
 
     // CTAs
@@ -136,33 +150,33 @@ const translations: Record<Language, Record<string, string>> = {
     'cta.contact': 'Contact us',
     'cta.riskReversal': '15-minute intro call. No commitment.',
     'dashboard.cta.secondary': 'Estimate your ROI',
-    'sticky.copy': 'See how much revenue you could unblock.',
+    'sticky.copy': 'See how much cash is stuck behind your documents.',
     'calculator.trustLine': '15-minute intro call. No commitment.',
     'footer.ctaTitle': 'See what Procol can unlock in your workflow.',
     'footer.ctaLine': 'Book a short call to review your current process.',
 
     // Calculator
-    'calculator.headline': 'How much revenue is paperwork blocking?',
-    'calculator.subtext': 'Estimate the working capital you could unlock, then book a short audit review.',
+    'calculator.headline': 'How much cash is stuck in your process?',
+    'calculator.subtext': 'Every day you wait on documents, you wait to get paid. Estimate what you could unlock.',
     'calculator.revenue': 'Annual revenue',
     'calculator.dso': 'Current days sales outstanding',
     'calculator.subcontractor': '% of sub-contractor freight',
-    'calculator.result': 'Estimated working capital unlocked',
-    'calculator.result.suffix': 'in working capital immediately.',
-    'calculator.cta': 'Book your free audit',
-    'calculator.resultCta': 'Review this estimate with a Procol specialist.',
+    'calculator.result': 'Cash you could unlock right now',
+    'calculator.result.suffix': 'Available just by fixing your document workflow',
+    'calculator.resultBold': 'We\'ll show you exactly where this is stuck in your process',
+    'calculator.cta': 'Find where your cash is stuck today',
 
     // Footer
     'footer.driver': 'Transport workflow',
     'footer.login': 'Client access',
     'footer.privacy': 'Privacy',
-    'footer.copyright': '© 2025 Procol Transport Inc.',
+    'footer.copyright': '© 2026 Procol Transport Inc.',
     'footer.address': 'Montreal, QC',
 
     // Nav
-    'nav.dirtydata': 'Dirty Data',
+    'nav.dirtydata': 'How it works',
     'nav.integrations': 'Integrations',
-    'nav.controltower': 'Control Tower',
+    'nav.manual': 'Less manual work',
     'nav.dashboard': 'Dashboard',
     'nav.calculator': 'Calculator',
     'nav.about': 'About',
@@ -200,8 +214,9 @@ const translations: Record<Language, Record<string, string>> = {
     'whitepaper.bullet2': 'How AI-trained extraction speeds up delivery-to-invoice',
     'whitepaper.bullet3': 'Practical steps to reduce manual back-office work',
     'whitepaper.cta': 'Send me the whitepaper',
+    'whitepaper.emailHint': 'Enter your email to get the guide instantly',
     'whitepaper.emailPlaceholder': 'you@company.com',
-    'whitepaper.trust': 'We\'ll only send you this guide and occasional product updates.',
+    'whitepaper.trust': 'We\'ll only send you this guide',
     'whitepaper.pill': 'Get the whitepaper',
 
     // Thank-you page
@@ -221,9 +236,13 @@ const translations: Record<Language, Record<string, string>> = {
   },
   fr: {
     // Hero
-    'hero.headline1': 'Éliminez les tâches manuelles de gestion de documents.',
-    'hero.headline2': 'Automatisez le passage de la livraison à la facturation en 24h.',
-    'hero.subheadline': 'Fini les dossiers de livraison incomplets : notre IA range et valide vos documents et débloque votre facturation.',
+    'hero.taglineLead': 'Gestion intelligente des documents',
+    'hero.taglineRest': 'pour les industries du transport et de la distribution.',
+    'hero.headline': 'Transformez les livraisons complétées en factures automatiquement',
+    'hero.subheadline': 'Procol capte les POD depuis le courriel, le TMS, le papier, les portails et ailleurs—pour facturer plus vite avec moins de travail manuel entre la livraison et le paiement.',
+    'hero.proof1': '95 % des factures validées automatiquement',
+    'hero.proof2': 'De la livraison à la facture en heures, pas en jours',
+    'hero.proof3': 'Fonctionne avec vos outils existants',
     'hero.cta.primary': 'Obtenez votre audit gratuit',
     'hero.cta.secondary': 'Voir comment ça marche',
     'hero.avant': 'Avant',
@@ -236,37 +255,51 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.invoiceAddr': 'Adresse',
     'hero.invoiceEmitter': 'Émetteur',
     'hero.invoiceSigned': 'Reçu/Signé par',
-    'hero.taglineLead': 'Gestion intelligente des documents',
-    'hero.taglineRest': 'pour les industries du transport et de la distribution.',
-    'hero.proof1': '95 % des factures validées automatiquement',
-    'hero.proof2': '24 h entre la livraison et la facturation',
-    'hero.proof3': 'Fonctionne avec vos outils existants',
     // Nav
-    'nav.dirtydata': 'Données floues',
+    'nav.dirtydata': 'Comment ça marche',
     'nav.integrations': 'Intégrations',
-    'nav.controltower': 'Tour de contrôle',
+    'nav.manual': 'Moins de manuel',
     'nav.dashboard': 'Tableau de bord',
     'nav.calculator': 'Calculateur',
     'nav.about': 'À propos',
     'nav.menu': 'Menu',
     
     // Dirty Data Section
-    'dirtydata.headline': 'Nous lisons ce que les autres ne peuvent pas.',
+    'dirtydata.headline': 'Comment Procol traite vos documents',
     'dirtydata.subtext': 'L\'OCR générique échoue sur les documents logistiques. Procol est entraîné sur des millions de manifestes LTL "désordonnés".',
+    'dirtydata.step1.title': 'Capturer partout',
+    'dirtydata.step1.body': 'Intégrez les POD depuis la boîte courriel, les flux TMS, les portails partenaires, l’EDI, les envois mobiles ou les numérisations—un seul pipeline, sans courir après chaque pièce jointe à la main.',
+    'dirtydata.step2.title': 'Extraction et validation des données',
+    'dirtydata.step2.body': 'Nous lisons vos documents et vérifions que tout est complet et exact.',
+    'dirtydata.step3.title': 'Envoi automatique vers vos systèmes',
+    'dirtydata.step3.body': 'Des données et documents propres sont acheminés vers votre TMS, ERP ou vos clients.',
     'dirtydata.before': 'Avant: Manifeste illisible',
     'dirtydata.after': 'Après: Données extraites',
     'dirtydata.extractedBadge': 'Données extraites — prêtes pour TruckMate/TMW',
-    'dirtydata.cta': 'Réserver une démo en direct',
+    'dirtydata.cta': 'Automatisez votre flux de POD',
     'dirtydata.dragHint': 'Glissez pour comparer',
     'dirtydata.invoiceSoldTo': 'Vendu à',
     'dirtydata.invoiceDeliveredTo': 'Livré à',
     'dirtydata.invoiceOrder': 'Commande',
 
+    // Multi-source capture diagram
+    'multiSource.title': 'Capture multi-canal',
+    'multiSource.subtitle': 'POD et preuves de livraison depuis chaque canal que vous utilisez déjà',
+    'multiSource.email': 'Courriel',
+    'multiSource.tms': 'TMS',
+    'multiSource.portal': 'Portails',
+    'multiSource.edi': 'EDI',
+    'multiSource.mobile': 'Apps chauffeur',
+    'multiSource.scan': 'Numérisations & photos',
+    'multiSource.hub': 'Procol',
+    'multiSource.hubTagline': 'Un pipeline pour toutes les sources',
+    'multiSource.output': 'TMS · ERP · Facturation',
+
     // Stats bar
     'stats.invoicesCleared': '95 %',
     'stats.invoicesClearedLabel': 'factures validées auto',
-    'stats.toInvoice': '24 h',
-    'stats.toInvoiceLabel': 'pour facturer',
+    'stats.toInvoice': 'Heures',
+    'stats.toInvoiceLabel': 'livraison à facture',
     'stats.unlocked': '2 M$+',
     'stats.unlockedLabel': 'débloqués pour les transporteurs',
     'stats.podsDigitized': '1 M+',
@@ -274,7 +307,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     'socialProof.headline': 'Une solution adoptée par des équipes du transport et de la distribution',
 
-    'whoFor.headline': 'À qui s’adresse Procol ?',
+    'whoFor.headline': 'Conçu pour les équipes qui ne peuvent pas facturer sans POD',
     'whoFor.subtext': 'Pour les opérations et la finance qui ont besoin de preuves de livraison fiables et d’une facturation plus rapide.',
     'whoFor.card1.title': 'Transporteurs LTL et longue distance',
     'whoFor.card1.b1': 'Grand volume de connaissements, POD et bons de livraison',
@@ -286,8 +319,8 @@ const translations: Record<Language, Record<string, string>> = {
     'whoFor.card3.b1': 'Fatigués de la réconciliation manuelle et des numérisations manquantes',
     'whoFor.card3.b2': 'Veulent traiter les exceptions seulement, pas chaque ligne à la main',
 
-    'cases.headline': 'Du papier chaotique aux factures débloquées',
-    'cases.subtext': 'Des schémas récurrents chez transporteurs et distributeurs — les histoires complètes dans notre livre blanc.',
+    'cases.headline': 'Des factures retardées à la facturation le jour même',
+    'cases.subtext': 'Quelques situations réelles que nous voyons au quotidien.',
     'cases.labelSituation': 'Situation',
     'cases.labelComplication': 'Complication',
     'cases.labelResolution': 'Résolution',
@@ -315,6 +348,8 @@ const translations: Record<Language, Record<string, string>> = {
     'faq.a5': 'Nous suivons les pratiques de sécurité courantes. Rétention, régions et conformité se discutent en onboarding.',
     'faq.q6': 'Quelles langues sont prises en charge ?',
     'faq.a6': 'Équipe et produit en anglais et français pour les opérations en Amérique du Nord.',
+    'faq.q7': 'Procol peut-il capter des POD qui arrivent à des endroits différents?',
+    'faq.a7': 'Oui. Nous intégrons les preuves de livraison depuis le courriel, les exports et flux TMS, les portails clients, l’EDI, les applications chauffeur et les numérisations—la facturation ne repose plus sur une seule boîte de réception ni un seul système.',
 
     // Common labels
     'common.line': 'Ligne',
@@ -324,29 +359,23 @@ const translations: Record<Language, Record<string, string>> = {
     // Integrations
     'integrations.headline': 'Nous nous superposons à vos logiciels existants. Nous ne les remplaçons pas.',
     'integrations.tagline': 'Synchronisation bidirectionnelle. Nous pouvons développer des couches d\'intégration avec tous les ERP et les logiciels de transport et de facturation tierces.',
+    'integrations.cta': 'Automatisez votre flux de POD',
     'integrations.driver': 'Outils transport',
     'integrations.logic': 'Logique Procol',
     'integrations.erp': 'Votre ERP',
-    
-    // Features
-    'features.headline': 'La Tour de Contrôle',
-    'features.exception.title': 'Ne révisez pas tout.',
-    'features.exception.copy': 'Votre équipe ne voit que les 5% de factures qui ne correspondent pas. Nous validons automatiquement les 95% restants.',
-    'features.diff.title': 'Vérification instantanée.',
-    'features.diff.copy': 'Vue côte à côte. Cliquez sur un champ de données pour zoomer instantanément sur la preuve papier.',
-    'features.quickpay.title': 'Paiements sous-traitants.',
-    'features.quickpay.copy': 'Payez vos sous-traitants plus vite lorsque les documents sont validés plus tôt. Réduisez le roulement et exigez des données plus propres.',
 
     // Manual task reduction
     'manual.headline': 'Moins de travail manuel, plus d\'impact.',
     'manual.subtext': 'L\'automatisation ne remplace pas votre équipe — elle la libère pour se concentrer sur l\'essentiel.',
-    'manual.benefit1': 'Fini la chasse aux preuves de livraison manquantes et la réconciliation à la main : notre IA fait la correspondance et valide les documents pour vous.',
+    'manual.benefit1': 'Que les POD arrivent par courriel, TMS ou autre canal, notre IA les regroupe dans un même flux et en fait la correspondance et la validation pour vous.',
     'manual.benefit2': 'Votre personnel ne traite que les quelques exceptions qui demandent un jugement humain, pas les 95 % qui passent automatiquement.',
     'manual.benefit3': 'Facturer plus vite, c’est être payé plus vite et passer moins de temps en administration.',
+    'manual.ctaLead': 'Prêt à capter les POD sur tous les canaux que vous utilisez déjà?',
+    'manual.cta': 'Automatisez votre flux de POD',
 
     // Dashboard
     'dashboard.headline': 'Visualisez votre trésorerie en temps réel',
-    'dashboard.subtext': 'Surveillez les revenus bloqués, résolvez les exceptions instantanément et gardez votre facturation sur les rails.',
+    'dashboard.subtext': 'Voyez exactement ce qui manque, corrigez vite et gardez la trésorerie en mouvement.',
     'dashboard.imageAlt': 'Tableau de bord Procol montrant le suivi de trésorerie et la gestion des exceptions',
     
     // CTAs
@@ -355,27 +384,27 @@ const translations: Record<Language, Record<string, string>> = {
     'cta.contact': 'Nous contacter',
     'cta.riskReversal': 'Appel exploratoire de 15 min. Sans engagement.',
     'dashboard.cta.secondary': 'Estimer votre ROI',
-    'sticky.copy': 'Voyez combien de revenus vous pourriez débloquer.',
+    'sticky.copy': 'Voyez combien de trésorerie est bloquée derrière vos documents.',
     'calculator.trustLine': 'Appel exploratoire de 15 min. Sans engagement.',
     'footer.ctaTitle': 'Voyez ce que Procol peut débloquer dans votre processus.',
     'footer.ctaLine': 'Réservez un court appel pour revoir votre fonctionnement actuel.',
 
     // Calculator
-    'calculator.headline': 'Combien de revenus votre paperasse bloque-t-elle?',
-    'calculator.subtext': 'Estimez les fonds de roulement que vous pourriez débloquer, puis réservez une courte révision avec notre équipe.',
+    'calculator.headline': 'Combien de trésorerie est bloquée dans votre processus?',
+    'calculator.subtext': 'Chaque jour où vous attendez des documents, vous attendez d\'être payé. Estimez ce que vous pourriez débloquer.',
     'calculator.revenue': 'Revenus annuels',
     'calculator.dso': 'Jours de ventes en souffrance actuels',
     'calculator.subcontractor': '% de fret sous-traitant',
-    'calculator.result': 'Fonds de roulement estimés débloqués',
-    'calculator.result.suffix': 'en fonds de roulement immédiatement.',
-    'calculator.cta': 'Réserver votre audit gratuit',
-    'calculator.resultCta': 'Révisez cette estimation avec un spécialiste Procol.',
+    'calculator.result': 'Trésorerie que vous pourriez débloquer dès maintenant',
+    'calculator.result.suffix': 'Disponible rien qu\'en corrigeant votre flux documentaire',
+    'calculator.resultBold': 'Nous vous montrerons exactement où cela bloque dans votre processus',
+    'calculator.cta': 'Trouvez où votre trésorerie est bloquée aujourd\'hui',
 
     // Footer
     'footer.driver': 'Flux transport',
     'footer.login': 'Accès client',
     'footer.privacy': 'Confidentialité',
-    'footer.copyright': '© 2025 Procol Transport Inc.',
+    'footer.copyright': '© 2026 Procol Transport Inc.',
     'footer.address': 'Montréal, QC',
 
     // About page
@@ -411,8 +440,9 @@ const translations: Record<Language, Record<string, string>> = {
     'whitepaper.bullet2': 'Comment l\'extraction entraînée par l\'IA accélère livraison–facturation',
     'whitepaper.bullet3': 'Pistes concrètes pour réduire le travail administratif manuel',
     'whitepaper.cta': 'Envoyez-moi le livre blanc',
+    'whitepaper.emailHint': 'Entrez votre courriel pour recevoir le guide instantanément',
     'whitepaper.emailPlaceholder': 'vous@entreprise.com',
-    'whitepaper.trust': 'Nous ne vous enverrons que ce guide et occasionnellement des nouvelles produit.',
+    'whitepaper.trust': 'Nous ne vous enverrons que ce guide',
     'whitepaper.pill': 'Obtenir le livre blanc',
 
     // Thank-you page

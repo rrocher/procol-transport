@@ -37,7 +37,7 @@ export const StickyCtaBar = () => {
   if (!visible) return null;
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-40 bg-background/95 backdrop-blur border-b border-border/50 shadow-sm animate-in slide-in-from-top duration-200">
+    <div className="fixed top-14 left-0 right-0 z-40 bg-background/95 backdrop-blur border-b border-border/50 shadow-sm animate-in slide-in-from-top duration-200 md:top-16">
       <div className="container mx-auto px-4 h-14 flex items-center justify-between gap-4">
         <p className="text-sm font-medium text-foreground truncate">
           {t("sticky.copy")}
