@@ -10,7 +10,11 @@ import { ControlTowerSection } from "@/components/sections/ControlTowerSection";
 import { ManualTaskSection } from "@/components/sections/ManualTaskSection";
 import { DashboardSection } from "@/components/sections/DashboardSection";
 import { CalculatorSection } from "@/components/sections/CalculatorSection";
+import { SocialProofSection } from "@/components/sections/SocialProofSection";
+import { WhoIsProcolForSection } from "@/components/sections/WhoIsProcolForSection";
+import { CaseStudiesSection } from "@/components/sections/CaseStudiesSection";
 import { WhitepaperSection } from "@/components/sections/WhitepaperSection";
+import { FaqSection } from "@/components/sections/FaqSection";
 import { FooterSection } from "@/components/sections/FooterSection";
 import { WhitepaperPill } from "@/components/WhitepaperPill";
 
@@ -61,13 +65,17 @@ const Index = () => {
       <StickyCtaBar />
       <HeroSection />
       <StatsBar />
+      <SocialProofSection />
       <DirtyDataSection />
       <DashboardSection />
       <CalculatorSection />
+      <WhoIsProcolForSection />
+      <CaseStudiesSection />
       <WhitepaperSection />
       <ControlTowerSection />
       <ManualTaskSection />
       <IntegrationsSection />
+      <FaqSection />
       <FooterSection />
       {showPill && <WhitepaperPill onDismiss={dismissPill} />}
     </div>

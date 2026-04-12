@@ -50,6 +50,52 @@ const translations: Record<Language, Record<string, string>> = {
     'stats.toInvoiceLabel': 'to invoice',
     'stats.unlocked': '$2M+',
     'stats.unlockedLabel': 'unlocked for carriers',
+    'stats.podsDigitized': '1M+',
+    'stats.podsDigitizedLabel': 'PODs digitized',
+
+    'socialProof.headline': 'Trusted by teams across transport and distribution',
+
+    'whoFor.headline': 'Who is Procol for?',
+    'whoFor.subtext': 'Built for operations and finance leaders who need clean proof of delivery and faster billing.',
+    'whoFor.card1.title': 'LTL and truckload carriers',
+    'whoFor.card1.b1': 'High volume of BOLs, PODs, and delivery receipts',
+    'whoFor.card1.b2': 'Revenue stuck in dispute until documents are complete',
+    'whoFor.card2.title': 'Food distribution and logistics',
+    'whoFor.card2.b1': 'Strict traceability and HACCP-related documentation',
+    'whoFor.card2.b2': 'Need to match delivery proof to billing quickly',
+    'whoFor.card3.title': 'Back-office and AR teams',
+    'whoFor.card3.b1': 'Tired of manual reconciliation and missing scans',
+    'whoFor.card3.b2': 'Want exceptions only—not every line reviewed by hand',
+
+    'cases.headline': 'From paper chaos to cleared invoices',
+    'cases.subtext': 'Real patterns we see with carriers and distributors—get the full stories in our whitepaper.',
+    'cases.labelSituation': 'Situation',
+    'cases.labelComplication': 'Complication',
+    'cases.labelResolution': 'Resolution',
+    'cases.study1.situation': 'Regional carrier with hundreds of weekly deliveries and mixed document quality.',
+    'cases.study1.complication': 'Invoices blocked for days while staff chased PODs and re-keyed manifest data.',
+    'cases.study1.resolution': 'Automated capture and validation cut time-to-invoice and surfaced only true exceptions.',
+    'cases.study2.situation': 'Distributor juggling multiple transport partners and formats.',
+    'cases.study2.complication': 'Generic OCR failed on handwritten notes and stamped proofs.',
+    'cases.study2.resolution': 'Models trained on logistics documents improved extraction accuracy and trust in the data.',
+    'cases.study3.situation': 'Finance team under pressure to improve DSO and subcontractor payouts.',
+    'cases.study3.complication': 'Manual matching between loads, PODs, and billing systems.',
+    'cases.study3.resolution': 'Structured data synced to existing TMS/ERP workflows without replacing core systems.',
+    'cases.cta': 'Get the whitepaper',
+
+    'faq.headline': 'Frequently asked questions',
+    'faq.q1': 'What types of documents does Procol process?',
+    'faq.a1': 'Invoices, proof of delivery, bills of lading, manifests, delivery receipts, contracts, and any document type—including difficult scans and photos. We also support invoice–contract matching and reconciliation.',
+    'faq.q2': 'Do we have to replace our TMS or ERP?',
+    'faq.a2': 'No. Procol is designed to overlay your existing stack. We focus on capture, validation, and feeding clean data into the tools you already use.',
+    'faq.q3': 'How long does it take to go live?',
+    'faq.a3': 'Timelines depend on scope and integrations. Many teams start with a focused workflow and expand. Book a short call and we’ll outline a realistic plan.',
+    'faq.q4': 'How does pricing work?',
+    'faq.a4': 'Pricing is typically aligned with volume and modules you need. We’ll share a clear proposal after understanding your document flow and systems.',
+    'faq.q5': 'Is my data secure?',
+    'faq.a5': 'We follow industry-standard security practices. We can discuss retention, regions, and compliance requirements during onboarding.',
+    'faq.q6': 'What languages do you support?',
+    'faq.a6': 'Our team and product support English and French for North American operations.',
 
     // Common labels
     'common.line': 'Line',
@@ -98,7 +144,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Calculator
     'calculator.headline': 'How much revenue is paperwork blocking?',
     'calculator.subtext': 'Estimate the working capital you could unlock, then book a short audit review.',
-    'calculator.revenue': 'Annual revenue (CAD)',
+    'calculator.revenue': 'Annual revenue',
     'calculator.dso': 'Current days sales outstanding',
     'calculator.subcontractor': '% of sub-contractor freight',
     'calculator.result': 'Estimated working capital unlocked',
@@ -223,6 +269,52 @@ const translations: Record<Language, Record<string, string>> = {
     'stats.toInvoiceLabel': 'pour facturer',
     'stats.unlocked': '2 M$+',
     'stats.unlockedLabel': 'débloqués pour les transporteurs',
+    'stats.podsDigitized': '1 M+',
+    'stats.podsDigitizedLabel': 'POD numérisés',
+
+    'socialProof.headline': 'Une solution adoptée par des équipes du transport et de la distribution',
+
+    'whoFor.headline': 'À qui s’adresse Procol ?',
+    'whoFor.subtext': 'Pour les opérations et la finance qui ont besoin de preuves de livraison fiables et d’une facturation plus rapide.',
+    'whoFor.card1.title': 'Transporteurs LTL et longue distance',
+    'whoFor.card1.b1': 'Grand volume de connaissements, POD et bons de livraison',
+    'whoFor.card1.b2': 'Revenus bloqués tant que les documents sont incomplets',
+    'whoFor.card2.title': 'Distribution alimentaire et logistique',
+    'whoFor.card2.b1': 'Traçabilité et documentation liée à la conformité',
+    'whoFor.card2.b2': 'Besoin d’aligner preuves de livraison et facturation rapidement',
+    'whoFor.card3.title': 'Back-office et recouvrement',
+    'whoFor.card3.b1': 'Fatigués de la réconciliation manuelle et des numérisations manquantes',
+    'whoFor.card3.b2': 'Veulent traiter les exceptions seulement, pas chaque ligne à la main',
+
+    'cases.headline': 'Du papier chaotique aux factures débloquées',
+    'cases.subtext': 'Des schémas récurrents chez transporteurs et distributeurs — les histoires complètes dans notre livre blanc.',
+    'cases.labelSituation': 'Situation',
+    'cases.labelComplication': 'Complication',
+    'cases.labelResolution': 'Résolution',
+    'cases.study1.situation': 'Transporteur régional avec des centaines de livraisons hebdomadaires et des documents hétérogènes.',
+    'cases.study1.complication': 'Factures bloquées pendant que l’équipe courait après les POD et ressaisissait les manifestes.',
+    'cases.study1.resolution': 'Capture et validation automatisées ont réduit le délai facturation et isolé les vraies exceptions.',
+    'cases.study2.situation': 'Distributeur gérant plusieurs partenaires transport et formats.',
+    'cases.study2.complication': 'L’OCR générique échouait sur annotations manuscrites et cachets.',
+    'cases.study2.resolution': 'Des modèles entraînés sur la logistique ont amélioré l’extraction et la confiance dans les données.',
+    'cases.study3.situation': 'Équipe finance sous pression pour le DSO et les paiements sous-traitants.',
+    'cases.study3.complication': 'Correspondance manuelle entre chargements, POD et facturation.',
+    'cases.study3.resolution': 'Données structurées synchronisées avec TMS/ERP existants sans remplacer le cœur du système.',
+    'cases.cta': 'Obtenir le livre blanc',
+
+    'faq.headline': 'Foire aux questions',
+    'faq.q1': 'Quels types de documents Procol traite-t-il ?',
+    'faq.a1': 'Factures, preuves de livraison, connaissements, manifestes, bons de livraison, contrats et tout type de document — y compris les numérisations et photos difficiles. Nous proposons aussi la réconciliation et le rapprochement facture–contrat.',
+    'faq.q2': 'Faut-il remplacer notre TMS ou ERP ?',
+    'faq.a2': 'Non. Procol se superpose à votre stack actuelle : capture, validation et alimentation de données propres dans vos outils.',
+    'faq.q3': 'Combien de temps pour la mise en service ?',
+    'faq.a3': 'Cela dépend du périmètre et des intégrations. Souvent on commence par un flux ciblé. Un court appel permet d’estimer un calendrier réaliste.',
+    'faq.q4': 'Comment fonctionne la tarification ?',
+    'faq.a4': 'Elle s’aligne en général sur le volume et les modules. Nous proposons une offre claire après analyse de vos flux et systèmes.',
+    'faq.q5': 'Mes données sont-elles sécurisées ?',
+    'faq.a5': 'Nous suivons les pratiques de sécurité courantes. Rétention, régions et conformité se discutent en onboarding.',
+    'faq.q6': 'Quelles langues sont prises en charge ?',
+    'faq.a6': 'Équipe et produit en anglais et français pour les opérations en Amérique du Nord.',
 
     // Common labels
     'common.line': 'Ligne',
@@ -271,7 +363,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Calculator
     'calculator.headline': 'Combien de revenus votre paperasse bloque-t-elle?',
     'calculator.subtext': 'Estimez les fonds de roulement que vous pourriez débloquer, puis réservez une courte révision avec notre équipe.',
-    'calculator.revenue': 'Revenus annuels (CAD)',
+    'calculator.revenue': 'Revenus annuels',
     'calculator.dso': 'Jours de ventes en souffrance actuels',
     'calculator.subcontractor': '% de fret sous-traitant',
     'calculator.result': 'Fonds de roulement estimés débloqués',
@@ -349,7 +441,7 @@ function getStoredLanguage(): Language {
   } catch {
     // ignore
   }
-  return 'fr';
+  return 'en';
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);

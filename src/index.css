@@ -15,29 +15,29 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 10%;
 
-    --primary: 145 100% 39%;
+    --primary: 222 58% 46%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 20% 96%;
-    --secondary-foreground: 0 0% 10%;
+    --secondary: 215 25% 94%;
+    --secondary-foreground: 222 40% 18%;
 
-    --muted: 210 15% 93%;
-    --muted-foreground: 0 0% 40%;
+    --muted: 215 20% 92%;
+    --muted-foreground: 222 15% 38%;
 
-    --accent: 145 80% 42%;
+    --accent: 210 65% 48%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 15% 90%;
-    --input: 210 15% 90%;
-    --ring: 145 100% 39%;
+    --border: 215 18% 88%;
+    --input: 215 18% 88%;
+    --ring: 222 58% 46%;
 
     --radius: 0.25rem;
 
-    /* Fintech Colors */
-    --emerald: 145 100% 39%;
+    /* Brand accents */
+    --emerald: 222 58% 46%;
     --charcoal: 0 0% 10%;
     --bank-grey: 210 20% 98%;
     --warning: 45 100% 51%;
@@ -48,7 +48,7 @@
     --shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.05);
     --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.1);
     --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.1);
-    --shadow-glow: 0 0 20px hsl(145 100% 39% / 0.3);
+    --shadow-glow: 0 0 24px hsl(222 58% 46% / 0.32);
     
     /* Transitions */
     --transition-fast: all 0.15s ease;
@@ -74,24 +74,24 @@
     --popover: 0 0% 10%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 145 100% 45%;
-    --primary-foreground: 0 0% 7%;
+    --primary: 217 62% 58%;
+    --primary-foreground: 222 40% 8%;
 
-    --secondary: 0 0% 15%;
+    --secondary: 222 20% 16%;
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 60%;
+    --muted: 222 15% 18%;
+    --muted-foreground: 215 15% 65%;
 
-    --accent: 145 80% 48%;
-    --accent-foreground: 0 0% 7%;
+    --accent: 210 55% 52%;
+    --accent-foreground: 222 40% 8%;
 
     --destructive: 0 72% 55%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 145 100% 45%;
+    --border: 222 15% 22%;
+    --input: 222 15% 22%;
+    --ring: 217 62% 58%;
 
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;

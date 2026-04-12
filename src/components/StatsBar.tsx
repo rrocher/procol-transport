@@ -11,6 +11,7 @@ export const StatsBar = () => {
     { value: t("stats.invoicesCleared"), label: t("stats.invoicesClearedLabel") },
     { value: t("stats.toInvoice"), label: t("stats.toInvoiceLabel") },
     { value: t("stats.unlocked"), label: t("stats.unlockedLabel") },
+    { value: t("stats.podsDigitized"), label: t("stats.podsDigitizedLabel") },
   ];
 
   return (
@@ -20,7 +21,7 @@ export const StatsBar = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 max-w-4xl mx-auto"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 max-w-5xl mx-auto"
         >
           {stats.map((stat, index) => (
             <motion.div
