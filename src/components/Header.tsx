@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -28,6 +28,7 @@ const navLinks = [
 export const Header = () => {
   const { t, language, setLanguage } = useLanguage();
   const location = useLocation();
+  const navigate = useNavigate();
   const isHome = location.pathname === "/";
   const aboutPath = getAboutPath(language);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -41,6 +42,13 @@ export const Header = () => {
   };
 
   const openCalendly = () => window.open(CALENDLY_URL, "_blank");
+  const openAudit = () => {
+    if (isHome) {
+      scrollTo("calculator");
+      return;
+    }
+    navigate("/#calculator");
+  };
 
   const navContent = (
     <>
@@ -108,7 +116,7 @@ export const Header = () => {
                 size="sm"
                 className="w-full justify-center"
                 onClick={() => {
-                  openCalendly();
+                  openAudit();
                   setMobileOpen(false);
                 }}
               >
@@ -155,7 +163,7 @@ export const Header = () => {
             variant="outline"
             size="sm"
             className="hidden sm:inline-flex border-border bg-muted/50 hover:bg-muted"
-            onClick={openCalendly}
+            onClick={openAudit}
           >
             {t("cta.audit")}
           </Button>

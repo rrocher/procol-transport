@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { CALENDLY_URL, CONTACT_EMAIL, getAboutPath } from "@/lib/constants";
+import { CALENDLY_URL, CONTACT_EMAIL, getAboutPath, PROCOL_CORP_URL } from "@/lib/constants";
 import { Calendar, Mail } from "lucide-react";
 
 export const FooterSection = () => {
@@ -58,9 +58,21 @@ export const FooterSection = () => {
             </nav>
           </div>
 
-          <div className="text-sm text-background/60 text-center md:text-right">
+          <div className="text-sm text-background/60 text-center md:text-right space-y-1">
             <p>{t("footer.copyright")}</p>
             <p>{t("footer.address")}</p>
+            <p className="pt-2">{t("footer.parentCompany")}</p>
+            <p>{t("footer.parentTagline")}</p>
+            <p>
+              <a
+                href={PROCOL_CORP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-primary transition-colors underline-offset-2 hover:underline"
+              >
+                {t("footer.parentLink")}
+              </a>
+            </p>
           </div>
         </div>
       </div>

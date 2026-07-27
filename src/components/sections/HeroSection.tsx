@@ -1,18 +1,23 @@
 import { Button } from "@/components/ui/button";
 import { InvoiceImage } from "@/components/InvoiceImage";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { CALENDLY_URL } from "@/lib/constants";
+import { openDemoCta } from "@/lib/demoCta";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 
 export const HeroSection = () => {
   const { t, language } = useLanguage();
 
-  const scrollToDirtyData = () => {
-    document.getElementById("dirty-data")?.scrollIntoView({ behavior: "smooth" });
+  const scrollToCalculator = () => {
+    document.getElementById("calculator")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const proofPoints = [t("hero.proof1"), t("hero.proof2"), t("hero.proof3")];
+  const proofPoints = [
+    t("hero.proof1"),
+    t("hero.proof2"),
+    t("hero.proof3"),
+    t("hero.proof4"),
+  ];
   const sampleLine =
     language === "fr"
       ? "BOLOGNAISE MIJOTEE 6X800ML — 1 × 42,58 $"
@@ -40,7 +45,6 @@ export const HeroSection = () => {
               <div className="inline-flex max-w-xl flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-primary/20 bg-primary/5 px-4 py-2.5 text-sm shadow-sm">
                 <Sparkles className="h-4 w-4 shrink-0 text-primary" aria-hidden />
                 <span className="font-semibold text-primary">{t("hero.taglineLead")}</span>
-                <span className="font-normal text-muted-foreground">{t("hero.taglineRest")}</span>
               </div>
             </motion.div>
 
@@ -57,7 +61,7 @@ export const HeroSection = () => {
             <div className="flex flex-col sm:flex-row gap-4">
               <Button
                 size="lg"
-                onClick={() => window.open(CALENDLY_URL, "_blank")}
+                onClick={scrollToCalculator}
                 className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-8 glow-on-hover"
               >
                 {t("hero.cta.primary")}
@@ -66,7 +70,7 @@ export const HeroSection = () => {
               <Button
                 size="lg"
                 variant="outline"
-                onClick={scrollToDirtyData}
+                onClick={() => openDemoCta({ location: "hero" })}
                 className="border-2 border-foreground/20 hover:border-primary hover:text-primary font-semibold"
               >
                 <span className="mr-2 text-lg leading-none">▷</span>

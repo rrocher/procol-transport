@@ -3,6 +3,8 @@ export const CALENDLY_URL =
 
 export const CONTACT_EMAIL = "info@procol.qc.ca";
 
+export const PROCOL_CORP_URL = "https://procol.qc.ca";
+
 export const getAboutPath = (language: string) =>
   language === "fr" ? "/a-propos" : "/about";
 
@@ -18,6 +20,12 @@ export const LEADMAGNET_REDIRECT_BASE =
 /** Email field name for the CRM (Mailchimp expects "EMAIL"; others may use "email") */
 export const LEADMAGNET_EMAIL_FIELD =
   import.meta.env.VITE_LEADMAGNET_EMAIL_FIELD || "EMAIL";
+
+export const LEADMAGNET_FIRST_NAME_FIELD =
+  import.meta.env.VITE_LEADMAGNET_FIRST_NAME_FIELD || "FNAME";
+
+export const LEADMAGNET_COMPANY_FIELD =
+  import.meta.env.VITE_LEADMAGNET_COMPANY_FIELD || "COMPANY";
 
 /** Parse Mailchimp form action URL and return honeypot field name (b_{u}_{id}), or null */
 export function getMailchimpHoneypotName(formAction: string): string | null {
