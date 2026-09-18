@@ -12,8 +12,8 @@ export const DashboardSection = () => {
   };
 
   return (
-    <section id="dashboard" className="py-24 bg-muted/30">
-      <div className="container mx-auto px-4">
+    <section id="dashboard" className="section-full py-16 md:py-24 bg-muted/30">
+      <div className="section-full-inner">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

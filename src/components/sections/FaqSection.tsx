@@ -7,14 +7,14 @@ import {
 import { useLanguage } from "@/contexts/LanguageContext";
 import { motion } from "framer-motion";
 
-const FAQ_IDS = [1, 2, 3, 4, 5, 6, 7] as const;
+const FAQ_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
 export const FaqSection = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="faq" className="py-20 bg-background">
-      <div className="container mx-auto px-4 max-w-3xl">
+    <section id="faq" className="section-full py-16 md:py-20 bg-background">
+      <div className="section-full-inner max-w-3xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -9,7 +9,12 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { CALENDLY_URL, getAboutPath } from "@/lib/constants";
+import {
+  CALENDLY_URL,
+  getAboutPath,
+  getCarriersPath,
+  getFoodDistributorsPath,
+} from "@/lib/constants";
 import { Menu } from "lucide-react";
 
 const scrollTo = (id: string) => {
@@ -18,7 +23,7 @@ const scrollTo = (id: string) => {
 };
 
 const navLinks = [
-  { hash: "dirty-data", key: "nav.dirtydata" as const },
+  { hash: "how-it-works", key: "nav.dirtydata" as const },
   { hash: "manual-tasks", key: "nav.manual" as const },
   { hash: "integrations", key: "nav.integrations" as const },
   { hash: "dashboard", key: "nav.dashboard" as const },
@@ -31,6 +36,8 @@ export const Header = () => {
   const navigate = useNavigate();
   const isHome = location.pathname === "/";
   const aboutPath = getAboutPath(language);
+  const carriersPath = getCarriersPath(language);
+  const distributorsPath = getFoodDistributorsPath(language);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleSectionClick = (e: React.MouseEvent, id: string) => {
@@ -44,10 +51,10 @@ export const Header = () => {
   const openCalendly = () => window.open(CALENDLY_URL, "_blank");
   const openAudit = () => {
     if (isHome) {
-      scrollTo("calculator");
+      scrollTo("whitepaper");
       return;
     }
-    navigate("/#calculator");
+    navigate("/#whitepaper");
   };
 
   const navContent = (
@@ -63,6 +70,20 @@ export const Header = () => {
         </Link>
       ))}
       <Link
+        to={carriersPath}
+        className="hover:text-foreground transition-colors"
+        onClick={() => setMobileOpen(false)}
+      >
+        {t("nav.carriers")}
+      </Link>
+      <Link
+        to={distributorsPath}
+        className="hover:text-foreground transition-colors"
+        onClick={() => setMobileOpen(false)}
+      >
+        {t("nav.distributors")}
+      </Link>
+      <Link
         to={aboutPath}
         className="hover:text-foreground transition-colors"
         onClick={() => setMobileOpen(false)}
@@ -74,8 +95,7 @@ export const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto px-4 flex h-14 md:h-16 items-center justify-between gap-4 min-w-0">
-        {/* Mobile menu trigger - visible only on small screens */}
+      <div className="section-full-inner flex h-14 md:h-16 items-center justify-between gap-4 min-w-0">
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetTrigger asChild>
             <Button
@@ -102,6 +122,20 @@ export const Header = () => {
                   {t(key)}
                 </Link>
               ))}
+              <Link
+                to={carriersPath}
+                className="hover:text-foreground transition-colors py-2"
+                onClick={() => setMobileOpen(false)}
+              >
+                {t("nav.carriers")}
+              </Link>
+              <Link
+                to={distributorsPath}
+                className="hover:text-foreground transition-colors py-2"
+                onClick={() => setMobileOpen(false)}
+              >
+                {t("nav.distributors")}
+              </Link>
               <Link
                 to={aboutPath}
                 className="hover:text-foreground transition-colors py-2"
@@ -147,17 +181,14 @@ export const Header = () => {
           </SheetContent>
         </Sheet>
 
-        {/* Logo - margin so it doesn't overlap menu icon on mobile */}
         <Link to="/" className="flex items-center shrink-0 md:mr-0 -mr-2">
           <img src="/logoprocol-home.png" alt="Procol" className="h-8 md:h-9 w-auto max-h-10" />
         </Link>
 
-        {/* Nav links - hidden on small, visible md+ */}
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-muted-foreground">
+        <nav className="hidden lg:flex items-center gap-5 text-sm font-medium text-muted-foreground">
           {navContent}
         </nav>
 
-        {/* Right: Audit, Demo, Language - hidden on smallest, visible sm+ */}
         <div className="flex items-center gap-2 shrink-0">
           <Button
             variant="outline"

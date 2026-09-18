@@ -4,7 +4,6 @@ import {
   CALCULATOR_INTERACTED_EVENT,
   hasCalculatorInteracted,
 } from "@/lib/calculatorEngagement";
-import { openDemoCta } from "@/lib/demoCta";
 import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 
@@ -54,7 +53,7 @@ export const StickyCtaBar = () => {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border/50 bg-background/95 backdrop-blur shadow-sm animate-in slide-in-from-bottom duration-200 md:top-16 md:bottom-auto md:border-t-0 md:border-b">
-      <div className="container mx-auto px-4 py-3 md:h-14 md:py-0 flex items-center justify-between gap-4">
+      <div className="section-full-inner py-3 md:h-14 md:py-0 flex items-center justify-between gap-4">
         <p className="hidden md:block text-sm font-medium text-foreground truncate">
           {hasInteracted ? t("sticky.copyDemo") : t("sticky.copy")}
         </p>
@@ -63,7 +62,7 @@ export const StickyCtaBar = () => {
           className="w-full md:w-auto shrink-0 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
           onClick={() =>
             hasInteracted
-              ? openDemoCta({ location: "sticky" })
+              ? document.getElementById("whitepaper")?.scrollIntoView({ behavior: "smooth" })
               : scrollToCalculator()
           }
         >

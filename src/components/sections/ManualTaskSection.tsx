@@ -1,5 +1,4 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import { CALENDLY_URL } from "@/lib/constants";
 import { motion } from "framer-motion";
 import { ArrowRight, FileCheck, Users, Zap } from "lucide-react";
 
@@ -14,9 +13,13 @@ const benefits = [
 export const ManualTaskSection = () => {
   const { t } = useLanguage();
 
+  const scrollToWhitepaper = () => {
+    document.getElementById("whitepaper")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <section id="manual-tasks" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
+    <section id="manual-tasks" className="section-full py-16 md:py-20 bg-background">
+      <div className="section-full-inner">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -55,9 +58,7 @@ export const ManualTaskSection = () => {
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 text-primary">
                 <Icon className="w-6 h-6" />
               </div>
-              <p className="text-muted-foreground leading-relaxed text-pretty">
-                {t(key)}
-              </p>
+              <p className="text-muted-foreground leading-relaxed text-pretty">{t(key)}</p>
             </motion.div>
           ))}
         </motion.div>
@@ -69,14 +70,12 @@ export const ManualTaskSection = () => {
           viewport={{ once: true }}
           className="flex flex-col items-center max-w-xl mx-auto text-center"
         >
-          <p className="text-sm text-muted-foreground mb-4 text-pretty">
-            {t("manual.ctaLead")}
-          </p>
+          <p className="text-sm text-muted-foreground mb-4 text-pretty">{t("manual.ctaLead")}</p>
           <Button
             type="button"
             size="lg"
             className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold glow-on-hover"
-            onClick={() => window.open(CALENDLY_URL, "_blank")}
+            onClick={scrollToWhitepaper}
           >
             {t("manual.cta")}
             <ArrowRight className="ml-2 h-5 w-5" />

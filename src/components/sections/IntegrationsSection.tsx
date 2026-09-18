@@ -1,23 +1,27 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import { CALENDLY_URL } from "@/lib/constants";
 import { motion } from "framer-motion";
 import { ArrowRight, Cpu, Database, Truck } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
 const logos = [
-  { name: "TruckMate", subtitle: "McLeod" },
-  { name: "TMW", subtitle: "Trimble" },
-  { name: "Isaac", subtitle: "Instruments" },
-  { name: "SAP", subtitle: "" },
+  { name: "QuickBooks", subtitle: "" },
+  { name: "Sage", subtitle: "" },
+  { name: "Acomba", subtitle: "" },
+  { name: "Faxinating", subtitle: "" },
+  { name: "EDI Gateway", subtitle: "Montréal" },
 ];
 
 export const IntegrationsSection = () => {
   const { t } = useLanguage();
 
+  const scrollToWhitepaper = () => {
+    document.getElementById("whitepaper")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <section id="integrations" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
+    <section id="integrations" className="section-full py-16 md:py-20 bg-background">
+      <div className="section-full-inner">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -26,11 +30,10 @@ export const IntegrationsSection = () => {
           className="text-center mb-16"
         >
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            {t('integrations.headline')}
+            {t("integrations.headline")}
           </h2>
         </motion.div>
 
-        {/* Flow Diagram */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -42,7 +45,9 @@ export const IntegrationsSection = () => {
             <div className="w-20 h-20 rounded-lg bg-muted flex items-center justify-center">
               <Truck className="w-10 h-10 text-muted-foreground" />
             </div>
-            <span className="mt-2 text-sm font-medium text-foreground">{t('integrations.driver')}</span>
+            <span className="mt-2 text-sm font-medium text-foreground">
+              {t("integrations.driver")}
+            </span>
           </div>
 
           <ArrowRight className="w-8 h-8 text-primary hidden md:block" />
@@ -54,7 +59,7 @@ export const IntegrationsSection = () => {
             <div className="w-24 h-24 rounded-lg bg-primary flex items-center justify-center shadow-glow">
               <Cpu className="w-12 h-12 text-primary-foreground" />
             </div>
-            <span className="mt-2 text-sm font-bold text-primary">{t('integrations.logic')}</span>
+            <span className="mt-2 text-sm font-bold text-primary">{t("integrations.logic")}</span>
           </div>
 
           <ArrowRight className="w-8 h-8 text-primary hidden md:block" />
@@ -66,11 +71,10 @@ export const IntegrationsSection = () => {
             <div className="w-20 h-20 rounded-lg bg-muted flex items-center justify-center">
               <Database className="w-10 h-10 text-muted-foreground" />
             </div>
-            <span className="mt-2 text-sm font-medium text-foreground">{t('integrations.erp')}</span>
+            <span className="mt-2 text-sm font-medium text-foreground">{t("integrations.erp")}</span>
           </div>
         </motion.div>
 
-        {/* Partner Logos */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -78,8 +82,11 @@ export const IntegrationsSection = () => {
           viewport={{ once: true }}
           className="flex flex-wrap justify-center gap-8 md:gap-12 mb-8"
         >
-          {logos.map((logo, index) => (
-            <div key={index} className="flex flex-col items-center opacity-60 hover:opacity-100 transition-opacity">
+          {logos.map((logo) => (
+            <div
+              key={logo.name}
+              className="flex flex-col items-center opacity-60 hover:opacity-100 transition-opacity"
+            >
               <div className="h-12 flex items-center justify-center">
                 <span className="text-xl md:text-2xl font-display font-bold text-foreground/70">
                   {logo.name}
@@ -113,7 +120,7 @@ export const IntegrationsSection = () => {
             type="button"
             size="lg"
             className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold glow-on-hover"
-            onClick={() => window.open(CALENDLY_URL, "_blank")}
+            onClick={scrollToWhitepaper}
           >
             {t("integrations.cta")}
             <ArrowRight className="ml-2 h-5 w-5" />

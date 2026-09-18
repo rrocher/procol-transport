@@ -5,17 +5,17 @@ import { Briefcase, Building2, Truck } from "lucide-react";
 const cards = [
   {
     titleKey: "whoFor.card1.title" as const,
-    bullets: ["whoFor.card1.b1", "whoFor.card1.b2"] as const,
+    bullets: ["whoFor.card1.b1", "whoFor.card1.b2", "whoFor.card1.b3"] as const,
     icon: Truck,
   },
   {
     titleKey: "whoFor.card2.title" as const,
-    bullets: ["whoFor.card2.b1", "whoFor.card2.b2"] as const,
+    bullets: ["whoFor.card2.b1", "whoFor.card2.b2", "whoFor.card2.b3"] as const,
     icon: Building2,
   },
   {
     titleKey: "whoFor.card3.title" as const,
-    bullets: ["whoFor.card3.b1", "whoFor.card3.b2"] as const,
+    bullets: ["whoFor.card3.b1", "whoFor.card3.b2", "whoFor.card3.b3"] as const,
     icon: Briefcase,
   },
 ];
@@ -24,8 +24,8 @@ export const WhoIsProcolForSection = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="who-is-procol-for" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
+    <section id="who-is-procol-for" className="section-full py-16 md:py-20 bg-background">
+      <div className="section-full-inner">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { StatsBar } from "@/components/StatsBar";
 import { StickyCtaBar } from "@/components/StickyCtaBar";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
 import { DirtyDataSection } from "@/components/sections/DirtyDataSection";
 import { IntegrationsSection } from "@/components/sections/IntegrationsSection";
 import { ManualTaskSection } from "@/components/sections/ManualTaskSection";
@@ -11,13 +12,14 @@ import { DashboardSection } from "@/components/sections/DashboardSection";
 import { CalculatorSection } from "@/components/sections/CalculatorSection";
 import { SocialProofSection } from "@/components/sections/SocialProofSection";
 import { WhoIsProcolForSection } from "@/components/sections/WhoIsProcolForSection";
+import { WhyQuebecSection } from "@/components/sections/WhyQuebecSection";
 import { CaseStudiesSection } from "@/components/sections/CaseStudiesSection";
 import { WhitepaperSection } from "@/components/sections/WhitepaperSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FooterSection } from "@/components/sections/FooterSection";
 import { WhitepaperPill } from "@/components/WhitepaperPill";
 
-const WHITEPAPER_PILL_STORAGE_KEY = "procol-whitepaper-pill-dismissed";
+const WHITEOBER_PILL_STORAGE_KEY = "procol-whitepaper-pill-dismissed";
 
 const Index = () => {
   const location = useLocation();
@@ -33,7 +35,7 @@ const Index = () => {
 
   useEffect(() => {
     if (typeof sessionStorage === "undefined") return;
-    if (sessionStorage.getItem(WHITEPAPER_PILL_STORAGE_KEY)) return;
+    if (sessionStorage.getItem(WHITEOBER_PILL_STORAGE_KEY)) return;
 
     const whitepaperEl = document.getElementById("whitepaper");
     if (!whitepaperEl) return;
@@ -51,7 +53,7 @@ const Index = () => {
 
   const dismissPill = () => {
     try {
-      sessionStorage.setItem(WHITEPAPER_PILL_STORAGE_KEY, "1");
+      sessionStorage.setItem(WHITEOBER_PILL_STORAGE_KEY, "1");
     } catch {
       // ignore
     }
@@ -59,20 +61,22 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="page-full min-h-screen w-full bg-background">
       <Header />
       <StickyCtaBar />
       <HeroSection />
+      <HowItWorksSection />
       <StatsBar />
       <SocialProofSection />
       <DirtyDataSection />
       <DashboardSection />
       <CalculatorSection />
       <WhoIsProcolForSection />
-      <CaseStudiesSection />
-      <WhitepaperSection />
+      <WhyQuebecSection />
       <ManualTaskSection />
       <IntegrationsSection />
+      <CaseStudiesSection />
+      <WhitepaperSection />
       <FaqSection />
       <FooterSection />
       {showPill && <WhitepaperPill onDismiss={dismissPill} />}

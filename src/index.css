@@ -132,4 +132,25 @@
   .glow-on-hover:hover {
     box-shadow: var(--shadow-glow);
   }
+
+  /* Full-page section: fills the viewport, content vertically centered */
+  .section-full {
+    @apply relative flex min-h-[100svh] w-full flex-col justify-center;
+    scroll-margin-top: 4rem;
+  }
+
+  .section-full-inner {
+    @apply mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-10 xl:px-14;
+  }
+
+  .page-full {
+    scroll-snap-type: y proximity;
+  }
+
+  @media (min-width: 768px) {
+    .page-full > .section-full {
+      scroll-snap-align: start;
+      scroll-snap-stop: normal;
+    }
+  }
 }

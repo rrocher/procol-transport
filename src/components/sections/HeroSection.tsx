@@ -1,36 +1,60 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { InvoiceImage } from "@/components/InvoiceImage";
+import { FoundMoneyDialog } from "@/components/FoundMoneyDialog";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { FOUND_MONEY_THIS_MONTH } from "@/lib/constants";
 import { openDemoCta } from "@/lib/demoCta";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 
+const formatFoundMoney = (amount: number, language: string) =>
+  new Intl.NumberFormat(language === "fr" ? "fr-CA" : "en-CA", {
+    style: "currency",
+    currency: "CAD",
+    maximumFractionDigits: 0,
+  }).format(amount);
+
 export const HeroSection = () => {
   const { t, language } = useLanguage();
+  const [foundMoneyOpen, setFoundMoneyOpen] = useState(false);
 
-  const scrollToCalculator = () => {
-    document.getElementById("calculator")?.scrollIntoView({ behavior: "smooth" });
+  const scrollToWhitepaper = () => {
+    document.getElementById("whitepaper")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const proofPoints = [
-    t("hero.proof1"),
-    t("hero.proof2"),
-    t("hero.proof3"),
-    t("hero.proof4"),
+  const heroStats = [
+    { value: t("hero.stat1"), label: t("hero.stat1Label") },
+    { value: t("hero.stat2"), label: t("hero.stat2Label") },
+    { value: t("hero.stat3"), label: t("hero.stat3Label") },
   ];
+
   const sampleLine =
     language === "fr"
       ? "BOLOGNAISE MIJOTEE 6X800ML — 1 × 42,58 $"
       : "SIMMERED BOLOGNESE 6X800ML - 1 x CA$42.58";
   const sampleTotal = language === "fr" ? "42,58 $" : "CA$42.58";
 
+  const bannerText = t("foundMoney.banner").replace(
+    "{amount}",
+    formatFoundMoney(FOUND_MONEY_THIS_MONTH, language)
+  );
+
   return (
-    <section id="home" className="min-h-screen flex items-center bg-background pt-16 pb-20 relative overflow-hidden">
-      <div className="absolute inset-0 bg-[linear-gradient(to_bottom_right,var(--background),hsl(var(--primary)/0.03))] pointer-events-none" aria-hidden />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,hsl(var(--primary)/0.06),transparent)] pointer-events-none" aria-hidden />
-      <div className="container mx-auto px-4 relative z-10">
+    <section
+      id="home"
+      className="section-full bg-background pt-16 pb-20 relative overflow-hidden"
+    >
+      <div
+        className="absolute inset-0 bg-[linear-gradient(to_bottom_right,var(--background),hsl(var(--primary)/0.03))] pointer-events-none"
+        aria-hidden
+      />
+      <div
+        className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,hsl(var(--primary)/0.06),transparent)] pointer-events-none"
+        aria-hidden
+      />
+      <div className="section-full-inner relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Text Content */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -54,14 +78,41 @@ export const HeroSection = () => {
             >
               {t("hero.headline")}
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed text-pretty">
+            <p className="text-lg md:text-xl text-muted-foreground mb-6 max-w-xl leading-relaxed text-pretty">
               {t("hero.subheadline")}
+            </p>
+
+            <div className="grid grid-cols-3 gap-3 mb-6 max-w-md">
+              {heroStats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-lg border border-border/60 bg-card/80 px-2 py-3 text-center"
+                >
+                  <p className="font-display text-lg md:text-xl font-bold text-primary">
+                    {stat.value}
+                  </p>
+                  <p className="text-[11px] md:text-xs text-muted-foreground mt-0.5 leading-tight">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <p className="mb-6 text-sm text-muted-foreground max-w-xl">
+              {bannerText}{" "}
+              <button
+                type="button"
+                onClick={() => setFoundMoneyOpen(true)}
+                className="font-semibold text-primary hover:underline underline-offset-2"
+              >
+                {t("foundMoney.link")}
+              </button>
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
               <Button
                 size="lg"
-                onClick={scrollToCalculator}
+                onClick={scrollToWhitepaper}
                 className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-8 glow-on-hover"
               >
                 {t("hero.cta.primary")}
@@ -73,27 +124,12 @@ export const HeroSection = () => {
                 onClick={() => openDemoCta({ location: "hero" })}
                 className="border-2 border-foreground/20 hover:border-primary hover:text-primary font-semibold"
               >
-                <span className="mr-2 text-lg leading-none">▷</span>
                 {t("hero.cta.secondary")}
               </Button>
             </div>
-            <p className="mt-3 text-sm text-muted-foreground">
-              {t("cta.riskReversal")}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3 text-sm text-muted-foreground">
-              {proofPoints.map((proof) => (
-                <div
-                  key={proof}
-                  className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/70 px-3 py-1.5"
-                >
-                  <Check className="h-4 w-4 text-primary" />
-                  <span>{proof}</span>
-                </div>
-              ))}
-            </div>
+            <p className="mt-3 text-sm text-muted-foreground">{t("cta.riskReversal")}</p>
           </motion.div>
 
-          {/* Before / After cards - production style */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -101,7 +137,6 @@ export const HeroSection = () => {
             className="relative"
           >
             <div className="grid grid-cols-2 gap-4">
-              {/* Avant - invoice image (raw document) + red dispute banner */}
               <div className="relative">
                 <div className="rounded-xl border-2 border-primary/20 bg-card p-4 shadow-lg">
                   <div className="aspect-[3/4] rounded-lg bg-white border border-border/50 flex flex-col overflow-hidden">
@@ -118,7 +153,6 @@ export const HeroSection = () => {
                 </p>
               </div>
 
-              {/* Après - extracted data ready to invoice + green banner */}
               <div className="relative">
                 <div className="rounded-xl border-2 border-primary/20 bg-card p-4 shadow-lg">
                   <div className="aspect-[3/4] rounded-lg bg-white border border-border/50 flex flex-col overflow-hidden text-[10px]">
@@ -127,14 +161,37 @@ export const HeroSection = () => {
                       {t("hero.readyBanner")}
                     </div>
                     <div className="flex-1 p-2 overflow-auto space-y-1.5 text-foreground/90">
-                      <p><span className="font-medium">{t("hero.invoiceNum")}:</span> <strong>16016663</strong></p>
-                      <p><span className="font-medium">{t("hero.invoiceDate")}:</span> <strong>2024-07-24</strong></p>
-                      <p><span className="font-medium">{t("hero.invoiceDest")}:</span> <strong>METRO INC.</strong></p>
-                      <p><span className="font-medium">{t("hero.invoiceAddr")}:</span> <strong>1101, BOUL. ALFRED-NOBERT MONTREAL (QC) H1B 359</strong></p>
-                      <p><span className="font-medium">{t("hero.invoiceEmitter")}:</span> <strong>TRANSPORT PRO INC</strong></p>
-                      <p><span className="font-medium">{t("hero.invoiceSigned")}:</span> <strong>—</strong></p>
-                      <p className="pt-1 border-t border-border/50"><span className="font-medium">{t("common.line")}:</span> {sampleLine}</p>
-                      <p><span className="font-medium">{t("common.total")}:</span> <strong>{sampleTotal}</strong></p>
+                      <p>
+                        <span className="font-medium">{t("hero.invoiceNum")}:</span>{" "}
+                        <strong>16016663</strong>
+                      </p>
+                      <p>
+                        <span className="font-medium">{t("hero.invoiceDate")}:</span>{" "}
+                        <strong>2024-07-24</strong>
+                      </p>
+                      <p>
+                        <span className="font-medium">{t("hero.invoiceDest")}:</span>{" "}
+                        <strong>METRO INC.</strong>
+                      </p>
+                      <p>
+                        <span className="font-medium">{t("hero.invoiceAddr")}:</span>{" "}
+                        <strong>1101, BOUL. ALFRED-NOBERT MONTREAL (QC) H1B 359</strong>
+                      </p>
+                      <p>
+                        <span className="font-medium">{t("hero.invoiceEmitter")}:</span>{" "}
+                        <strong>TRANSPORT PRO INC</strong>
+                      </p>
+                      <p>
+                        <span className="font-medium">{t("hero.invoiceSigned")}:</span>{" "}
+                        <strong>—</strong>
+                      </p>
+                      <p className="pt-1 border-t border-border/50">
+                        <span className="font-medium">{t("common.line")}:</span> {sampleLine}
+                      </p>
+                      <p>
+                        <span className="font-medium">{t("common.total")}:</span>{" "}
+                        <strong>{sampleTotal}</strong>
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -144,7 +201,6 @@ export const HeroSection = () => {
               </div>
             </div>
 
-            {/* Green circular arrow between cards */}
             <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
               <div className="bg-primary text-primary-foreground rounded-full p-3 shadow-glow">
                 <ArrowRight className="w-6 h-6" />
@@ -153,6 +209,8 @@ export const HeroSection = () => {
           </motion.div>
         </div>
       </div>
+
+      <FoundMoneyDialog open={foundMoneyOpen} onOpenChange={setFoundMoneyOpen} />
     </section>
   );
 };

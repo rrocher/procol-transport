@@ -369,8 +369,8 @@ export const CalculatorSection = () => {
     };
 
   return (
-    <section id="calculator" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
+    <section id="calculator" className="section-full py-16 md:py-20 bg-background">
+      <div className="section-full-inner">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

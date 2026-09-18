@@ -10,6 +10,7 @@ import {
   FormControl,
   FormField,
   FormItem,
+  FormLabel,
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -110,6 +111,7 @@ export const WhitepaperSignupForm = ({
               name="email"
               render={({ field }) => (
                 <FormItem>
+                  <FormLabel>{t("whitepaper.emailLabel")}</FormLabel>
                   <FormControl>
                     <Input
                       type="email"
@@ -141,6 +143,7 @@ export const WhitepaperSignupForm = ({
               name="email"
               render={({ field }) => (
                 <FormItem>
+                  <FormLabel>{t("whitepaper.emailLabel")}</FormLabel>
                   <FormControl>
                     <Input
                       type="email"

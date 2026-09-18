@@ -1,5 +1,4 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import { CALENDLY_URL } from "@/lib/constants";
 import { motion } from "framer-motion";
 import { useState, useRef, useEffect } from "react";
 import { MultiSourceCaptureDiagram } from "@/components/diagrams/MultiSourceCaptureDiagram";
@@ -53,8 +52,8 @@ export const DirtyDataSection = () => {
   }, []);
 
   return (
-    <section id="dirty-data" className="py-20 bg-card">
-      <div className="container mx-auto px-4">
+    <section id="dirty-data" className="section-full py-16 md:py-20 bg-card">
+      <div className="section-full-inner">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-12 lg:items-start mb-12 text-center lg:text-left">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -229,7 +228,9 @@ export const DirtyDataSection = () => {
               variant="outline"
               size="sm"
               className="border-2 border-primary/30 hover:border-primary hover:bg-primary/5"
-              onClick={() => window.open(CALENDLY_URL, "_blank")}
+              onClick={() =>
+                document.getElementById("whitepaper")?.scrollIntoView({ behavior: "smooth" })
+              }
             >
               {t("dirtydata.cta")}
             </Button>

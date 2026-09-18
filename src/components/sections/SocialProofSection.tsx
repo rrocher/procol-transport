@@ -10,10 +10,10 @@ export const SocialProofSection = () => {
   return (
     <section
       id="social-proof"
-      className="py-10 md:py-12 bg-muted/40 border-y border-border/50"
+      className="w-full py-10 md:py-14 bg-muted/40 border-y border-border/50"
       aria-label={t("socialProof.headline")}
     >
-      <div className="container mx-auto px-4">
+      <div className="section-full-inner">
         <motion.p
           initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}

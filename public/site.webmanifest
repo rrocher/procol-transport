@@ -1,7 +1,7 @@
 {
-  "name": "Procol - Digitalisez vos preuves de livraison",
+  "name": "Procol — Facturation automatique pour distributeurs alimentaires et transporteurs québécois",
   "short_name": "Procol",
-  "description": "Plateforme documentaire pour distributeurs alimentaires et transporteurs",
+  "description": "Procol automatise le cycle complet — bons de livraison capturés, factures EDI transmises le soir même. Données hébergées au Canada.",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -14,9 +14,8 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#ffffff",
+  "theme_color": "#2d5a9e",
   "background_color": "#ffffff",
   "display": "standalone",
   "start_url": "/"
 }
-

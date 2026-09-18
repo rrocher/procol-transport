@@ -8,6 +8,18 @@ export const PROCOL_CORP_URL = "https://procol.qc.ca";
 export const getAboutPath = (language: string) =>
   language === "fr" ? "/a-propos" : "/about";
 
+export const getCarriersPath = (language: string) =>
+  language === "fr" ? "/transporteurs" : "/carriers";
+
+export const getFoodDistributorsPath = (language: string) =>
+  language === "fr" ? "/distributeurs-alimentaires" : "/food-distributors";
+
+/** Aggregate $ recovered this month from unbilled deliveries — update manually each month */
+export const FOUND_MONEY_THIS_MONTH = 47200;
+
+/** Assumed share of completed deliveries that never generate an invoice */
+export const FOUND_MONEY_UNBILLED_RATE = 0.014;
+
 // Lead magnet: CRM form action URL (ConvertKit, Mailchimp, etc.)
 export const LEADMAGNET_FORM_ACTION =
   import.meta.env.VITE_LEADMAGNET_FORM_ACTION ||

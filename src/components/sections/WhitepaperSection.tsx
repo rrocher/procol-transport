@@ -14,8 +14,8 @@ export const WhitepaperSection = () => {
   ];
 
   return (
-    <section id="whitepaper" className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
+    <section id="whitepaper" className="section-full py-16 md:py-20 bg-muted/30">
+      <div className="section-full-inner">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { motion } from "framer-motion";
-import { BookOpen } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const studies = [1, 2, 3] as const;
 
@@ -13,8 +13,8 @@ export const CaseStudiesSection = () => {
   };
 
   return (
-    <section id="case-studies" className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
+    <section id="case-studies" className="section-full py-16 md:py-20 bg-muted/30">
+      <div className="section-full-inner">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -41,37 +41,33 @@ export const CaseStudiesSection = () => {
               className="rounded-xl border border-border bg-card p-6 flex flex-col shadow-sm"
             >
               <div className="space-y-4 flex-1 text-sm text-muted-foreground leading-relaxed">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-1">
-                    {t("cases.labelSituation")}
-                  </p>
-                  <p>{t(`cases.study${n}.situation`)}</p>
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-1">
-                    {t("cases.labelComplication")}
-                  </p>
-                  <p>{t(`cases.study${n}.complication`)}</p>
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-1">
-                    {t("cases.labelResolution")}
-                  </p>
-                  <p>{t(`cases.study${n}.resolution`)}</p>
-                </div>
+                <p>{t(`cases.study${n}.situation`)}</p>
+                <p>{t(`cases.study${n}.complication`)}</p>
+                <p className="text-foreground font-medium">
+                  {t(`cases.study${n}.resolution`)}
+                </p>
               </div>
-              <Button
-                type="button"
-                variant="outline"
-                className="mt-6 w-full border-primary/30 hover:bg-primary/5"
-                onClick={scrollToWhitepaper}
-              >
-                <BookOpen className="mr-2 h-4 w-4" />
-                {t("cases.cta")}
-              </Button>
             </motion.article>
           ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.15 }}
+          viewport={{ once: true }}
+          className="flex justify-center mt-10"
+        >
+          <Button
+            type="button"
+            size="lg"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
+            onClick={scrollToWhitepaper}
+          >
+            {t("cases.cta")}
+            <ArrowRight className="ml-2 h-5 w-5" />
+          </Button>
+        </motion.div>
       </div>
     </section>
   );

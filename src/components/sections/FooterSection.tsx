@@ -1,19 +1,37 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { CALENDLY_URL, CONTACT_EMAIL, getAboutPath, PROCOL_CORP_URL } from "@/lib/constants";
+import {
+  CONTACT_EMAIL,
+  getAboutPath,
+  getCarriersPath,
+  getFoodDistributorsPath,
+  PROCOL_CORP_URL,
+} from "@/lib/constants";
 import { Calendar, Mail } from "lucide-react";
 
 export const FooterSection = () => {
   const { t, language } = useLanguage();
+  const location = useLocation();
+  const navigate = useNavigate();
   const aboutPath = getAboutPath(language);
+  const carriersPath = getCarriersPath(language);
+  const distributorsPath = getFoodDistributorsPath(language);
+  const isHome = location.pathname === "/";
+
+  const goToAudit = () => {
+    if (isHome) {
+      document.getElementById("whitepaper")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    navigate("/#whitepaper");
+  };
 
   return (
-    <footer id="footer" className="bg-foreground text-background">
-      <div className="container mx-auto px-4">
-        {/* Primary CTA — enlarged */}
-        <div className="py-24 md:py-32 text-center border-b border-background/15">
-          <div className="max-w-3xl mx-auto rounded-2xl border border-primary/25 bg-primary/10 px-6 py-12 md:px-12 md:py-16 ring-1 ring-primary/20">
+    <footer id="footer" className="section-full bg-foreground text-background">
+      <div className="section-full-inner w-full">
+        <div className="py-16 md:py-24 text-center border-b border-background/15">
+          <div className="max-w-4xl mx-auto rounded-2xl border border-primary/25 bg-primary/10 px-6 py-12 md:px-12 md:py-16 ring-1 ring-primary/20">
             <h3 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-5 leading-tight">
               {t("footer.ctaTitle")}
             </h3>
@@ -24,7 +42,7 @@ export const FooterSection = () => {
               <Button
                 size="lg"
                 className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-10 py-7 h-auto text-lg rounded-lg min-h-[3.5rem] w-full sm:w-auto"
-                onClick={() => window.open(CALENDLY_URL, "_blank")}
+                onClick={goToAudit}
               >
                 <Calendar className="mr-2 h-6 w-6 shrink-0" />
                 {t("cta.demo")}
@@ -51,7 +69,13 @@ export const FooterSection = () => {
                 className="h-9 w-auto max-h-10 brightness-0 invert opacity-95"
               />
             </Link>
-            <nav className="flex gap-6 text-sm">
+            <nav className="flex flex-wrap justify-center gap-4 md:gap-6 text-sm">
+              <Link to={carriersPath} className="hover:text-primary transition-colors">
+                {t("footer.navCarriers")}
+              </Link>
+              <Link to={distributorsPath} className="hover:text-primary transition-colors">
+                {t("footer.navDistributors")}
+              </Link>
               <Link to={aboutPath} className="hover:text-primary transition-colors">
                 {t("nav.about")}
               </Link>
@@ -63,6 +87,9 @@ export const FooterSection = () => {
             <p>{t("footer.address")}</p>
             <p className="pt-2">{t("footer.parentCompany")}</p>
             <p>{t("footer.parentTagline")}</p>
+            <p className="pt-2">{t("footer.compliance")}</p>
+            <p>{t("footer.segments")}</p>
+            <p>{t("footer.site")}</p>
             <p>
               <a
                 href={PROCOL_CORP_URL}

@@ -8,20 +8,19 @@ export const StatsBar = () => {
   const isInView = useInView(ref, { once: true, margin: "-50px" });
 
   const stats = [
-    { value: t("stats.invoicesCleared"), label: t("stats.invoicesClearedLabel") },
-    { value: t("stats.toInvoice"), label: t("stats.toInvoiceLabel") },
-    { value: t("stats.unlocked"), label: t("stats.unlockedLabel") },
-    { value: t("stats.podsDigitized"), label: t("stats.podsDigitizedLabel") },
+    { value: t("stats.stat1"), label: t("stats.stat1Label") },
+    { value: t("stats.stat2"), label: t("stats.stat2Label") },
+    { value: t("stats.stat3"), label: t("stats.stat3Label") },
   ];
 
   return (
-    <section ref={ref} className="py-12 md:py-16 bg-card border-y border-border/50">
-      <div className="container mx-auto px-4">
+    <section ref={ref} className="section-full py-16 md:py-20 bg-card border-y border-border/50">
+      <div className="section-full-inner">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 max-w-5xl mx-auto"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-10 max-w-4xl mx-auto"
         >
           {stats.map((stat, index) => (
             <motion.div
