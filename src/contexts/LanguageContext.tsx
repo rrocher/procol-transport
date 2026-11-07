@@ -10,18 +10,18 @@ interface LanguageContextType {
 
 const META = {
   fr: {
-    title: 'Procol — Facturation automatique pour distributeurs alimentaires et transporteurs québécois',
+    title: "Procol : Livré aujourd'hui. Facturé aujourd'hui.",
     description:
-      'Procol automatise le cycle complet — bons de livraison capturés, factures EDI transmises chez Metro le soir même. 6 à 8 heures de saisie éliminées par semaine. Données hébergées au Canada.',
+      "Pour les distributeurs alimentaires, les producteurs qui livrent et les transporteurs québécois. Chaque commande devient une livraison confirmée, puis une facture le jour même.",
     ogDescription:
-      '6 à 8 heures de saisie éliminées par semaine. BOL → facture EDI Metro le soir même. Données au Canada. Entreprise québécoise.',
+      "Livré aujourd'hui. Facturé aujourd'hui.",
   },
   en: {
-    title: 'Procol — Automated invoicing for Quebec food distributors and carriers',
+    title: 'Procol: Delivered today. Invoiced today.',
     description:
-      'Procol automates the full cycle — delivery notes captured, EDI invoices sent to Metro the same evening. 6 to 8 hours of data entry eliminated per week. Data hosted in Canada.',
+      'For Quebec food distributors, producers who deliver, and carriers. Every order becomes a confirmed delivery, then an invoice the same day.',
     ogDescription:
-      '6–8 hours of data entry eliminated per week. BOL → Metro EDI invoice the same evening. Data in Canada. Quebec company.',
+      'Delivered today. Invoiced today.',
   },
 } as const;
 
@@ -42,24 +42,60 @@ function syncDocumentMeta(language: Language) {
   setMetaTag('name', 'description', meta.description);
   setMetaTag('property', 'og:title', meta.title);
   setMetaTag('property', 'og:description', meta.ogDescription);
-  setMetaTag('name', 'theme-color', '#2d5a9e');
+  setMetaTag('name', 'theme-color', '#007a6e');
 }
 
 const translations: Record<Language, Record<string, string>> = {
   en: {
     // Hero
-    'hero.taglineLead': 'For Quebec carriers and food distributors',
-    'hero.headline': 'Your delivery notes become invoices — the same evening as the delivery.',
+    'hero.taglineLead': 'Delivered today. Invoiced today.',
+    'hero.headline': 'From order to invoice. Automatically.',
     'hero.subheadline':
-      'Procol captures your delivery notes, reads them automatically, and sends the EDI invoice to Metro, Loblaw, or IGA the same evening. No re-entry. In French.',
-    'hero.stat1': '-7h / week',
-    'hero.stat1Label': 'manual data entry',
-    'hero.stat2': 'Same day',
-    'hero.stat2Label': 'delivery → EDI',
-    'hero.stat3': '0',
-    'hero.stat3Label': 're-keying',
-    'hero.cta.primary': 'Get a free audit — 48h on your own delivery notes',
-    'hero.cta.secondary': 'Talk to the team',
+      'Procol Flow automates order intake, delivery tracking, and invoice sending. Less re-keying, less paper, and faster billing.',
+    'hero.audience': 'Built for Quebec distributors, producers, and carriers.',
+    'hero.contrast': 'Your system records what happened. Procol makes it happen.',
+    'hero.stat1': 'Invoiced the same day',
+    'hero.stat2': 'One action for the driver',
+    'hero.stat3': 'No hardware',
+    'hero.stat4': 'No setup fee',
+    'hero.youAre': 'You are:',
+    'hero.seg.distributors': 'distributor',
+    'hero.seg.producers': 'producer',
+    'hero.seg.carriers': 'carrier',
+    'hero.cta.primary': 'Start the free audit →',
+    'hero.cta.note': 'A 20-minute call, no commitment',
+    'hero.cta.secondary': 'See how it works',
+    'hero.trust': 'Quebec company since 1978 · Data hosted in Canada · Set up for you in a few days',
+    'hero.flow1.time': '8:42 a.m.',
+    'hero.flow1.status': 'Order received',
+    'hero.flow1.detail': 'Customer email → order created automatically',
+    'hero.flow2.time': '2:32 p.m.',
+    'hero.flow2.status': 'Delivery confirmed',
+    'hero.flow2.detail': 'Validated by the driver',
+    'hero.flow3.time': '2:33 p.m.',
+    'hero.flow3.status': 'Proof recorded',
+    'hero.flow3.detail': 'Signature and documents linked to the order',
+    'hero.flow4.time': '2:35 p.m.',
+    'hero.flow4.status': 'Invoice sent',
+    'hero.flow4.detail': 'Synced with the accounting software',
+    'hero.flow.amount': '$1,284.60',
+    'hero.flow.company': 'Atelier Boréal',
+    'hero.flow.address': '1200, rue des Érables, Québec',
+    'hero.flow.invoice': 'FAC-2048',
+    'hero.flow.signed': 'A. Lavoie',
+    'hero.flow1.label': 'Order',
+    'hero.flow2.label': 'Driver’s phone',
+    'hero.flow3.label': 'Proof',
+    'hero.flow4.label': 'Invoice',
+    'paper.headline': 'And when paper is required?',
+    'paper.body':
+      'Paper is the exception. Procol handles it only when someone still asks for a slip. Confirmation on the driver’s phone stays the rule.',
+    'paper.slipLabel': 'Fictional document',
+    'paper.slipTitle': 'Delivery slip',
+    'paper.slipFrom': 'From',
+    'paper.slipTo': 'Delivered to',
+    'paper.slipOrder': 'Order',
+    'paper.slipLine': 'Maple syrup 12×540 ml × 2',
     'hero.avant': 'Before',
     'hero.apres': 'After',
     'hero.disputeBanner': 'DISPUTE: MISSING DOCUMENT',
@@ -78,36 +114,38 @@ const translations: Record<Language, Record<string, string>> = {
     'foundMoney.deliveries': 'Deliveries per month',
     'foundMoney.avgValue': 'Average delivery value ($)',
     'foundMoney.result': 'You could be losing {amount}/year',
-    'foundMoney.cta': 'Verify on your own delivery notes →',
+    'foundMoney.cta': 'Estimate it on your own numbers →',
     'foundMoney.close': 'Close',
 
     // How it works
-    'howItWorks.headline': 'From delivery to EDI invoice — the same evening',
-    'howItWorks.time': '< 1 hour',
-    'howItWorks.step1.title': 'Delivery note received',
-    'howItWorks.step1.body': 'Email, scan, photo, or WhatsApp',
-    'howItWorks.step2.title': 'Procol reads it',
-    'howItWorks.step2.body': 'Printed and handwritten',
-    'howItWorks.step3.title': 'Data verified',
-    'howItWorks.step3.body': 'Checked automatically',
-    'howItWorks.step4.title': 'EDI invoice sent',
-    'howItWorks.step4.body': 'Transmitted to Metro',
+    'howItWorks.headline': 'From the order to the invoice',
+    'howItWorks.time': 'No re-keying, no required paper',
+    'howItWorks.step1.title': 'Order captured',
+    'howItWorks.step1.body': 'Email, WhatsApp, or a photo',
+    'howItWorks.step2.title': 'Prep confirmed by exception',
+    'howItWorks.step2.body': 'Your team steps in only when something does not match',
+    'howItWorks.step3.title': 'Delivery confirmed',
+    'howItWorks.step3.body': 'The recipient confirms on the driver’s phone',
+    'howItWorks.step4.title': 'Invoice the same day',
+    'howItWorks.step4.body': 'In QuickBooks, or directly in Procol',
+    'howItWorks.step5.title': 'Gaps stay visible',
+    'howItWorks.step5.body': 'A delivery with no invoice shows up. The team steps in only for that gap.',
 
     // Dirty Data Section
-    'dirtydata.headline': 'How Procol handles your documents',
+    'dirtydata.headline': 'Orders and delivery notes, read as they arrive',
     'dirtydata.subtext':
-      'Generic OCR fails on logistics documents. Procol is trained on millions of messy delivery notes.',
+      'Phone, WhatsApp, email, photo, or paper. It all enters the same cycle, through to the invoice.',
     'dirtydata.step1.title': 'Capture from anywhere',
     'dirtydata.step1.body':
-      'Ingest delivery notes from email, your current systems, partner portals, EDI, mobile uploads, or scans—one pipeline, no chasing every attachment by hand.',
+      'Orders and delivery notes from phone, email, WhatsApp, your systems, portals, or scans: one pipeline, no chasing every message by hand.',
     'dirtydata.step2.title': 'Extract and validate data',
     'dirtydata.step2.body': 'We read your documents and check that everything is complete and correct.',
     'dirtydata.step3.title': 'Send to your systems automatically',
     'dirtydata.step3.body': 'Clean data and documents are sent to your current systems or customers.',
     'dirtydata.before': 'Before: Unreadable delivery note',
     'dirtydata.after': 'After: Data extracted',
-    'dirtydata.extractedBadge': 'Data extracted — ready for your systems',
-    'dirtydata.cta': 'Automate your delivery notes',
+    'dirtydata.extractedBadge': 'Data extracted, ready for your systems',
+    'dirtydata.cta': 'See the cycle on your documents',
     'dirtydata.dragHint': 'Drag to compare',
     'dirtydata.invoiceSoldTo': 'Sold to',
     'dirtydata.invoiceDeliveredTo': 'Delivered to',
@@ -115,56 +153,62 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Multi-source capture diagram
     'multiSource.title': 'Multi-channel capture',
-    'multiSource.subtitle': 'Delivery notes and proof of delivery from every channel you already use',
+    'multiSource.subtitle': 'Orders, delivery notes, and proof of delivery from the channels you already use',
     'multiSource.email': 'Email',
     'multiSource.tms': 'Your systems',
     'multiSource.portal': 'Portals',
     'multiSource.edi': 'EDI',
-    'multiSource.mobile': 'Driver apps',
+    'multiSource.mobile': 'Driver’s phone',
     'multiSource.scan': 'Scans & photos',
     'multiSource.hub': 'Procol',
     'multiSource.hubTagline': 'One pipeline for every source',
     'multiSource.output': 'Billing · Accounting · EDI',
 
     // Stats bar
-    'stats.stat1': '-7h / week',
-    'stats.stat1Label': 'manual data entry',
-    'stats.stat2': 'Same day',
-    'stats.stat2Label': 'delivery → EDI',
-    'stats.stat3': '0',
-    'stats.stat3Label': 're-keying',
+    'pillars.headline': 'What changes for you',
+    'pillars.contrast':
+      'With a classic suite, your people learn the system. With Procol, the system learns your people.',
+    'pillars.p1.title': 'Cash',
+    'pillars.p1.body': 'Invoiced the day of the delivery.',
+    'pillars.p2.title': 'Capacity',
+    'pillars.p2.body': 'Grow without hiring a billing clerk.',
+    'pillars.p3.title': 'Nothing slips',
+    'pillars.p3.body': 'Delivered means invoiced. Proof of receipt comes before the invoice.',
+    'pillars.p4.title': 'Nothing to change',
+    'pillars.p4.body': 'A few days to go live. No setup fee. No tablet.',
 
     'socialProof.headline': 'Trusted by teams across transport and distribution',
 
-    'whoFor.headline': 'Built for Quebec food distributors and carriers',
+    'whoFor.headline': 'Same core. Three ways it is set up.',
     'whoFor.subtext':
-      'Built for operations and finance leaders who need clean proof of delivery and faster billing.',
-    'whoFor.card1.title': 'Quebec carriers',
-    'whoFor.card1.b1': 'Your drivers come back with paper delivery notes — Procol reads them automatically',
-    'whoFor.card1.b2': 'Invoice generated in under an hour after delivery',
-    'whoFor.card1.b3': 'Grow without hiring just to manage the paperwork',
-    'whoFor.card2.title': 'Food distributors — Metro · Loblaw · IGA',
-    'whoFor.card2.b1': 'Delivery notes captured and EDI sent the same evening',
-    'whoFor.card2.b2': '1.4% of deliveries are never invoiced — Procol detects them',
-    'whoFor.card2.b3': 'Orders by phone, email, or WhatsApp processed automatically',
-    'whoFor.card3.title': 'Billing and collections team',
-    'whoFor.card3.b1': '80% of delivery notes processed automatically — only exceptions to validate',
-    'whoFor.card3.b2': 'Proof of delivery found in 30 seconds during a customer dispute',
-    'whoFor.card3.b3': 'Data hosted in Canada — Law 25 compliance',
+      'What changes is the line (goods or freight), who pays, and whether a banner needs an 810 EDI.',
+    'whoFor.card1.title': 'Food distributors',
+    'whoFor.card1.b1': 'Product lines, from the customer order to the delivery',
+    'whoFor.card1.b2': 'The buyer of the goods is invoiced the same day',
+    'whoFor.card1.b3': '810 EDI when the banner requires it',
+    'whoFor.card1.cta': 'See it for distributors',
+    'whoFor.card2.title': 'Producers who deliver',
+    'whoFor.card2.b1': 'You deliver your own goods and invoice the merchandise',
+    'whoFor.card2.b2': 'The customer confirms receipt on the driver’s phone',
+    'whoFor.card2.b3': 'The invoice goes out the day of the delivery',
+    'whoFor.card2.cta': 'See it for producers',
+    'whoFor.card3.title': 'Carriers',
+    'whoFor.card3.b1': 'A transport request, confirmed by the recipient',
+    'whoFor.card3.b2': 'The shipper is invoiced the same day',
+    'whoFor.card3.b3': 'About 3 to 30 trucks, without adding a billing clerk',
+    'whoFor.card3.cta': 'See it for carriers',
 
     // Why Quebec
-    'whyQuebec.headline': 'The only tool built for Quebec reality',
-    'whyQuebec.p1.title': 'Data hosted in Canada',
-    'whyQuebec.p1.body': 'AWS ca-central-1 · Native Law 25 compliance',
-    'whyQuebec.p2.title': 'Native French',
+    'whyQuebec.headline': 'Nothing new for the driver to learn',
+    'whyQuebec.p1.title': 'The phone they already have',
+    'whyQuebec.p1.body': 'Confirmation happens on the driver’s phone. No tablet to buy or carry.',
+    'whyQuebec.p2.title': 'Quebec French',
     'whyQuebec.p2.body':
-      'Driver annotations in Quebec French understood. Francophone support. FR/EN interface.',
-    'whyQuebec.p3.title': 'Certified Canadian EDI',
-    'whyQuebec.p3.body':
-      'Metro · Loblaw · IGA · Jean Coutu via EDI Gateway Montreal. 7,000+ trading partner connections.',
-    'whyQuebec.p4.title': 'Since 1978',
-    'whyQuebec.p4.body':
-      'Procol Inc. has processed documents for the Quebec government, hospitals, and insurers for 47 years.',
+      'Notes and messages in Quebec French are understood. Francophone support. FR/EN interface.',
+    'whyQuebec.p3.title': 'Data in Canada',
+    'whyQuebec.p3.body': 'Hosted in Canada. Law 25 compliance. Your documents do not leave the country.',
+    'whyQuebec.p4.title': 'A few days, not a project',
+    'whyQuebec.p4.body': 'In production in a few days. No setup fee. No months-long rollout.',
 
     'cases.headline': 'From delayed invoices to same-day billing',
     'cases.subtext': 'Some real situations we see every day.',
@@ -172,79 +216,79 @@ const translations: Record<Language, Record<string, string>> = {
     'cases.labelComplication': 'Complication',
     'cases.labelResolution': 'Resolution',
     'cases.study1.situation':
-      'Quebec carrier — 300 deliveries per week, drivers returning with paper delivery notes in the evening.',
+      'Quebec carrier: 300 deliveries per week, drivers returning with paper delivery notes in the evening.',
     'cases.study1.complication':
-      '7 hours per week of manual re-entry. Average 4-day delay between delivery and invoice. Cash constantly tied up.',
+      'Paper comes back in the evening. The invoice waits 3 to 4 days. Cash stays tied up until someone re-keys the note.',
     'cases.study1.resolution':
-      'Delivery notes read automatically on receipt. Invoices generated in under an hour. 0 hours of re-keying.',
+      'The recipient confirms on the driver’s phone. The shipper is invoiced the same day. Paper only if someone asks for it.',
     'cases.study2.situation':
-      'Quebec food distributor — daily deliveries to Metro, Loblaw, and IGA.',
+      'Quebec food distributor: daily deliveries to Metro, Loblaw, and IGA.',
     'cases.study2.complication':
-      'Manual re-entry of delivery notes into the EDI system. 6 to 7 hours per week. Invoice sent 3 to 4 days after delivery.',
+      'Delivery notes are re-keyed into the EDI system. The invoice leaves 3 to 4 days after the delivery.',
     'cases.study2.resolution':
-      'Delivery note captured, 810 EDI sent to Metro the same evening. 1.4% of unbilled deliveries detected and recovered automatically.',
+      'Order, confirmed delivery, and 810 EDI the same day. A delivery with no invoice stays visible.',
     'cases.study3.situation':
-      'Controller at a food distributor — responsible for invoicing and collections.',
+      'Producer who delivers their own goods: invoicing still starts when the truck is back.',
     'cases.study3.complication':
-      'Impossible to know in real time if all deliveries of the week were invoiced. Manual monthly reconciliation.',
+      'The order lived in a call or a message. The invoice waits until someone rebuilds it from paper.',
     'cases.study3.resolution':
-      'Real-time dashboard: completed deliveries, invoices issued, gaps detected. Found money counter visible every morning.',
+      'The customer confirms receipt. The goods are invoiced the same day. A delivery with no invoice stays visible.',
     'cases.cta': 'See if Procol matches your reality →',
 
     'faq.headline': 'Frequently asked questions',
-    'faq.q1': 'What types of delivery notes can Procol read?',
+    'faq.q1': 'Do we still need paper delivery notes?',
     'faq.a1':
-      'Procol reads all formats of delivery notes and proofs of receipt — scanned paper, driver photos, PDF, email. It handles printed documents AND handwritten annotations. Crumpled notes, illegible stamps, signatures across the text — that is exactly what we were built for.',
-    'faq.q2': 'Does Procol replace my accounting system?',
+      'Paper is the exception. The recipient confirms on the driver’s phone, and that confirmation is required before the invoice. A paper note exists only when someone still asks for one.',
+    'faq.q2': 'Does Procol replace our accounting?',
     'faq.a2':
-      'No. Procol integrates alongside what you already use — QuickBooks, Sage, Acomba, Faxinating, or your internal system. Extracted data goes straight into your current system. You change nothing about how you work.',
+      'Procol can connect to the accounting you already use, or hold the sales books itself: invoices, receivables, and taxes collected. Payroll, suppliers, and financial statements stay outside the product.',
     'faq.q3': 'How soon can we get started?',
     'faq.a3':
-      'First results in 5 days. You send us your usual delivery notes, we configure Procol for your specific reality, and you see the first note processed automatically within the week. No 3-month implementation project.',
+      'The audit of your documents is ready in 48 hours. You are in production in a few days, not a multi-month implementation project.',
     'faq.q4': 'How much does it cost?',
     'faq.a4':
-      'From $500/month for the delivery notes module. The inbound orders module (phone, email, WhatsApp) adds $300/month. Most of our clients start with a free audit of their notes to see if the investment makes sense — no commitment.',
+      'The cycle covers order taking and invoicing. From $500/month for deliveries and invoices, plus $300/month for inbound orders (email or WhatsApp). Most clients start with a free audit, no commitment.',
     'faq.q5': 'Where is my data stored?',
     'faq.a5':
-      'Exclusively in Canada — AWS servers in Montreal (ca-central-1). Your data never leaves the country. Native Law 25 compliance. NDA available before you start. Quebec company since 1978 — we understand local market requirements.',
+      'Exclusively in Canada: AWS servers in Montreal (ca-central-1). Your data never leaves the country. Native Law 25 compliance. NDA available before you start. Quebec company since 1978. We understand local market requirements.',
     'faq.q6': 'Does Procol work in French?',
     'faq.a6':
-      'Yes — Procol was built for the Quebec francophone market. Notes annotated by drivers in French are read and understood natively. Our support team is francophone. The interface is available in French and English.',
+      'Yes. Procol was built for the Quebec francophone market. Notes annotated by drivers in French are read and understood natively. Our support team is francophone. The interface is available in French and English.',
     'faq.q7':
-      'My delivery notes arrive by email, scan, and photo — can Procol handle everything at once?',
+      'Orders and delivery notes arrive by email, WhatsApp, scan, and photo: can Procol handle everything at once?',
     'faq.a7':
-      'Yes. Procol automatically consolidates all your delivery notes regardless of channel — driver email, office scan, WhatsApp photo, S3, portal. Everything lands in the same unified flow and is processed the same way.',
+      'Yes. Email, WhatsApp, scan, or photo all land in the same cycle and are processed the same way, through to the invoice.',
     'faq.q8': 'Can Procol receive orders from my restaurant customers?',
     'faq.a8':
-      'Yes — that is the Order Entry Module. Your customers can order by phone, email, SMS, or WhatsApp. Procol transcribes the order, validates it against your catalog, creates the quote automatically, and sends a confirmation to the restaurant in under 5 minutes. Without your team picking up the phone.',
+      'Yes. Order taking is part of the cycle. Customers order by email or WhatsApp. Procol reads the order, checks it against your catalog, and confirms on the same channel. Your team only steps in for exceptions.',
     'faq.q9': 'Can Procol send EDI invoices directly to Metro or Loblaw?',
     'faq.a9':
-      'Yes. We are certified via EDI Gateway Montreal — the local EDI network with 7,000+ trading partner connections including Metro, Loblaw, and IGA. The 810 EDI goes out automatically the same evening as the validated delivery. You no longer need to go through Faxinating manually.',
+      'Yes. We are certified via EDI Gateway Montreal, the local EDI network with 7,000+ trading partner connections including Metro, Loblaw, and IGA. The 810 EDI goes out the same day as the validated delivery. You no longer key it into Faxinating by hand.',
 
     'common.line': 'Line',
     'common.total': 'Total',
     'common.days': 'days',
 
     // Integrations
-    'integrations.headline': "We integrate with what you already use. We don't replace it.",
+    'integrations.headline': 'Connect to the books you have, or let Procol hold the sales books.',
     'integrations.tagline':
-      'QuickBooks · Sage · Acomba · Faxinating · EDI Gateway · Your TMS · Your ERP — Procol connects to all of them. Structured data goes where it needs to go, automatically.',
-    'integrations.cta': 'See how it works on your delivery notes →',
+      'QuickBooks · Sage · Acomba · Faxinating · EDI Gateway · Your TMS · Your ERP: possible connections. The invoice still goes out the day of the delivery.',
+    'integrations.cta': 'See how it works on your cycle →',
     'integrations.driver': 'Your systems',
     'integrations.logic': 'Procol Logic',
     'integrations.erp': 'Billing & accounting',
 
     // Manual task reduction
-    'manual.headline': '6 to 8 hours recovered per week. The invoice goes out the same day as the delivery.',
-    'manual.subtext': 'Your team handles exceptions. Procol handles the rest — automatically.',
+    'manual.headline': 'Invoiced the day of the delivery. Your team only sees what does not match.',
+    'manual.subtext': 'Your team handles exceptions. Procol handles the rest, from the order to the invoice.',
     'manual.benefit1':
-      'Delivery notes received by email, scan, driver photo, or WhatsApp — Procol reads them all and validates them automatically. Any format, any channel.',
+      'Orders by email or WhatsApp, and delivery notes by scan, photo, or message. Procol reads them and validates them. Any format, any channel.',
     'manual.benefit2':
-      'Your team only sees deliveries that need a decision — missing quantity, driver refusal, missing signature. Everything else passes without intervention.',
+      'Your team only sees deliveries that need a decision: missing quantity, driver refusal, missing signature. Everything else passes without intervention.',
     'manual.benefit3':
-      'Current average delay: 3 to 5 days between delivery and invoice. With Procol: same day. Cash freed faster, without changing your accountant or your system.',
-    'manual.ctaLead': 'Ready to see it on your own documents?',
-    'manual.cta': 'See how it works on your delivery notes →',
+      'Current delay: 3 to 4 days between delivery and invoice. With Procol: the same day, in the books you already use or in Procol.',
+    'manual.ctaLead': 'Ready to see it on your own operation?',
+    'manual.cta': 'See how it works on your cycle →',
 
     // Dashboard
     'dashboard.headline': 'See your cash flow in real time',
@@ -253,22 +297,23 @@ const translations: Record<Language, Record<string, string>> = {
 
     // CTAs
     'cta.demo': 'Start the free audit →',
+    'cta.demoShort': 'Free audit →',
     'cta.audit': 'Estimate your impact',
     'cta.contact': 'Talk to the team',
     'cta.riskReversal': 'Result in 48 hours. No commitment.',
     'dashboard.cta.secondary': 'Estimate your ROI',
-    'sticky.copy': 'Estimate what your document workflow is costing you.',
-    'sticky.copyDemo': 'Want to see how Procol removes this cost?',
-    'sticky.cta.primary': 'Calculate your manual entry cost',
+    'sticky.copy': 'Delivered today. Invoiced today.',
+    'sticky.copyDemo': 'Want the cycle on your own documents?',
+    'sticky.cta.primary': 'Calculate your hours and cash',
     'sticky.cta.demo': 'Get a free audit',
     'calculator.trustLine': '15-minute intro call. No commitment.',
-    'footer.ctaTitle': 'See how much you leave on the table every month.',
+    'footer.ctaTitle': 'See the cycle on your own documents.',
     'footer.ctaLine':
-      'Send us 10 of your recent delivery notes. We tell you exactly what we can automate — on your own documents, in 48 hours. Free.',
+      'Send us 10 recent documents from your cycle. In 48 hours we show what Procol can automate, on your own operation, not a generic sample. Free.',
 
     // Calculator
-    'calculator.headline': 'How much is your document workflow costing you?',
-    'calculator.subtext': 'Use both calculators to see your cash and admin impact in minutes.',
+    'calculator.headline': 'How many hours and how much money is your cycle costing you?',
+    'calculator.subtext': 'Two calculators: cash tied up by billing delay, and hours lost to manual entry.',
     'calculator.mode.treasury': 'Cash flow',
     'calculator.mode.manual': 'Manual entry',
     'calculator.treasury.title': 'Cash flow calculator',
@@ -312,7 +357,7 @@ const translations: Record<Language, Record<string, string>> = {
     'calculator.form.company': 'Company name',
     'calculator.form.submit': 'Receive my detailed report',
     'calculator.form.trust': 'Your data stays in Quebec. No spam. One email with your report.',
-    'calculator.form.privacy': 'Privacy policy applies.',
+    'calculator.form.privacy': 'Data hosted in Canada. Law 25 applies.',
     'calculator.form.success': 'Report sent. Want to see how Procol removes this cost?',
     'calculator.form.demoCta': 'See a 15-minute demo',
 
@@ -326,21 +371,49 @@ const translations: Record<Language, Record<string, string>> = {
     'footer.parentTagline': 'Quebec document-processing company since 1978.',
     'footer.parentLink': 'procol.qc.ca',
     'footer.compliance': 'Data hosted in Canada · Law 25 compliance',
-    'footer.segments': 'Food distribution · Road transport · Quebec',
+    'footer.segments': 'Food distribution · Producers · Road transport · Quebec',
     'footer.site': 'procoltransport.com',
     'footer.navCarriers': 'Carriers',
-    'footer.navDistributors': 'Food distributors',
+    'footer.navDistributors': 'Distributors',
+    'footer.navProducers': 'Producers',
 
     // Nav
+    'nav.solutions': 'Solutions',
     'nav.dirtydata': 'How it works',
     'nav.integrations': 'Integrations',
     'nav.manual': 'Less manual work',
     'nav.dashboard': 'Dashboard',
     'nav.calculator': 'Calculator',
     'nav.about': 'About',
+    'nav.team': 'Team',
     'nav.carriers': 'Carriers',
-    'nav.distributors': 'Food distributors',
+    'nav.distributors': 'Distributors',
+    'nav.producers': 'Producers',
     'nav.menu': 'Menu',
+
+    'team.headline': 'The team',
+    'team.subheadline':
+      'The people who talk with Quebec distributors and carriers, and who hear the same problem every week.',
+    'team.pierre.role': 'Founder',
+    'team.pierre.alt': 'Portrait of Pierre Boulay',
+    'team.pierre.linkedin': "Pierre Boulay's LinkedIn profile",
+    'team.virgo.role': 'Director of business development',
+    'team.virgo.alt': 'Portrait of Virgo Edgar',
+    'team.virgo.q1':
+      'What surprised me most, talking with Quebec food distributors:',
+    'team.virgo.q2': 'They know exactly where the problem is.',
+    'team.virgo.q3':
+      'They know EDI data entry takes too long. They know some deliveries are never invoiced. They know the billing delay ties up cash.',
+    'team.virgo.q4': "What they don't know is that the problem is now solved.",
+    'team.francois.role': 'Director',
+    'team.francois.alt': 'Portrait of François Marceau',
+    'team.francois.q1':
+      "The real cost of hiring in food distribution is not the driver's wage.",
+    'team.francois.q2':
+      "It's the billing clerk you add every time you add 30 restaurant customers.",
+    'team.francois.q3':
+      'You haul more. You deliver more. And you hire someone to manage the paperwork of what you already haul.',
+    'team.francois.q4': 'That link should be breakable.',
 
     // About page
     'about.title': 'About Procol',
@@ -378,12 +451,12 @@ const translations: Record<Language, Record<string, string>> = {
     'about.tollFree': 'Toll-free',
 
     // Whitepaper / free audit
-    'whitepaper.headline': 'Free report on your own delivery notes',
+    'whitepaper.headline': 'A free audit of your cycle, on your own documents',
     'whitepaper.subtext':
-      'Send us 10 of your most complex delivery notes. In 48 hours, we show you what Procol extracts — on your own documents, not a generic sample.',
-    'whitepaper.bullet1': 'What Procol extracts from your real delivery notes',
-    'whitepaper.bullet2': 'How same-day EDI invoicing works for Metro, Loblaw, and IGA',
-    'whitepaper.bullet3': 'Hours you can recover from manual re-entry each week',
+      'Send us 10 recent orders or delivery notes. In 48 hours we show what Procol automates, on your own documents, not a generic sample.',
+    'whitepaper.bullet1': 'What Procol reads from your real orders and delivery notes',
+    'whitepaper.bullet2': 'How same-day invoicing works, including EDI for Metro, Loblaw, and IGA',
+    'whitepaper.bullet3': 'Same-day invoicing on your own cycle, without a months-long project',
     'whitepaper.cta': 'Get my free audit →',
     'whitepaper.emailLabel': 'Your email address',
     'whitepaper.emailHint': 'Enter your email to receive your report',
@@ -395,7 +468,7 @@ const translations: Record<Language, Record<string, string>> = {
     'thankYou.title': 'Thanks for signing up',
     'thankYou.message': 'Your report is ready to download.',
     'thankYou.download': 'Download report',
-    'thankYou.inbox': "Check your inbox — we've also sent you the link.",
+    'thankYou.inbox': "Check your inbox. We've also sent you the link.",
     'thankYou.back': 'Back to home',
 
     // NotFound
@@ -403,69 +476,126 @@ const translations: Record<Language, Record<string, string>> = {
     'notFound.message': 'Oops! Page not found.',
     'notFound.back': 'Return to Home',
 
-    // Segment — Carriers
-    'carriers.headline':
-      "When you add trucks, you shouldn't have to add staff to handle the paperwork.",
+    // Segment: Carriers
+    'carriers.headline': 'The shipper is invoiced the day the delivery is confirmed.',
     'carriers.subheadline':
-      'Procol reads your delivery notes automatically — from the note signed by the driver to an invoice ready in under an hour. Zero re-keying.',
-    'carriers.stat1': '-7h / week',
-    'carriers.stat1Label': 'of data entry',
-    'carriers.stat2': '< 1h',
-    'carriers.stat2Label': 'delivery note → invoice',
-    'carriers.stat3': '0',
-    'carriers.stat3Label': 'manual re-keying',
-    'carriers.flow1': 'Signed delivery note',
-    'carriers.flow2': 'Email / scan / photo',
-    'carriers.flow3': 'Procol reads',
-    'carriers.flow4': 'Invoice generated',
-    'carriers.flow5': 'Accounting export',
-    'carriers.painTitle': 'The paperwork trap',
-    'carriers.pain':
-      'Every extra truck generates delivery notes that must come back to the office, be checked, entered, and reconciled. At some point, you hire a billing clerk. Not to haul more — to manage the paperwork of what you already haul.',
-    'carriers.roiTitle': 'The ROI decision takes 30 seconds',
-    'carriers.roi':
-      'A billing clerk costs $45,000 to $60,000/year. Procol costs $500/month. The decision takes 30 seconds.',
-    'carriers.cta': 'Get a free audit — 48h on your own delivery notes',
+      'For Quebec carriers with about 3 to 30 trucks. The request comes in by email or WhatsApp. The recipient confirms on the driver’s phone. The shipper is invoiced the same day.',
+    'carriers.stat1': 'Same day',
+    'carriers.stat1Label': 'confirmed delivery → invoice',
+    'carriers.stat2': 'One action',
+    'carriers.stat2Label': 'when everything matches',
+    'carriers.stat3': 'No tablet',
+    'carriers.stat3Label': 'the driver’s phone',
+    'carriers.flow1': 'Transport request',
+    'carriers.flow2': 'Recipient confirms',
+    'carriers.flow3': 'Shipper invoiced',
+    'carriers.flow4': 'Gaps stay visible',
+    'carriers.block1Title': 'The paperwork trap',
+    'carriers.block1':
+      'Every extra truck brings notes back to the office to be checked and re-keyed. At some point you hire a billing clerk, not to haul more, but to manage the paper of what you already haul.',
+    'carriers.block2Title': 'Grow without that hire',
+    'carriers.block2':
+      'Deliveries and invoices are $500/month. No setup fee. Your team only steps in when something does not match.',
+    'carriers.cta': 'Start the free audit, 48h on your cycle',
 
-    // Segment — Food distributors
-    'distributors.headline':
-      'From the restaurant order to the EDI invoice at Metro — the same evening.',
+    // Segment: Food distributors
+    'distributors.headline': 'From the product order to the invoice, the same day.',
     'distributors.subheadline':
-      'Procol receives orders from your customers (by phone, email, or WhatsApp), processes your delivery notes, and transmits the 810 EDI automatically. No re-keying. In French.',
+      'For Quebec food distributors. The order arrives by email or WhatsApp. The recipient confirms the delivery. The invoice, including an 810 EDI when a banner requires it, goes out the same day.',
     'distributors.stat1': 'Same day',
-    'distributors.stat1Label': 'delivery → Metro EDI',
-    'distributors.stat2': '-7h / week',
-    'distributors.stat2Label': 'of EDI data entry',
-    'distributors.stat3': '1.4%',
-    'distributors.stat3Label': 'unbilled deliveries detected',
-    'distributors.flow1': 'Restaurant orders',
-    'distributors.flow2': 'Delivery completed',
-    'distributors.flow3': 'Delivery note captured',
-    'distributors.flow4': 'Metro EDI ✓',
-    'distributors.ediTitle': 'Certified Canadian EDI',
-    'distributors.edi':
-      'Procol is certified via EDI Gateway Montreal — the Quebec EDI network with Metro, Loblaw, IGA, Jean Coutu. The 810 goes out the same evening. Your 3 to 4 days of delay become 0.',
-    'distributors.foundTitle': 'Found money',
-    'distributors.found':
-      'On average, 1.4% of completed deliveries never generate an invoice. On $5M revenue, that is $70,000/year disappearing silently. Procol detects them automatically.',
-    'distributors.cta': 'Get a free audit — 48h on your own delivery notes',
+    'distributors.stat1Label': 'order → invoice',
+    'distributors.stat2': '810 EDI',
+    'distributors.stat2Label': 'when the banner requires it',
+    'distributors.stat3': 'One action',
+    'distributors.stat3Label': 'when everything matches',
+    'distributors.flow1': 'Product order',
+    'distributors.flow2': 'Recipient confirms',
+    'distributors.flow3': 'Invoice the same day',
+    'distributors.flow4': '810 EDI if required',
+    'distributors.block1Title': 'Banners that require an 810',
+    'distributors.block1':
+      'Metro, Loblaw, IGA, and Jean Coutu through EDI Gateway Montreal. The 810 leaves the day the delivery is confirmed. The 3 to 4 day wait ends.',
+    'distributors.block2Title': 'Delivered means invoiced',
+    'distributors.block2':
+      'A completed delivery with no invoice stays visible. Your team only steps in for the gap. Proof of receipt is required before the invoice.',
+    'distributors.cta': 'Start the free audit, 48h on your cycle',
+
+    'producers.headline': 'You deliver what you produce. The invoice leaves the same day.',
+    'producers.subheadline':
+      'For producers who deliver their own goods and still invoice from messages, paper, and re-keying. The customer confirms receipt. The merchandise is invoiced the same day.',
+    'producers.stat1': 'Same day',
+    'producers.stat1Label': 'delivery → invoice',
+    'producers.stat2': 'Goods',
+    'producers.stat2Label': 'you invoice the merchandise',
+    'producers.stat3': 'No tablet',
+    'producers.stat3Label': 'the driver’s phone',
+    'producers.flow1': 'Customer order',
+    'producers.flow2': 'You deliver',
+    'producers.flow3': 'Customer confirms',
+    'producers.flow4': 'Invoice the same day',
+    'producers.block1Title': 'The invoice waits for the truck',
+    'producers.block1':
+      'The order lived in a call or a message. Billing starts when someone rebuilds it from the paper that came back with the driver.',
+    'producers.block2Title': 'The buyer of the goods pays',
+    'producers.block2':
+      'Lines are products, not freight. Deliveries and invoices are $500/month. Inbound orders, when you want them, are $300/month. No setup fee.',
+    'producers.cta': 'Start the free audit, 48h on your cycle',
 
     'lang.switch': 'FR',
   },
   fr: {
     // Hero
-    'hero.taglineLead': 'Pour les transporteurs et distributeurs alimentaires québécois',
-    'hero.headline': 'Vos bons de livraison deviennent des factures — le soir même de la livraison.',
+    'hero.taglineLead': "Livré aujourd'hui. Facturé aujourd'hui.",
+    'hero.headline': 'De la commande à la facture. Automatiquement.',
     'hero.subheadline':
-      'Procol capture vos bons de livraison, les lit automatiquement et transmet la facture EDI à Metro, Loblaw ou IGA le soir même. Sans ressaisie. En français.',
-    'hero.stat1': '-7h / semaine',
-    'hero.stat1Label': 'saisie manuelle',
-    'hero.stat2': 'Même jour',
-    'hero.stat2Label': 'livraison → EDI',
-    'hero.stat3': '0',
-    'hero.stat3Label': 'ressaisie',
-    'hero.cta.primary': 'Obtenir un audit gratuit — 48h sur vos propres bons',
-    'hero.cta.secondary': "Parler à l'équipe",
+      "Procol Flow automatise la réception des commandes, le suivi des livraisons et l'envoi des factures. Moins de saisie, moins de papier et une facturation plus rapide.",
+    'hero.audience':
+      'Conçu pour les distributeurs, les producteurs et les transporteurs québécois.',
+    'hero.contrast':
+      'Votre système enregistre ce qui s’est passé. Procol fait en sorte que ça se passe.',
+    'hero.stat1': 'Facturé le jour même',
+    'hero.stat2': 'Une action pour le chauffeur',
+    'hero.stat3': 'Aucun matériel',
+    'hero.stat4': 'Aucuns frais d’installation',
+    'hero.youAre': 'Vous êtes :',
+    'hero.seg.distributors': 'distributeur',
+    'hero.seg.producers': 'producteur',
+    'hero.seg.carriers': 'transporteur',
+    'hero.cta.primary': "Démarrer l'audit gratuit →",
+    'hero.cta.note': 'Appel de 20 minutes, sans engagement',
+    'hero.cta.secondary': 'Voir comment ça marche',
+    'hero.trust':
+      'Entreprise québécoise depuis 1978 · Données hébergées au Canada · Configuré pour vous en quelques jours',
+    'hero.flow1.time': '08 h 42',
+    'hero.flow1.status': 'Commande reçue',
+    'hero.flow1.detail': 'Courriel client → commande créée automatiquement',
+    'hero.flow2.time': '14 h 32',
+    'hero.flow2.status': 'Livraison confirmée',
+    'hero.flow2.detail': 'Livraison validée par le chauffeur',
+    'hero.flow3.time': '14 h 33',
+    'hero.flow3.status': 'Preuve enregistrée',
+    'hero.flow3.detail': 'Signature et documents associés à la commande',
+    'hero.flow4.time': '14 h 35',
+    'hero.flow4.status': 'Facture envoyée',
+    'hero.flow4.detail': 'Synchronisée avec le logiciel comptable',
+    'hero.flow.amount': '1 284,60 $',
+    'hero.flow.company': 'Atelier Boréal',
+    'hero.flow.address': '1200, rue des Érables, Québec',
+    'hero.flow.invoice': 'FAC-2048',
+    'hero.flow.signed': 'A. Lavoie',
+    'hero.flow1.label': 'Commande',
+    'hero.flow2.label': 'Téléphone du chauffeur',
+    'hero.flow3.label': 'Preuve',
+    'hero.flow4.label': 'Facture',
+    'paper.headline': 'Et quand le papier est exigé ?',
+    'paper.body':
+      'Le papier est l’exception. Procol le traite seulement si quelqu’un demande encore un bon. La confirmation sur le téléphone du chauffeur reste la règle.',
+    'paper.slipLabel': 'Document fictif',
+    'paper.slipTitle': 'Bon de livraison',
+    'paper.slipFrom': 'Expéditeur',
+    'paper.slipTo': 'Livré à',
+    'paper.slipOrder': 'Commande',
+    'paper.slipLine': 'Sirop d’érable 12×540 ml × 2',
     'hero.avant': 'Avant',
     'hero.apres': 'Après',
     'hero.disputeBanner': 'LITIGE : DOCUMENT MANQUANT',
@@ -485,39 +615,69 @@ const translations: Record<Language, Record<string, string>> = {
     'foundMoney.deliveries': 'Livraisons par mois',
     'foundMoney.avgValue': "Valeur moyenne d'une livraison ($)",
     'foundMoney.result': 'Vous perdez potentiellement {amount}/an',
-    'foundMoney.cta': 'Vérifier sur vos propres bons →',
+    'foundMoney.cta': 'Estimez-le sur vos chiffres →',
     'foundMoney.close': 'Fermer',
 
     // How it works
-    'howItWorks.headline': 'De la livraison à la facture EDI — le soir même',
-    'howItWorks.time': '< 1 heure',
-    'howItWorks.step1.title': 'Bon reçu',
-    'howItWorks.step1.body': 'Courriel, scan, photo ou WhatsApp',
-    'howItWorks.step2.title': 'Procol lit',
-    'howItWorks.step2.body': 'Imprimé + manuscrit',
-    'howItWorks.step3.title': 'Données vérifiées',
-    'howItWorks.step3.body': 'Automatiquement',
-    'howItWorks.step4.title': 'Facture EDI transmise',
-    'howItWorks.step4.body': 'Chez Metro',
+    'howItWorks.headline': 'De la commande à la facture',
+    'howItWorks.time': 'Sans ressaisie, sans papier obligatoire',
+    'howItWorks.step1.title': 'Commande captée',
+    'howItWorks.step1.body': 'Courriel, WhatsApp ou photo',
+    'howItWorks.step2.title': 'Préparation confirmée par exception',
+    'howItWorks.step2.body': 'L’équipe n’intervient que si quelque chose ne concorde pas',
+    'howItWorks.step3.title': 'Livraison confirmée',
+    'howItWorks.step3.body': 'Le destinataire confirme sur le téléphone du chauffeur',
+    'howItWorks.step4.title': 'Facture le jour même',
+    'howItWorks.step4.body': 'Dans QuickBooks ou directement dans Procol',
+    'howItWorks.step5.title': 'Les écarts restent visibles',
+    'howItWorks.step5.body': 'Une livraison sans facture se voit. L’équipe n’intervient que pour cet écart.',
 
     // Nav
+    'nav.solutions': 'Solutions',
     'nav.dirtydata': 'Comment ça marche',
     'nav.integrations': 'Intégrations',
     'nav.manual': 'Moins de manuel',
     'nav.dashboard': 'Tableau de bord',
     'nav.calculator': 'Calculateur',
     'nav.about': 'À propos',
+    'nav.team': 'Équipe',
     'nav.carriers': 'Transporteurs',
-    'nav.distributors': 'Distributeurs alimentaires',
+    'nav.distributors': 'Distributeurs',
+    'nav.producers': 'Producteurs',
     'nav.menu': 'Menu',
 
+    'team.headline': "L'équipe",
+    'team.subheadline':
+      'Les gens qui parlent aux distributeurs et aux transporteurs québécois, et qui entendent le même problème chaque semaine.',
+    'team.pierre.role': 'Fondateur',
+    'team.pierre.alt': 'Portrait de Pierre Boulay',
+    'team.pierre.linkedin': 'Profil LinkedIn de Pierre Boulay',
+    'team.virgo.role': "Directrice de développement d'affaires",
+    'team.virgo.alt': 'Portrait de Virgo Edgar',
+    'team.virgo.q1':
+      "Ce qui m'a le plus surpris en parlant à des distributeurs alimentaires québécois :",
+    'team.virgo.q2': 'Ils savent exactement où est leur problème.',
+    'team.virgo.q3':
+      "Ils savent que la saisie EDI prend trop de temps. Ils savent qu'il y a des livraisons non facturées. Ils savent que le délai de facturation immobilise du cash.",
+    'team.virgo.q4':
+      "Ce qu'ils ne savent pas, c'est que le problème est maintenant résolu.",
+    'team.francois.role': 'Directeur',
+    'team.francois.alt': 'Portrait de François Marceau',
+    'team.francois.q1':
+      "Le vrai coût d'embauche dans la distribution alimentaire n'est pas le salaire du chauffeur.",
+    'team.francois.q2':
+      "C'est la commis à la facturation qu'on ajoute chaque fois qu'on ajoute 30 clients restaurants.",
+    'team.francois.q3':
+      'On transporte plus. On livre plus. Et on embauche pour gérer le papier de ce qu’on transporte déjà.',
+    'team.francois.q4': 'Ce lien-là devrait pouvoir être brisé.',
+
     // Dirty Data Section
-    'dirtydata.headline': 'Comment Procol traite vos documents',
+    'dirtydata.headline': 'Commandes et bons, lus tels qu’ils arrivent',
     'dirtydata.subtext':
-      "L'OCR générique échoue sur les documents logistiques. Procol est entraîné sur des millions de bons de livraison « désordonnés ».",
+      'Appel, WhatsApp, courriel, photo ou bon papier : tout entre dans le même cycle, jusqu’à la facture.',
     'dirtydata.step1.title': 'Capturer partout',
     'dirtydata.step1.body':
-      'Intégrez les bons de livraison depuis la boîte courriel, vos systèmes actuels, les portails partenaires, l’EDI, les envois mobiles ou les numérisations—un seul pipeline, sans courir après chaque pièce jointe à la main.',
+      'Commandes et bons depuis le téléphone, le courriel, WhatsApp, vos systèmes, les portails ou les numérisations : un seul pipeline, sans courir après chaque message.',
     'dirtydata.step2.title': 'Extraction et validation des données',
     'dirtydata.step2.body': 'Nous lisons vos documents et vérifions que tout est complet et exact.',
     'dirtydata.step3.title': 'Envoi automatique vers vos systèmes',
@@ -525,8 +685,8 @@ const translations: Record<Language, Record<string, string>> = {
       'Des données et documents propres sont acheminés vers vos systèmes actuels ou vos clients.',
     'dirtydata.before': 'Avant: Bon illisible',
     'dirtydata.after': 'Après: Données extraites',
-    'dirtydata.extractedBadge': 'Données extraites — prêtes pour vos systèmes',
-    'dirtydata.cta': 'Automatisez vos bons de livraison',
+    'dirtydata.extractedBadge': 'Données extraites, prêtes pour vos systèmes',
+    'dirtydata.cta': 'Voir le cycle sur vos documents',
     'dirtydata.dragHint': 'Glissez pour comparer',
     'dirtydata.invoiceSoldTo': 'Vendu à',
     'dirtydata.invoiceDeliveredTo': 'Livré à',
@@ -535,61 +695,63 @@ const translations: Record<Language, Record<string, string>> = {
     // Multi-source capture diagram
     'multiSource.title': 'Capture multi-canal',
     'multiSource.subtitle':
-      'Bons de livraison et preuves de livraison depuis chaque canal que vous utilisez déjà',
+      'Commandes, bons et preuves de livraison, depuis les canaux que vous utilisez déjà',
     'multiSource.email': 'Courriel',
     'multiSource.tms': 'Vos systèmes',
     'multiSource.portal': 'Portails',
     'multiSource.edi': 'EDI',
-    'multiSource.mobile': 'Apps chauffeur',
+    'multiSource.mobile': 'Téléphone chauffeur',
     'multiSource.scan': 'Numérisations & photos',
     'multiSource.hub': 'Procol',
     'multiSource.hubTagline': 'Un pipeline pour toutes les sources',
     'multiSource.output': 'Facturation · Comptabilité · EDI',
 
     // Stats bar
-    'stats.stat1': '-7h / semaine',
-    'stats.stat1Label': 'saisie manuelle',
-    'stats.stat2': 'Même jour',
-    'stats.stat2Label': 'livraison → EDI',
-    'stats.stat3': '0',
-    'stats.stat3Label': 'ressaisie',
+    'pillars.headline': 'Ce que ça change pour vous',
+    'pillars.contrast':
+      'Avec une suite classique, vos gens apprennent le système. Avec Procol, le système apprend vos gens.',
+    'pillars.p1.title': 'Trésorerie',
+    'pillars.p1.body': 'Facturé le jour de la livraison.',
+    'pillars.p2.title': 'Capacité',
+    'pillars.p2.body': 'Grandir sans embaucher de commis.',
+    'pillars.p3.title': 'Zéro fuite',
+    'pillars.p3.body': 'Livré veut dire facturé. La preuve de réception précède la facture.',
+    'pillars.p4.title': 'Zéro changement',
+    'pillars.p4.body': 'Quelques jours pour être en production. Aucun frais d’installation. Aucune tablette.',
 
     'socialProof.headline':
       'Une solution adoptée par des équipes du transport et de la distribution',
 
-    'whoFor.headline': 'Conçu pour les distributeurs alimentaires et transporteurs québécois',
+    'whoFor.headline': 'Le même noyau. Trois façons de le configurer.',
     'whoFor.subtext':
-      'Pour les opérations et la finance qui ont besoin de preuves de livraison fiables et d’une facturation plus rapide.',
-    'whoFor.card1.title': 'Transporteurs québécois',
-    'whoFor.card1.b1':
-      'Vos chauffeurs reviennent avec des bons papier — Procol les lit automatiquement',
-    'whoFor.card1.b2': "Facture générée en moins d'une heure après la livraison",
-    'whoFor.card1.b3': 'Croître sans embaucher pour gérer le papier',
-    'whoFor.card2.title': 'Distributeurs alimentaires — Metro · Loblaw · IGA',
-    'whoFor.card2.b1': 'Bons de livraison capturés et EDI transmis le soir même',
-    'whoFor.card2.b2': '1,4% des livraisons ne sont jamais facturées — Procol les détecte',
-    'whoFor.card2.b3':
-      'Commandes par téléphone, email ou WhatsApp traitées automatiquement',
-    'whoFor.card3.title': 'Équipe facturation et recouvrement',
-    'whoFor.card3.b1':
-      '80% des bons traités automatiquement — seulement les exceptions à valider',
-    'whoFor.card3.b2':
-      "Preuve de livraison retrouvable en 30 secondes lors d'un litige client",
-    'whoFor.card3.b3': 'Données hébergées au Canada — conformité Loi 25',
+      'Ce qui change : les lignes (produits ou transport), qui paie, et l’EDI 810 quand une bannière l’exige.',
+    'whoFor.card1.title': 'Distributeurs alimentaires',
+    'whoFor.card1.b1': 'Des lignes de produits, de la commande du client à la livraison',
+    'whoFor.card1.b2': 'L’acheteur de la marchandise est facturé le jour même',
+    'whoFor.card1.b3': 'EDI 810 quand la bannière l’exige',
+    'whoFor.card1.cta': 'Voir pour les distributeurs',
+    'whoFor.card2.title': 'Producteurs qui livrent',
+    'whoFor.card2.b1': 'Vous livrez votre marchandise et vous la facturez',
+    'whoFor.card2.b2': 'Le client confirme la réception sur le téléphone du chauffeur',
+    'whoFor.card2.b3': 'La facture part le jour de la livraison',
+    'whoFor.card2.cta': 'Voir pour les producteurs',
+    'whoFor.card3.title': 'Transporteurs',
+    'whoFor.card3.b1': 'Une demande de transport, confirmée par le destinataire',
+    'whoFor.card3.b2': 'L’expéditeur est facturé le jour même',
+    'whoFor.card3.b3': 'Environ 3 à 30 camions, sans ajouter de commis à la facturation',
+    'whoFor.card3.cta': 'Voir pour les transporteurs',
 
     // Why Quebec
-    'whyQuebec.headline': 'Le seul outil conçu pour la réalité québécoise',
-    'whyQuebec.p1.title': 'Données hébergées au Canada',
-    'whyQuebec.p1.body': 'AWS ca-central-1 · Conformité Loi 25 native',
-    'whyQuebec.p2.title': 'Français natif',
+    'whyQuebec.headline': 'Rien de nouveau à apprendre pour le chauffeur',
+    'whyQuebec.p1.title': 'Le téléphone qu’il a déjà',
+    'whyQuebec.p1.body': 'La confirmation se fait sur le téléphone du chauffeur. Aucune tablette à acheter ni à transporter.',
+    'whyQuebec.p2.title': 'Français québécois',
     'whyQuebec.p2.body':
-      'Annotations chauffeurs en français québécois comprises. Support francophone. Interface FR/EN.',
-    'whyQuebec.p3.title': 'EDI canadien certifié',
-    'whyQuebec.p3.body':
-      'Metro · Loblaw · IGA · Jean Coutu via EDI Gateway Montréal. 7 000+ connexions trading partner.',
-    'whyQuebec.p4.title': 'Depuis 1978',
-    'whyQuebec.p4.body':
-      'Procol Inc. traite des documents pour le gouvernement du Québec, les hôpitaux et les assureurs depuis 47 ans.',
+      'Les notes et les messages en français québécois sont compris. Support francophone. Interface FR/EN.',
+    'whyQuebec.p3.title': 'Données au Canada',
+    'whyQuebec.p3.body': 'Hébergement au Canada. Conformité à la Loi 25. Vos documents ne quittent pas le pays.',
+    'whyQuebec.p4.title': 'Quelques jours, pas un projet',
+    'whyQuebec.p4.body': 'En production en quelques jours. Aucun frais d’installation. Pas de déploiement de plusieurs mois.',
 
     'cases.headline': 'Des factures retardées à la facturation le jour même',
     'cases.subtext': 'Quelques situations réelles que nous voyons au quotidien.',
@@ -597,82 +759,83 @@ const translations: Record<Language, Record<string, string>> = {
     'cases.labelComplication': 'Complication',
     'cases.labelResolution': 'Résolution',
     'cases.study1.situation':
-      'Transporteur québécois — 300 livraisons par semaine, chauffeurs qui rentrent avec des bons papier le soir.',
+      'Transporteur québécois : 300 livraisons par semaine, chauffeurs qui rentrent avec des bons papier le soir.',
     'cases.study1.complication':
-      '7 heures par semaine de ressaisie manuelle. Délai moyen de 4 jours entre livraison et facture. Cash immobilisé constamment.',
+      'Le papier revient le soir. La facture attend 3 à 4 jours. La trésorerie reste immobilisée tant que quelqu’un n’a pas ressaisi le bon.',
     'cases.study1.resolution':
-      "Bons lus automatiquement dès réception. Factures générées en moins d'une heure. 0 heure de ressaisie.",
+      'Le destinataire confirme sur le téléphone du chauffeur. L’expéditeur est facturé le jour même. Le papier seulement si quelqu’un le demande.',
     'cases.study2.situation':
-      'Distributeur alimentaire québécois — livraisons quotidiennes à Metro, Loblaw et IGA.',
+      'Distributeur alimentaire québécois : livraisons quotidiennes à Metro, Loblaw et IGA.',
     'cases.study2.complication':
-      'Ressaisie manuelle des bons de livraison dans le système EDI. 6 à 7 heures par semaine. Facture qui part 3 à 4 jours après la livraison.',
+      'Les bons sont ressaisis dans le système EDI. La facture part 3 à 4 jours après la livraison.',
     'cases.study2.resolution':
-      'BOL capturé, 810 EDI transmis à Metro le soir même. 1,4% de livraisons non facturées détectées et récupérées automatiquement.',
+      'Commande, livraison confirmée et EDI 810 le jour même. Une livraison sans facture reste visible.',
     'cases.study3.situation':
-      "Contrôleur d'un distributeur alimentaire — responsable de la facturation et du recouvrement.",
+      'Producteur qui livre sa marchandise : la facturation commence encore au retour du camion.',
     'cases.study3.complication':
-      "Impossible de savoir en temps réel si toutes les livraisons de la semaine ont été facturées. Réconciliation manuelle mensuelle.",
+      'La commande a vécu dans un appel ou un message. La facture attend que quelqu’un la reconstruise à partir du papier.',
     'cases.study3.resolution':
-      'Dashboard en temps réel : livraisons complétées, factures émises, écarts détectés. Found money counter visible chaque matin.',
+      'Le client confirme la réception. La marchandise est facturée le jour même. Une livraison sans facture reste visible.',
     'cases.cta': 'Voir si Procol correspond à votre réalité →',
 
     'faq.headline': 'Foire aux questions',
-    'faq.q1': 'Quels types de bons de livraison Procol peut-il lire ?',
+    'faq.q1': 'Est-ce qu’on a encore besoin de bons papier ?',
     'faq.a1':
-      "Procol lit tous les formats de bons de livraison et preuves de réception — papier scanné, photo du chauffeur, PDF, email. Il gère les documents imprimés ET les annotations manuscrites. Les bons froissés, les cachets illisibles, les signatures en travers du texte — c'est exactement pour ça qu'on a été conçu.",
-    'faq.q2': 'Est-ce que Procol remplace mon système comptable ?',
+      'Le papier est l’exception. Le destinataire confirme sur le téléphone du chauffeur, et cette confirmation est exigée avant la facture. Un bon papier n’existe que si quelqu’un le demande encore.',
+    'faq.q2': 'Est-ce que Procol remplace notre comptabilité ?',
     'faq.a2':
-      "Non. Procol s'intègre à côté de ce que vous utilisez — QuickBooks, Sage, Acomba, Faxinating, ou votre système interne. Les données extraites vont directement dans votre système actuel. Vous ne changez rien à vos habitudes de travail.",
+      'Procol peut se brancher à la comptabilité déjà en place, ou tenir lui-même les livres de ventes : factures, comptes clients et taxes perçues. La paie, les fournisseurs et les états financiers restent hors du produit.',
     'faq.q3': "En combien de temps est-ce qu'on peut commencer ?",
     'faq.a3':
-      "Les premiers résultats en 5 jours. Vous nous envoyez vos bons de livraison habituels, on configure Procol pour votre réalité spécifique, et vous voyez le premier bon traité automatiquement dans la semaine. Pas de projet d'implémentation de 3 mois.",
+      "L'audit de vos documents est prêt en 48 heures. La mise en production se fait en quelques jours, pas un projet de plusieurs mois.",
     'faq.q4': 'Combien ça coûte ?',
     'faq.a4':
-      "À partir de 500$/mois pour le module bons de livraison. Le module commandes entrantes (téléphone, email, WhatsApp) s'ajoute à 300$/mois. La plupart de nos clients commencent par un audit gratuit de leurs bons pour voir si l'investissement fait du sens — sans engagement.",
+      'Le cycle couvre la prise de commande et la facturation. À partir de 500 $/mois pour les livraisons et les factures, plus 300 $/mois pour les commandes entrantes (courriel ou WhatsApp). La plupart des clients commencent par un audit gratuit, sans engagement.',
     'faq.q5': 'Où sont stockées mes données ?',
     'faq.a5':
-      "Exclusivement au Canada — serveurs AWS à Montréal (ca-central-1). Vos données ne quittent jamais le pays. Conformité Loi 25 native. Accord de confidentialité signable avant de commencer. Entreprise québécoise depuis 1978 — on comprend les exigences du marché local.",
+      "Exclusivement au Canada : serveurs AWS à Montréal (ca-central-1). Vos données ne quittent jamais le pays. Conformité Loi 25 native. Accord de confidentialité signable avant de commencer. Entreprise québécoise depuis 1978. On comprend les exigences du marché local.",
     'faq.q6': 'Est-ce que Procol fonctionne en français ?',
     'faq.a6':
-      "Oui — Procol a été conçu pour le marché québécois francophone. Les bons annotés par les chauffeurs en français sont lus et compris nativement. Notre équipe de support est francophone. L'interface est disponible en français et en anglais.",
+      "Oui. Procol a été conçu pour le marché québécois francophone. Les bons annotés par les chauffeurs en français sont lus et compris nativement. Notre équipe de support est francophone. L'interface est disponible en français et en anglais.",
     'faq.q7':
-      'Mes bons arrivent par email, scan et photo — est-ce que Procol peut tout gérer en même temps ?',
+      'Les commandes et les bons arrivent par courriel, WhatsApp, scan et photo : est-ce que Procol peut tout gérer en même temps ?',
     'faq.a7':
-      "Oui. Procol regroupe automatiquement tous vos bons peu importe leur canal d'entrée — email du chauffeur, scan au bureau, photo WhatsApp, S3, portail. Tout arrive dans le même flux unifié et est traité de la même façon.",
+      "Oui. Courriel, WhatsApp, scan ou photo : tout arrive dans le même cycle et est traité de la même façon, jusqu'à la facture.",
     'faq.q8':
       'Est-ce que Procol peut recevoir les commandes de mes clients restaurants ?',
     'faq.a8':
-      "Oui — c'est le Module Order Entry. Vos clients peuvent commander par téléphone, email, SMS ou WhatsApp. Procol transcrit la commande, la valide contre votre catalogue, crée le devis automatiquement, et envoie une confirmation au restaurant en moins de 5 minutes. Sans que votre équipe décroche le téléphone.",
+      "Oui. La prise de commande fait partie du cycle. Vos clients commandent par courriel ou WhatsApp. Procol lit la commande, la vérifie contre votre catalogue et confirme sur le même canal. Votre équipe n'intervient que pour les exceptions.",
     'faq.q9':
       'Procol peut-il envoyer les factures EDI directement à Metro ou Loblaw ?',
     'faq.a9':
-      "Oui. On est certifié via EDI Gateway Montréal — le réseau EDI local avec 7 000+ connexions trading partner incluant Metro, Loblaw et IGA. Le 810 EDI part automatiquement le soir même de la livraison validée. Vous n'avez plus besoin de passer par Faxinating manuellement.",
+      "Oui. On est certifié via EDI Gateway Montréal, le réseau EDI local avec 7 000+ connexions trading partner incluant Metro, Loblaw et IGA. Le 810 EDI part le jour même de la livraison validée. Vous n'avez plus à le saisir dans Faxinating à la main.",
 
     'common.line': 'Ligne',
     'common.total': 'Total',
     'common.days': 'jours',
 
     // Integrations
-    'integrations.headline': "On s'intègre à ce que vous utilisez déjà. On ne le remplace pas.",
+    'integrations.headline': 'Branchez-vous à vos livres, ou laissez Procol tenir les livres de ventes.',
     'integrations.tagline':
-      'QuickBooks · Sage · Acomba · Faxinating · EDI Gateway · Votre TMS · Votre ERP — Procol se connecte à tous. Les données structurées vont là où elles doivent aller, automatiquement.',
-    'integrations.cta': 'Voir comment ça fonctionne sur vos bons →',
+      'QuickBooks · Sage · Acomba · Faxinating · EDI Gateway · Votre TMS · Votre ERP : des connexions possibles. La facture part quand même le jour de la livraison.',
+    'integrations.cta': 'Voir comment ça fonctionne sur votre cycle →',
     'integrations.driver': 'Vos systèmes',
     'integrations.logic': 'Logique Procol',
     'integrations.erp': 'Facturation et comptabilité',
 
     // Manual task reduction
     'manual.headline':
-      '6 à 8 heures récupérées par semaine. La facture part le jour même de la livraison.',
-    'manual.subtext': 'Votre équipe gère les exceptions. Procol gère le reste — automatiquement.',
+      'Facturé le jour de la livraison. Votre équipe ne voit que ce qui ne concorde pas.',
+    'manual.subtext':
+      'Votre équipe gère les exceptions. Procol gère le reste, de la commande à la facture.',
     'manual.benefit1':
-      'Bons de livraison reçus par email, scan, photo du chauffeur ou WhatsApp — Procol les lit tous et les valide automatiquement. Peu importe le format, peu importe le canal.',
+      'Commandes par courriel ou WhatsApp, et bons de livraison par scan, photo ou message. Procol les lit et les valide. Peu importe le format, peu importe le canal.',
     'manual.benefit2':
-      'Votre équipe voit uniquement les livraisons qui nécessitent une décision — quantité manquante, refus chauffeur, signature absente. Tout le reste passe sans intervention.',
+      'Votre équipe voit uniquement les livraisons qui nécessitent une décision : quantité manquante, refus chauffeur, signature absente. Tout le reste passe sans intervention.',
     'manual.benefit3':
-      'Délai actuel moyen : 3 à 5 jours entre livraison et facture. Avec Procol : même jour. Cash libéré plus rapidement, sans changer votre comptable ni votre système.',
-    'manual.ctaLead': 'Prêt à le voir sur vos propres documents ?',
-    'manual.cta': 'Voir comment ça fonctionne sur vos bons →',
+      'Délai actuel : 3 à 4 jours entre livraison et facture. Avec Procol : le jour même, dans les livres déjà en place ou dans Procol.',
+    'manual.ctaLead': 'Prêt à le voir sur votre cycle ?',
+    'manual.cta': 'Voir comment ça fonctionne sur votre cycle →',
 
     // Dashboard
     'dashboard.headline': 'Visualisez votre trésorerie en temps réel',
@@ -683,23 +846,24 @@ const translations: Record<Language, Record<string, string>> = {
 
     // CTAs
     'cta.demo': "Démarrer l'audit gratuit →",
+    'cta.demoShort': 'Audit gratuit →',
     'cta.audit': 'Estimer votre impact',
     'cta.contact': "Parler à l'équipe",
     'cta.riskReversal': 'Résultat en 48 heures. Aucun engagement.',
     'dashboard.cta.secondary': 'Estimer votre ROI',
-    'sticky.copy': 'Estimez ce que votre flux documentaire vous coûte.',
-    'sticky.copyDemo': 'Voulez-vous voir comment Procol élimine ce coût?',
-    'sticky.cta.primary': 'Calculez votre coût de saisie',
+    'sticky.copy': 'Livré aujourd’hui. Facturé aujourd’hui.',
+    'sticky.copyDemo': 'Vous voulez le cycle sur vos propres documents ?',
+    'sticky.cta.primary': 'Calculez vos heures et votre trésorerie',
     'sticky.cta.demo': 'Obtenir un audit gratuit',
     'calculator.trustLine': 'Appel exploratoire de 15 min. Sans engagement.',
-    'footer.ctaTitle': 'Voyez combien vous laissez sur la table chaque mois.',
+    'footer.ctaTitle': 'Voyez le cycle sur vos propres documents.',
     'footer.ctaLine':
-      "Envoyez-nous 10 de vos bons de livraison récents. On vous dit exactement ce qu'on peut automatiser — sur vos propres documents, en 48 heures. Gratuit.",
+      "Envoyez-nous 10 documents récents de votre cycle. En 48 heures, on vous dit ce que Procol peut automatiser, sur votre réalité, pas sur un exemple générique. Gratuit.",
 
     // Calculator
-    'calculator.headline': 'Combien votre flux documentaire vous coûte-t-il ?',
+    'calculator.headline': 'Combien d’heures et d’argent votre cycle vous coûte-t-il ?',
     'calculator.subtext':
-      'Utilisez les deux calculateurs pour estimer votre impact trésorerie et administratif.',
+      'Deux calculateurs : la trésorerie immobilisée par le délai de facturation, et les heures perdues en saisie.',
     'calculator.mode.treasury': 'Trésorerie',
     'calculator.mode.manual': 'Saisie manuelle',
     'calculator.treasury.title': 'Calculateur de trésorerie',
@@ -744,7 +908,7 @@ const translations: Record<Language, Record<string, string>> = {
     'calculator.form.submit': 'Recevoir mon rapport détaillé',
     'calculator.form.trust':
       'Vos données restent au Québec. Aucun spam. Un seul email avec votre rapport.',
-    'calculator.form.privacy': 'Politique de confidentialité applicable.',
+    'calculator.form.privacy': 'Données hébergées au Canada. Loi 25 applicable.',
     'calculator.form.success':
       'Rapport envoyé. Voulez-vous voir comment Procol élimine ce coût?',
     'calculator.form.demoCta': 'Voir une démo de 15 minutes',
@@ -760,10 +924,11 @@ const translations: Record<Language, Record<string, string>> = {
       'Entreprise québécoise de traitement documentaire depuis 1978.',
     'footer.parentLink': 'procol.qc.ca',
     'footer.compliance': 'Données hébergées au Canada · Conformité Loi 25',
-    'footer.segments': 'Distribution alimentaire · Transport routier · Québec',
+    'footer.segments': 'Distribution alimentaire · Producteurs · Transport routier · Québec',
     'footer.site': 'procoltransport.com',
     'footer.navCarriers': 'Transporteurs',
-    'footer.navDistributors': 'Distributeurs alimentaires',
+    'footer.navDistributors': 'Distributeurs',
+    'footer.navProducers': 'Producteurs',
 
     // About page
     'about.title': 'À propos de Procol',
@@ -801,13 +966,13 @@ const translations: Record<Language, Record<string, string>> = {
     'about.tollFree': 'Sans frais',
 
     // Whitepaper / free audit
-    'whitepaper.headline': 'Rapport gratuit sur vos propres bons de livraison',
+    'whitepaper.headline': 'Un audit de votre cycle, sur vos propres documents',
     'whitepaper.subtext':
-      "Envoyez-nous 10 de vos bons de livraison les plus complexes. En 48 heures, on vous montre ce que Procol en extrait — sur vos propres documents, pas sur un exemple générique.",
-    'whitepaper.bullet1': 'Ce que Procol extrait de vos vrais bons de livraison',
+      'Envoyez-nous 10 commandes ou bons récents. En 48 heures, on vous montre ce que Procol automatise, sur vos documents, pas sur un exemple générique.',
+    'whitepaper.bullet1': 'Ce que Procol lit dans vos vraies commandes et vos vrais bons',
     'whitepaper.bullet2':
-      'Comment la facturation EDI le jour même fonctionne pour Metro, Loblaw et IGA',
-    'whitepaper.bullet3': 'Les heures que vous pouvez récupérer de la ressaisie chaque semaine',
+      'Comment la facturation le jour même fonctionne, y compris l’EDI pour Metro, Loblaw et IGA',
+    'whitepaper.bullet3': 'La facturation le jour même, sur votre propre cycle, sans projet de plusieurs mois',
     'whitepaper.cta': 'Recevoir mon audit gratuit →',
     'whitepaper.emailLabel': 'Votre adresse courriel',
     'whitepaper.emailHint': 'Entrez votre courriel pour recevoir votre rapport',
@@ -819,7 +984,7 @@ const translations: Record<Language, Record<string, string>> = {
     'thankYou.title': 'Merci de vous être inscrit',
     'thankYou.message': 'Votre rapport est prêt à télécharger.',
     'thankYou.download': 'Télécharger le rapport',
-    'thankYou.inbox': 'Consultez votre boîte mail — nous vous avons aussi envoyé le lien.',
+    'thankYou.inbox': 'Consultez votre boîte mail. Nous vous avons aussi envoyé le lien.',
     'thankYou.back': "Retour à l'accueil",
 
     // NotFound
@@ -827,52 +992,70 @@ const translations: Record<Language, Record<string, string>> = {
     'notFound.message': 'Oups! Page introuvable.',
     'notFound.back': "Retour à l'accueil",
 
-    // Segment — Carriers
-    'carriers.headline':
-      "Quand vous ajoutez des camions, vous ne devriez pas avoir à ajouter du personnel pour gérer les bons.",
+    // Segment: Carriers
+    'carriers.headline': 'L’expéditeur est facturé le jour où la livraison est confirmée.',
     'carriers.subheadline':
-      "Procol lit vos bons de livraison automatiquement — du bon signé par le chauffeur à la facture prête en moins d'une heure. Zéro ressaisie.",
-    'carriers.stat1': '-7h / semaine',
-    'carriers.stat1Label': 'de saisie',
-    'carriers.stat2': '< 1h',
-    'carriers.stat2Label': 'bon → facture',
-    'carriers.stat3': '0',
-    'carriers.stat3Label': 'ressaisie manuelle',
-    'carriers.flow1': 'Bon signé',
-    'carriers.flow2': 'Courriel / scan / photo',
-    'carriers.flow3': 'Procol lit',
-    'carriers.flow4': 'Facture générée',
-    'carriers.flow5': 'Export comptable',
-    'carriers.painTitle': 'Le piège du papier',
-    'carriers.pain':
-      "Chaque camion supplémentaire génère des bons de livraison qui doivent revenir au bureau, être vérifiés, saisis, et réconciliés. À un moment, on embauche une commis à la facturation. Pas pour transporter plus — pour gérer le papier de ce qu'on transporte déjà.",
-    'carriers.roiTitle': 'La décision ROI se fait en 30 secondes',
-    'carriers.roi':
-      'Une commis à la facturation coûte 45 000 à 60 000 $/an. Procol coûte 500 $/mois. La décision se fait en 30 secondes.',
-    'carriers.cta': 'Obtenir un audit gratuit — 48h sur vos propres bons',
+      'Pour les transporteurs québécois d’environ 3 à 30 camions. La demande arrive par courriel ou WhatsApp. Le destinataire confirme sur le téléphone du chauffeur. L’expéditeur est facturé le jour même.',
+    'carriers.stat1': 'Jour même',
+    'carriers.stat1Label': 'livraison confirmée → facture',
+    'carriers.stat2': 'Une action',
+    'carriers.stat2Label': 'si tout est conforme',
+    'carriers.stat3': 'Sans tablette',
+    'carriers.stat3Label': 'le téléphone du chauffeur',
+    'carriers.flow1': 'Demande de transport',
+    'carriers.flow2': 'Le destinataire confirme',
+    'carriers.flow3': 'L’expéditeur est facturé',
+    'carriers.flow4': 'Les écarts restent visibles',
+    'carriers.block1Title': 'Le piège du papier',
+    'carriers.block1':
+      'Chaque camion de plus ramène des bons au bureau, à vérifier et à ressaisir. À un moment, on embauche une commis à la facturation, pas pour transporter plus, mais pour gérer le papier de ce qu’on transporte déjà.',
+    'carriers.block2Title': 'Grandir sans cette embauche',
+    'carriers.block2':
+      'Les livraisons et les factures : 500 $/mois. Aucun frais d’installation. L’équipe n’intervient que lorsque quelque chose ne concorde pas.',
+    'carriers.cta': "Démarrer l'audit gratuit, 48 h sur votre cycle",
 
-    // Segment — Food distributors
-    'distributors.headline':
-      'De la commande du restaurant à la facture EDI chez Metro — le soir même.',
+    // Segment: Food distributors
+    'distributors.headline': 'De la commande de produits à la facture, le jour même.',
     'distributors.subheadline':
-      'Procol reçoit les commandes de vos clients (par téléphone, email ou WhatsApp), traite vos bons de livraison, et transmet le 810 EDI automatiquement. Sans ressaisie. En français.',
-    'distributors.stat1': 'Même jour',
-    'distributors.stat1Label': 'livraison → EDI Metro',
-    'distributors.stat2': '-7h / semaine',
-    'distributors.stat2Label': 'de saisie EDI',
-    'distributors.stat3': '1,4%',
-    'distributors.stat3Label': 'livraisons non facturées détectées',
-    'distributors.flow1': 'Restaurant commande',
-    'distributors.flow2': 'Livraison complétée',
-    'distributors.flow3': 'Bon capturé',
-    'distributors.flow4': 'EDI Metro ✓',
-    'distributors.ediTitle': 'EDI canadien certifié',
-    'distributors.edi':
-      'Procol est certifié via EDI Gateway Montréal — le réseau EDI québécois avec Metro, Loblaw, IGA, Jean Coutu. Le 810 part le soir même. Vos 3 à 4 jours de délai deviennent 0.',
-    'distributors.foundTitle': 'Found money',
-    'distributors.found':
-      "En moyenne, 1,4% des livraisons complétées ne génèrent jamais de facture. Sur 5M$ de CA, c'est 70 000$/an qui disparaissent silencieusement. Procol les détecte automatiquement.",
-    'distributors.cta': 'Obtenir un audit gratuit — 48h sur vos propres bons',
+      'Pour les distributeurs alimentaires québécois. La commande arrive par courriel ou WhatsApp. Le destinataire confirme la livraison. La facture, y compris un EDI 810 quand une bannière l’exige, part le jour même.',
+    'distributors.stat1': 'Jour même',
+    'distributors.stat1Label': 'commande → facture',
+    'distributors.stat2': 'EDI 810',
+    'distributors.stat2Label': 'quand la bannière l’exige',
+    'distributors.stat3': 'Une action',
+    'distributors.stat3Label': 'si tout est conforme',
+    'distributors.flow1': 'Commande de produits',
+    'distributors.flow2': 'Le destinataire confirme',
+    'distributors.flow3': 'Facture le jour même',
+    'distributors.flow4': 'EDI 810 si exigé',
+    'distributors.block1Title': 'Les bannières qui exigent un 810',
+    'distributors.block1':
+      'Metro, Loblaw, IGA et Jean Coutu via EDI Gateway Montréal. Le 810 part le jour où la livraison est confirmée. L’attente de 3 à 4 jours s’arrête.',
+    'distributors.block2Title': 'Livré veut dire facturé',
+    'distributors.block2':
+      'Une livraison complétée sans facture reste visible. L’équipe n’intervient que pour l’écart. La preuve de réception est exigée avant la facture.',
+    'distributors.cta': "Démarrer l'audit gratuit, 48 h sur votre cycle",
+
+    'producers.headline': 'Vous livrez ce que vous produisez. La facture part le jour même.',
+    'producers.subheadline':
+      'Pour les producteurs qui livrent leur marchandise et facturent encore à partir de messages, de papier et de ressaisie. Le client confirme la réception. La marchandise est facturée le jour même.',
+    'producers.stat1': 'Jour même',
+    'producers.stat1Label': 'livraison → facture',
+    'producers.stat2': 'Marchandise',
+    'producers.stat2Label': 'vous facturez les produits',
+    'producers.stat3': 'Sans tablette',
+    'producers.stat3Label': 'le téléphone du chauffeur',
+    'producers.flow1': 'Commande du client',
+    'producers.flow2': 'Vous livrez',
+    'producers.flow3': 'Le client confirme',
+    'producers.flow4': 'Facture le jour même',
+    'producers.block1Title': 'La facture attend le camion',
+    'producers.block1':
+      'La commande a vécu dans un appel ou un message. La facturation commence quand quelqu’un la reconstruit à partir du papier revenu avec le chauffeur.',
+    'producers.block2Title': 'C’est l’acheteur de la marchandise qui paie',
+    'producers.block2':
+      'Les lignes sont des produits, pas du transport. Livraisons et factures : 500 $/mois. Les commandes entrantes, si vous les voulez : 300 $/mois. Aucun frais d’installation.',
+    'producers.cta': "Démarrer l'audit gratuit, 48 h sur votre cycle",
 
     'lang.switch': 'EN',
   },

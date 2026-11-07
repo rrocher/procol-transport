@@ -376,12 +376,12 @@ export const CalculatorSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-10"
+          className="section-heading"
         >
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
+          <h2 className="section-title">
             {t("calculator.headline")}
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mt-4">
+          <p className="section-lead">
             {t("calculator.subtext")}
           </p>
         </motion.div>
@@ -391,7 +391,7 @@ export const CalculatorSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
           viewport={{ once: true }}
-          className="max-w-6xl mx-auto"
+          className="w-full"
         >
           <div className="mb-6 flex justify-center">
             <div className="inline-flex rounded-lg border border-border bg-background p-1">
@@ -420,7 +420,7 @@ export const CalculatorSection = () => {
                 ? t("calculator.treasury.title")
                 : t("calculator.manual.title")}
             </h3>
-            <p className="text-sm text-muted-foreground mb-6">
+            <p className="text-base text-muted-foreground mb-6 leading-relaxed">
               {activeCalculator === "treasury"
                 ? t("calculator.treasury.description")
                 : t("calculator.manual.description")}
@@ -903,10 +903,10 @@ export const CalculatorSection = () => {
                       >
                         {t("calculator.form.submit")}
                       </Button>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-sm text-muted-foreground">
                         {t("calculator.form.trust")}
                       </p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-sm text-muted-foreground">
                         {t("calculator.form.privacy")}
                       </p>
                     </form>

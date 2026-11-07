@@ -14,11 +14,8 @@ export const getCarriersPath = (language: string) =>
 export const getFoodDistributorsPath = (language: string) =>
   language === "fr" ? "/distributeurs-alimentaires" : "/food-distributors";
 
-/** Aggregate $ recovered this month from unbilled deliveries — update manually each month */
-export const FOUND_MONEY_THIS_MONTH = 47200;
-
-/** Assumed share of completed deliveries that never generate an invoice */
-export const FOUND_MONEY_UNBILLED_RATE = 0.014;
+export const getProducersPath = (language: string) =>
+  language === "fr" ? "/producteurs" : "/producers";
 
 // Lead magnet: CRM form action URL (ConvertKit, Mailchimp, etc.)
 export const LEADMAGNET_FORM_ACTION =

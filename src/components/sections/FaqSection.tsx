@@ -14,15 +14,15 @@ export const FaqSection = () => {
 
   return (
     <section id="faq" className="section-full py-16 md:py-20 bg-background">
-      <div className="section-full-inner max-w-3xl">
+      <div className="section-full-inner">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-10"
+          className="section-heading"
         >
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">
+          <h2 className="section-title">
             {t("faq.headline")}
           </h2>
         </motion.div>
@@ -33,13 +33,13 @@ export const FaqSection = () => {
           transition={{ duration: 0.45, delay: 0.05 }}
           viewport={{ once: true }}
         >
-          <Accordion type="single" collapsible className="w-full">
+          <Accordion type="single" collapsible className="mx-auto w-full max-w-5xl">
             {FAQ_IDS.map((n) => (
               <AccordionItem key={n} value={`item-${n}`}>
-                <AccordionTrigger className="text-left text-foreground hover:no-underline">
+                <AccordionTrigger className="text-left text-xl text-foreground hover:no-underline py-5">
                   {t(`faq.q${n}`)}
                 </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed">
+                <AccordionContent className="text-base text-muted-foreground leading-relaxed">
                   {t(`faq.a${n}`)}
                 </AccordionContent>
               </AccordionItem>

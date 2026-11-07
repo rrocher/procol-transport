@@ -28,16 +28,16 @@ export const MultiSourceCaptureDiagram = () => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45 }}
       viewport={{ once: true, margin: "-60px" }}
-      className="mb-12 max-w-4xl mx-auto"
+      className="mb-12"
       role="img"
       aria-label={`${t("multiSource.title")}. ${t("multiSource.subtitle")}`}
     >
       <div className="rounded-2xl border border-primary/25 bg-gradient-to-b from-primary/[0.06] to-muted/30 px-4 py-8 md:px-8 md:py-10 shadow-sm">
         <div className="text-center mb-6 md:mb-8">
-          <h3 className="font-display text-lg md:text-xl font-bold text-foreground">
+          <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground">
             {t("multiSource.title")}
           </h3>
-          <p className="text-sm text-muted-foreground mt-1 max-w-lg mx-auto text-pretty">
+          <p className="text-base text-muted-foreground mt-2 max-w-2xl mx-auto text-pretty">
             {t("multiSource.subtitle")}
           </p>
         </div>

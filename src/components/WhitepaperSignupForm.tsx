@@ -134,6 +134,7 @@ export const WhitepaperSignupForm = ({
               {t("whitepaper.cta")}
             </Button>
             <p className="text-sm text-muted-foreground">{t("whitepaper.trust")}</p>
+            <p className="text-sm text-muted-foreground">{t("calculator.form.privacy")}</p>
           </>
         )}
         {!hasFormAction && (
@@ -166,6 +167,7 @@ export const WhitepaperSignupForm = ({
               {t("whitepaper.cta")}
             </Button>
             <p className="text-sm text-muted-foreground">{t("whitepaper.trust")}</p>
+            <p className="text-sm text-muted-foreground">{t("calculator.form.privacy")}</p>
           </>
         )}
       </form>

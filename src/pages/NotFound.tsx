@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { Header } from "@/components/Header";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const NotFound = () => {
@@ -11,14 +12,17 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">{t("notFound.title")}</h1>
-        <p className="mb-4 text-xl text-muted-foreground">{t("notFound.message")}</p>
-        <Link to="/" className="text-primary underline hover:text-primary/90">
-          {t("notFound.back")}
-        </Link>
-      </div>
+    <div className="min-h-screen bg-background">
+      <Header />
+      <main className="section-full py-16 md:py-24">
+        <div className="section-full-inner">
+          <h1 className="page-title mb-6">{t("notFound.title")}</h1>
+          <p className="page-lead mb-8">{t("notFound.message")}</p>
+          <Link to="/" className="text-base font-medium text-primary hover:underline">
+            {t("notFound.back")}
+          </Link>
+        </div>
+      </main>
     </div>
   );
 };

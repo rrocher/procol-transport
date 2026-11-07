@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import { useState, useRef, useEffect } from "react";
 import { MultiSourceCaptureDiagram } from "@/components/diagrams/MultiSourceCaptureDiagram";
 import { Button } from "@/components/ui/button";
-import { InvoiceImage } from "@/components/InvoiceImage";
 
 const STEP_KEYS = [1, 2, 3] as const;
 
@@ -12,10 +11,7 @@ export const DirtyDataSection = () => {
   const [sliderPosition, setSliderPosition] = useState(50);
   const containerRef = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
-  const sampleLine =
-    language === "fr"
-      ? "BOLOGNAISE MIJOTEE 6X800ML — 1 × 42,58 $ = 42,58 $"
-      : "SIMMERED BOLOGNESE 6X800ML - 1 x CA$42.58 = CA$42.58";
+  const sampleLine = t("paper.slipLine");
   const sampleTotal = language === "fr" ? "42,58 $" : "CA$42.58";
 
   const handleMove = (clientX: number) => {
@@ -54,34 +50,35 @@ export const DirtyDataSection = () => {
   return (
     <section id="dirty-data" className="section-full py-16 md:py-20 bg-card">
       <div className="section-full-inner">
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-12 lg:items-start mb-12 text-center lg:text-left">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-              {t("dirtydata.headline")}
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0">
-              {t("dirtydata.subtext")}
-            </p>
-          </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+          className="section-heading"
+        >
+          <h2 className="section-title">
+            {t("dirtydata.headline")}
+          </h2>
+          <p className="section-lead">
+            {t("dirtydata.subtext")}
+          </p>
+        </motion.div>
 
+        <div className="mb-12">
           <motion.ul
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.05 }}
             viewport={{ once: true }}
-            className="space-y-5 text-left max-w-xl mx-auto lg:mx-0 lg:ml-auto"
+            className="grid gap-8 md:grid-cols-3"
           >
             {STEP_KEYS.map((n) => (
               <li key={n} className="border-l-2 border-primary/40 pl-4">
                 <p className="font-semibold text-foreground">
                   {t(`dirtydata.step${n}.title`)}
                 </p>
-                <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
+                <p className="text-base text-muted-foreground mt-1 leading-relaxed">
                   {t(`dirtydata.step${n}.body`)}
                 </p>
               </li>
@@ -96,7 +93,7 @@ export const DirtyDataSection = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="max-w-4xl mx-auto"
+          className="mx-auto max-w-5xl"
         >
           <div
             ref={containerRef}
@@ -104,8 +101,8 @@ export const DirtyDataSection = () => {
             onMouseDown={handleMouseDown}
             onTouchStart={handleMouseDown}
           >
-            <div className="absolute inset-0 overflow-hidden">
-              <InvoiceImage imgClassName="object-center scale-110" />
+            <div className="absolute inset-0 overflow-hidden bg-muted flex items-center justify-center p-6">
+              <p className="max-w-xs text-center text-sm text-muted-foreground">{t("paper.slipLabel")}</p>
               <div className="absolute bottom-4 left-4 text-white/80 text-sm font-medium drop-shadow bg-black/50 px-2 py-1 rounded">
                 {t("dirtydata.before")}
               </div>
@@ -123,7 +120,7 @@ export const DirtyDataSection = () => {
                         {t("hero.invoiceNum")}:
                       </span>
                       <span className="px-2 py-1 bg-primary/10 border border-primary/30 rounded font-mono text-foreground">
-                        16016663
+                        FAC-2048
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
@@ -139,7 +136,7 @@ export const DirtyDataSection = () => {
                         {t("dirtydata.invoiceSoldTo")}:
                       </span>
                       <span className="px-2 py-1 bg-primary/10 border border-primary/30 rounded text-foreground">
-                        METRO INC.
+                        Atelier Boréal
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
@@ -147,7 +144,7 @@ export const DirtyDataSection = () => {
                         {t("dirtydata.invoiceDeliveredTo")}:
                       </span>
                       <span className="px-2 py-1 bg-primary/10 border border-primary/30 rounded text-foreground">
-                        ALT LÀBE INC., La Pocatière (QC)
+                        1200, rue des Érables, Québec
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
@@ -155,7 +152,7 @@ export const DirtyDataSection = () => {
                         Émetteur:
                       </span>
                       <span className="px-2 py-1 bg-primary/10 border border-primary/30 rounded text-foreground">
-                        TRANSPORT PRO INC
+                        Livraison Nordique
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
@@ -163,7 +160,7 @@ export const DirtyDataSection = () => {
                         {t("dirtydata.invoiceOrder")}:
                       </span>
                       <span className="px-2 py-1 bg-primary/10 border border-primary/30 rounded font-mono text-foreground">
-                        7421490
+                        CMD-1184
                       </span>
                     </div>
                     <div className="border-t border-border pt-2 mt-2">
@@ -220,10 +217,10 @@ export const DirtyDataSection = () => {
             </div>
           </div>
 
-          <p className="text-center text-sm text-muted-foreground mt-4">
+          <p className="mt-4 text-center text-base text-muted-foreground">
             {t("dirtydata.dragHint")}
           </p>
-          <div className="flex justify-center mt-4">
+          <div className="mt-4 flex justify-center">
             <Button
               variant="outline"
               size="sm"

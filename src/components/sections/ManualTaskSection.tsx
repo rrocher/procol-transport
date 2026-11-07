@@ -1,8 +1,7 @@
+import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { motion } from "framer-motion";
 import { ArrowRight, FileCheck, Users, Zap } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
 
 const benefits = [
   { key: "manual.benefit1", icon: FileCheck },
@@ -25,18 +24,18 @@ export const ManualTaskSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="section-heading"
         >
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 text-balance">
+          <h2 className="section-title">
             {t("manual.headline")}
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-pretty">
+          <p className="section-lead">
             {t("manual.subtext")}
           </p>
         </motion.div>
 
         <motion.div
-          className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-10"
+          className="grid md:grid-cols-3 gap-8 mb-10"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-40px" }}
@@ -58,7 +57,7 @@ export const ManualTaskSection = () => {
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 text-primary">
                 <Icon className="w-6 h-6" />
               </div>
-              <p className="text-muted-foreground leading-relaxed text-pretty">{t(key)}</p>
+              <p className="text-base text-muted-foreground leading-relaxed text-pretty">{t(key)}</p>
             </motion.div>
           ))}
         </motion.div>
@@ -68,9 +67,9 @@ export const ManualTaskSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="flex flex-col items-center max-w-xl mx-auto text-center"
+          className="mx-auto flex max-w-xl flex-col items-center text-center"
         >
-          <p className="text-sm text-muted-foreground mb-4 text-pretty">{t("manual.ctaLead")}</p>
+          <p className="text-base text-muted-foreground mb-4 text-pretty">{t("manual.ctaLead")}</p>
           <Button
             type="button"
             size="lg"

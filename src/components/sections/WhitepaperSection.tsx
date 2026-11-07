@@ -1,8 +1,7 @@
+import { WhitepaperSignupForm } from "@/components/WhitepaperSignupForm";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { motion } from "framer-motion";
 import { BookOpen, Check } from "lucide-react";
-
-import { WhitepaperSignupForm } from "@/components/WhitepaperSignupForm";
 
 export const WhitepaperSection = () => {
   const { t } = useLanguage();
@@ -28,10 +27,10 @@ export const WhitepaperSection = () => {
             <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-primary/10 text-primary mb-6">
               <BookOpen className="w-7 h-7" />
             </div>
-            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+            <h2 className="section-title mb-4">
               {t("whitepaper.headline")}
             </h2>
-            <p className="text-lg text-muted-foreground mb-8">
+            <p className="section-lead mt-0 mb-8">
               {t("whitepaper.subtext")}
             </p>
             <ul className="space-y-3 mb-8">

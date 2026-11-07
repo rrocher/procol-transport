@@ -20,17 +20,17 @@ export const CaseStudiesSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="section-heading"
         >
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+          <h2 className="section-title">
             {t("cases.headline")}
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="section-lead">
             {t("cases.subtext")}
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="grid lg:grid-cols-3 gap-8">
           {studies.map((n, index) => (
             <motion.article
               key={n}
@@ -40,7 +40,7 @@ export const CaseStudiesSection = () => {
               viewport={{ once: true }}
               className="rounded-xl border border-border bg-card p-6 flex flex-col shadow-sm"
             >
-              <div className="space-y-4 flex-1 text-sm text-muted-foreground leading-relaxed">
+              <div className="space-y-4 flex-1 text-base text-muted-foreground leading-relaxed">
                 <p>{t(`cases.study${n}.situation`)}</p>
                 <p>{t(`cases.study${n}.complication`)}</p>
                 <p className="text-foreground font-medium">
@@ -56,7 +56,7 @@ export const CaseStudiesSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.15 }}
           viewport={{ once: true }}
-          className="flex justify-center mt-10"
+          className="mt-10 flex justify-center"
         >
           <Button
             type="button"

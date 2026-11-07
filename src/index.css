@@ -15,7 +15,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 10%;
 
-    --primary: 222 58% 46%;
+    --primary: 174 100% 24%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 215 25% 94%;
@@ -24,7 +24,7 @@
     --muted: 215 20% 92%;
     --muted-foreground: 222 15% 38%;
 
-    --accent: 210 65% 48%;
+    --accent: 174 70% 28%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
@@ -32,12 +32,12 @@
 
     --border: 215 18% 88%;
     --input: 215 18% 88%;
-    --ring: 222 58% 46%;
+    --ring: 174 100% 24%;
 
     --radius: 0.25rem;
 
     /* Brand accents */
-    --emerald: 222 58% 46%;
+    --emerald: 174 100% 24%;
     --charcoal: 0 0% 10%;
     --bank-grey: 210 20% 98%;
     --warning: 45 100% 51%;
@@ -48,7 +48,7 @@
     --shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.05);
     --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.1);
     --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.1);
-    --shadow-glow: 0 0 24px hsl(222 58% 46% / 0.32);
+    --shadow-glow: 0 0 24px hsl(174 100% 24% / 0.32);
     
     /* Transitions */
     --transition-fast: all 0.15s ease;
@@ -74,7 +74,7 @@
     --popover: 0 0% 10%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 217 62% 58%;
+    --primary: 174 55% 52%;
     --primary-foreground: 222 40% 8%;
 
     --secondary: 222 20% 16%;
@@ -83,7 +83,7 @@
     --muted: 222 15% 18%;
     --muted-foreground: 215 15% 65%;
 
-    --accent: 210 55% 52%;
+    --accent: 174 45% 42%;
     --accent-foreground: 222 40% 8%;
 
     --destructive: 0 72% 55%;
@@ -91,7 +91,7 @@
 
     --border: 222 15% 22%;
     --input: 222 15% 22%;
-    --ring: 217 62% 58%;
+    --ring: 174 55% 52%;
 
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
@@ -109,6 +109,10 @@
     @apply border-border;
   }
 
+  html {
+    font-size: 18px;
+  }
+
   body {
     @apply bg-background text-foreground antialiased overflow-x-hidden;
     font-family: 'Inter', system-ui, sans-serif;
@@ -120,7 +124,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Space Grotesk', 'Inter', sans-serif;
-    @apply tracking-tight;
+    letter-spacing: -0.03em;
   }
 }
 
@@ -133,14 +137,34 @@
     box-shadow: var(--shadow-glow);
   }
 
-  /* Full-page section: fills the viewport, content vertically centered */
+  /* Section shell. Height follows content so short blocks don't leave a blank viewport. */
   .section-full {
-    @apply relative flex min-h-[100svh] w-full flex-col justify-center;
-    scroll-margin-top: 4rem;
+    @apply relative w-full;
+    scroll-margin-top: 7.5rem;
   }
 
   .section-full-inner {
-    @apply mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-10 xl:px-14;
+    @apply mx-auto w-full max-w-[120rem] px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20;
+  }
+
+  .page-title {
+    @apply mx-auto max-w-5xl text-center font-display text-4xl font-bold text-balance text-foreground md:text-6xl;
+  }
+
+  .page-lead {
+    @apply mx-auto mt-4 max-w-3xl text-center text-xl leading-snug text-pretty text-muted-foreground md:text-2xl;
+  }
+
+  .section-heading {
+    @apply mx-auto mb-12 max-w-5xl text-center;
+  }
+
+  .section-title {
+    @apply font-display text-4xl font-bold text-balance md:text-5xl lg:text-6xl;
+  }
+
+  .section-lead {
+    @apply mx-auto mt-4 max-w-3xl text-xl leading-snug text-pretty text-muted-foreground;
   }
 
   .page-full {

@@ -1,8 +1,7 @@
+import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { motion } from "framer-motion";
 import { ArrowRight, Cpu, Database, Truck } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
 
 const logos = [
   { name: "QuickBooks", subtitle: "" },
@@ -27,9 +26,9 @@ export const IntegrationsSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="section-heading"
         >
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+          <h2 className="section-title">
             {t("integrations.headline")}
           </h2>
         </motion.div>
@@ -39,13 +38,13 @@ export const IntegrationsSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
           viewport={{ once: true }}
-          className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 mb-16"
+          className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 mb-16"
         >
           <div className="flex flex-col items-center">
             <div className="w-20 h-20 rounded-lg bg-muted flex items-center justify-center">
               <Truck className="w-10 h-10 text-muted-foreground" />
             </div>
-            <span className="mt-2 text-sm font-medium text-foreground">
+            <span className="mt-2 text-base font-medium text-foreground">
               {t("integrations.driver")}
             </span>
           </div>
@@ -59,7 +58,7 @@ export const IntegrationsSection = () => {
             <div className="w-24 h-24 rounded-lg bg-primary flex items-center justify-center shadow-glow">
               <Cpu className="w-12 h-12 text-primary-foreground" />
             </div>
-            <span className="mt-2 text-sm font-bold text-primary">{t("integrations.logic")}</span>
+            <span className="mt-2 text-base font-bold text-primary">{t("integrations.logic")}</span>
           </div>
 
           <ArrowRight className="w-8 h-8 text-primary hidden md:block" />
@@ -71,7 +70,7 @@ export const IntegrationsSection = () => {
             <div className="w-20 h-20 rounded-lg bg-muted flex items-center justify-center">
               <Database className="w-10 h-10 text-muted-foreground" />
             </div>
-            <span className="mt-2 text-sm font-medium text-foreground">{t("integrations.erp")}</span>
+            <span className="mt-2 text-base font-medium text-foreground">{t("integrations.erp")}</span>
           </div>
         </motion.div>
 
@@ -80,7 +79,7 @@ export const IntegrationsSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
           viewport={{ once: true }}
-          className="flex flex-wrap justify-center gap-8 md:gap-12 mb-8"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 mb-8"
         >
           {logos.map((logo) => (
             <div
@@ -104,7 +103,7 @@ export const IntegrationsSection = () => {
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.3 }}
           viewport={{ once: true }}
-          className="text-center text-muted-foreground max-w-2xl mx-auto mb-8"
+          className="section-lead mb-8"
         >
           {t("integrations.tagline")}
         </motion.p>

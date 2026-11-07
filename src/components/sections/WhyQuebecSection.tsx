@@ -20,14 +20,14 @@ export const WhyQuebecSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="section-heading"
         >
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 text-balance">
+          <h2 className="section-title">
             {t("whyQuebec.headline")}
           </h2>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {points.map(({ titleKey, bodyKey, icon: Icon }, index) => (
             <motion.div
               key={titleKey}
@@ -40,10 +40,10 @@ export const WhyQuebecSection = () => {
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Icon className="h-6 w-6" />
               </div>
-              <h3 className="font-display text-lg font-semibold text-foreground mb-2">
+              <h3 className="font-display text-xl font-semibold text-foreground mb-2">
                 {t(titleKey)}
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{t(bodyKey)}</p>
+              <p className="text-base text-muted-foreground leading-relaxed">{t(bodyKey)}</p>
             </motion.div>
           ))}
         </div>

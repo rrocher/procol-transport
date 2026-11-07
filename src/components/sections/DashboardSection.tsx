@@ -19,12 +19,12 @@ export const DashboardSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-12"
+          className="section-heading"
         >
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+          <h2 className="section-title">
             {t('dashboard.headline')}
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="section-lead">
             {t('dashboard.subtext')}
           </p>
         </motion.div>
@@ -34,7 +34,7 @@ export const DashboardSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="relative max-w-5xl mx-auto"
+          className="relative"
         >
           <div className="rounded-lg overflow-hidden shadow-2xl border border-border/50">
             <img 
@@ -55,7 +55,7 @@ export const DashboardSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="text-center mt-12"
+          className="mt-12"
         >
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
