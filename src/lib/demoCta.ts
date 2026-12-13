@@ -3,7 +3,7 @@ import { trackEvent } from "@/lib/analytics";
 import { CALENDLY_URL } from "@/lib/constants";
 
 interface OpenDemoOptions {
-  location: "hero" | "calculator" | "sticky";
+  location: "header" | "hero" | "solutions" | "calculator" | "offer" | "footer" | "segment" | "sticky";
   annualCostCad?: number;
 }
 

@@ -1,24 +1,14 @@
-import { useEffect } from "react";
-import { useSearchParams, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { WHITEPAPER_PDF_EN, WHITEPAPER_PDF_FR } from "@/lib/constants";
+import { getHomePath, WHITEPAPER_PDF_EN, WHITEPAPER_PDF_FR } from "@/lib/constants";
 import { Download } from "lucide-react";
 
 const ThankYou = () => {
-  const [searchParams] = useSearchParams();
-  const langParam = searchParams.get("lang");
-  const { t, language, setLanguage } = useLanguage();
-
-  const lang = langParam === "fr" || langParam === "en" ? langParam : language;
-
-  useEffect(() => {
-    if (langParam === "fr" || langParam === "en") {
-      setLanguage(langParam);
-    }
-  }, [langParam, setLanguage]);
-  const pdfUrl = lang === "fr" ? WHITEPAPER_PDF_FR : WHITEPAPER_PDF_EN;
+  const { t, language } = useLanguage();
+  const pdfUrl = language === "fr" ? WHITEPAPER_PDF_FR : WHITEPAPER_PDF_EN;
+  const homePath = getHomePath(language);
 
   return (
     <div className="min-h-screen bg-background">
@@ -39,7 +29,7 @@ const ThankYou = () => {
           </Button>
           <p className="text-base text-muted-foreground mt-6">{t("thankYou.inbox")}</p>
           <Link
-            to="/"
+            to={homePath}
             className="inline-block mt-8 text-base font-medium text-primary hover:underline"
           >
             ← {t("thankYou.back")}

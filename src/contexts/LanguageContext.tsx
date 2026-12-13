@@ -1,6 +1,10 @@
-import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
+import type { Language } from '@/lib/routes';
+import { getRouteByPath, getLanguageFromPath } from '@/lib/routes';
+import { syncClientDocumentMeta, type PageMetaCatalog } from '@/lib/seo';
 
-type Language = 'en' | 'fr';
+export type { Language };
 
 interface LanguageContextType {
   language: Language;
@@ -8,51 +12,169 @@ interface LanguageContextType {
   t: (key: string) => string;
 }
 
-const META = {
+export const PAGE_META: PageMetaCatalog = {
   fr: {
-    title: "Procol : Livré aujourd'hui. Facturé aujourd'hui.",
-    description:
-      "Pour les distributeurs alimentaires, les producteurs qui livrent et les transporteurs québécois. Chaque commande devient une livraison confirmée, puis une facture le jour même.",
-    ogDescription:
-      "Livré aujourd'hui. Facturé aujourd'hui.",
+    home: {
+      title: 'Augmentez vos ventes. Pas vos coûts administratifs. | Procol',
+      description:
+        'Développez vos ventes, protégez vos marges, accélérez vos encaissements et simplifiez vos opérations avec Procol Flow.',
+      ogDescription: 'Augmentez vos ventes. Pas vos coûts administratifs.',
+    },
+    about: {
+      title: 'À propos de Procol | Automatisation documentaire depuis 1978',
+      description:
+        'Entreprise québécoise de traitement documentaire depuis 1978. Données hébergées au Canada. Découvrez l’équipe derrière Procol.',
+    },
+    carriers: {
+      title: 'Automatisation pour transporteurs québécois | Procol',
+      description:
+        'Confirmez les livraisons sur le téléphone du chauffeur et facturez le jour même. Conçu pour les flottes de 3 à 30 camions.',
+    },
+    distributors: {
+      title: 'Automatisation pour distributeurs alimentaires | Procol',
+      description:
+        'Commandes, livraisons et EDI 810 le jour même pour les distributeurs qui livrent Metro, Loblaw et IGA.',
+    },
+    producers: {
+      title: 'Automatisation pour producteurs qui livrent | Procol',
+      description:
+        'De la commande client à la facture, sans ressaisie. Pour les producteurs québécois qui livrent leur marchandise.',
+    },
+    privacy: {
+      title: 'Confidentialité | Procol',
+      description: 'Politique de confidentialité de Procol Transport. Données hébergées au Canada. Conformité à la Loi 25.',
+    },
+    terms: {
+      title: 'Conditions et licence | Procol',
+      description: 'Conditions d’utilisation et licence du logiciel Procol.',
+    },
+    support: {
+      title: 'Soutien | Procol',
+      description: 'Contactez l’équipe de soutien Procol pour l’automatisation de vos processus.',
+    },
+    thankYou: {
+      title: 'Merci | Procol',
+      description: 'Merci. Votre demande a bien été reçue.',
+    },
+    orders: {
+      title: 'Automatisation des commandes clients dans votre ERP | Procol',
+      description:
+        'Les commandes reçues par courriel, PDF ou EDI sont lues et créées dans votre ERP. Moins de saisie, moins d’erreurs.',
+    },
+    deliveries: {
+      title: 'Automatisation des livraisons et preuves de livraison | Procol',
+      description:
+        'Confirmations et preuves de livraison sur le téléphone du chauffeur. Facture prête dès la livraison.',
+    },
+    suppliers: {
+      title: 'Automatisation des factures fournisseurs | Procol',
+      description:
+        'Rapprochement automatique des factures fournisseurs avec vos bons de commande et réceptions.',
+    },
   },
   en: {
-    title: 'Procol: Delivered today. Invoiced today.',
-    description:
-      'For Quebec food distributors, producers who deliver, and carriers. Every order becomes a confirmed delivery, then an invoice the same day.',
-    ogDescription:
-      'Delivered today. Invoiced today.',
+    home: {
+      title: 'Grow your sales. Not your admin costs. | Procol',
+      description:
+        'Grow sales, protect margins, accelerate collections, and simplify operations with Procol Flow.',
+      ogDescription: 'Grow your sales. Not your admin costs.',
+    },
+    about: {
+      title: 'About Procol | Document automation since 1978',
+      description:
+        'Quebec document-processing company since 1978. Data hosted in Canada. Meet the team behind Procol.',
+    },
+    carriers: {
+      title: 'Automation for Quebec carriers | Procol',
+      description:
+        'Confirm deliveries on the driver’s phone and invoice the same day. Built for fleets of 3 to 30 trucks.',
+    },
+    distributors: {
+      title: 'Automation for food distributors | Procol',
+      description:
+        'Orders, deliveries, and 810 EDI the same day for distributors serving Metro, Loblaw, and IGA.',
+    },
+    producers: {
+      title: 'Automation for producers who deliver | Procol',
+      description:
+        'From customer order to invoice, without re-keying. For Quebec producers who deliver their own goods.',
+    },
+    privacy: {
+      title: 'Privacy | Procol',
+      description: 'Procol Transport privacy policy. Data hosted in Canada. Law 25 compliance.',
+    },
+    terms: {
+      title: 'Terms and licence | Procol',
+      description: 'Terms of use and software licence for Procol.',
+    },
+    support: {
+      title: 'Support | Procol',
+      description: 'Contact the Procol support team for process automation help.',
+    },
+    thankYou: {
+      title: 'Thank you | Procol',
+      description: 'Thank you. Your request has been received.',
+    },
+    orders: {
+      title: 'Customer order automation in your ERP | Procol',
+      description:
+        'Orders received by email, PDF, or EDI are read and created in your ERP. Less data entry, fewer errors.',
+    },
+    deliveries: {
+      title: 'Delivery automation and proof of delivery | Procol',
+      description:
+        'Confirmations and proof of delivery on the driver’s phone. Invoice ready as soon as it is delivered.',
+    },
+    suppliers: {
+      title: 'Supplier invoice automation | Procol',
+      description:
+        'Automatic matching of supplier invoices against your purchase orders and receipts.',
+    },
   },
-} as const;
-
-function setMetaTag(attr: 'name' | 'property', key: string, content: string) {
-  let el = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
-  if (!el) {
-    el = document.createElement('meta');
-    el.setAttribute(attr, key);
-    document.head.appendChild(el);
-  }
-  el.setAttribute('content', content);
-}
-
-function syncDocumentMeta(language: Language) {
-  const meta = META[language];
-  document.documentElement.lang = language;
-  document.title = meta.title;
-  setMetaTag('name', 'description', meta.description);
-  setMetaTag('property', 'og:title', meta.title);
-  setMetaTag('property', 'og:description', meta.ogDescription);
-  setMetaTag('name', 'theme-color', '#007a6e');
-}
+};
 
 const translations: Record<Language, Record<string, string>> = {
   en: {
     // Hero
     'hero.taglineLead': 'Delivered today. Invoiced today.',
-    'hero.headline': 'From order to invoice. Automatically.',
+    'hero.eyebrow': 'The AI platform for manufacturers and distributors',
+    'hero.line1': 'Grow your sales.',
+    'hero.line2': 'Not your admin costs.',
+    'hero.line3': 'Automate more.',
+    'hero.headline': 'Grow your sales.',
+    'hero.headlineAccent': 'Not your admin costs.',
     'hero.subheadline':
-      'Procol Flow automates order intake, delivery tracking, and invoice sending. Less re-keying, less paper, and faster billing.',
-    'hero.audience': 'Built for Quebec distributors, producers, and carriers.',
+      'The agent that optimizes your sales, purchasing, and invoicing.',
+    'hero.cta.erpNote': 'Without replacing your ERP or existing software.',
+    'pillars.sales.title': 'Grow your sales',
+    'pillars.sales.body': 'Anticipate orders and keep customers coming back.',
+    'pillars.margins.title': 'Protect your margins',
+    'pillars.margins.body': 'Detect and prevent financial losses.',
+    'pillars.cash.title': 'Accelerate collections',
+    'pillars.cash.body': 'Invoice faster and automate follow-ups.',
+    'pillars.ops.title': 'Simplify operations',
+    'pillars.ops.body': 'Eliminate repetitive manual work.',
+    'hero.audience': 'Built for Quebec manufacturers, distributors, and carriers.',
+    'hero.benefit1.title': 'Less data entry',
+    'hero.benefit1.body': 'Free up your teams',
+    'hero.benefit2.title': 'Fewer errors',
+    'hero.benefit2.body': 'Stay in control of your operations',
+    'hero.benefit3.title': 'Faster invoicing',
+    'hero.benefit3.body': 'Improve your cash flow',
+    'orchestration.title': 'Your operations, connected.',
+    'orchestration.active': 'Automation active',
+    'orchestration.email': 'Email',
+    'orchestration.pdf': 'PDF / EDI',
+    'orchestration.erp': 'ERP',
+    'orchestration.mobile': 'Mobile',
+    'orchestration.hub': 'Procol Flow',
+    'orchestration.hubTagline': 'Understands · Checks · Automates',
+    'orchestration.orders': 'Orders',
+    'orchestration.ordersStatus': 'created',
+    'orchestration.deliveries': 'Deliveries',
+    'orchestration.deliveriesStatus': 'coordinated',
+    'orchestration.invoices': 'Invoices',
+    'orchestration.invoicesStatus': 'verified',
     'hero.contrast': 'Your system records what happened. Procol makes it happen.',
     'hero.stat1': 'Invoiced the same day',
     'hero.stat2': 'One action for the driver',
@@ -62,10 +184,10 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.seg.distributors': 'distributor',
     'hero.seg.producers': 'producer',
     'hero.seg.carriers': 'carrier',
-    'hero.cta.primary': 'Start the free audit →',
-    'hero.cta.note': 'A 20-minute call, no commitment',
-    'hero.cta.secondary': 'See how it works',
-    'hero.trust': 'Quebec company since 1978 · Data hosted in Canada · Set up for you in a few days',
+    'hero.cta.primary': 'Discover my potential',
+    'hero.cta.note': '30 minutes · No commitment · On your real processes',
+    'hero.cta.secondary': 'Watch the demo',
+    'hero.trust': 'Quebec company since 1978 · Data hosted in Canada',
     'hero.flow1.time': '8:42 a.m.',
     'hero.flow1.status': 'Order received',
     'hero.flow1.detail': 'Customer email → order created automatically',
@@ -118,18 +240,171 @@ const translations: Record<Language, Record<string, string>> = {
     'foundMoney.close': 'Close',
 
     // How it works
-    'howItWorks.headline': 'From the order to the invoice',
-    'howItWorks.time': 'No re-keying, no required paper',
-    'howItWorks.step1.title': 'Order captured',
-    'howItWorks.step1.body': 'Email, WhatsApp, or a photo',
-    'howItWorks.step2.title': 'Prep confirmed by exception',
+    'howItWorks.headline': 'How it works',
+    'howItWorks.time': 'Procol plugs into your existing tools. No re-keying.',
+    'howItWorks.step1.title': 'Capture',
+    'howItWorks.step1.body': 'Emails, PDFs, EDI, or a photo: Procol reads your documents as they arrive',
+    'howItWorks.step2.title': 'Check',
     'howItWorks.step2.body': 'Your team steps in only when something does not match',
-    'howItWorks.step3.title': 'Delivery confirmed',
-    'howItWorks.step3.body': 'The recipient confirms on the driver’s phone',
-    'howItWorks.step4.title': 'Invoice the same day',
-    'howItWorks.step4.body': 'In QuickBooks, or directly in Procol',
-    'howItWorks.step5.title': 'Gaps stay visible',
-    'howItWorks.step5.body': 'A delivery with no invoice shows up. The team steps in only for that gap.',
+    'howItWorks.step3.title': 'Automate',
+    'howItWorks.step3.body': 'Orders, deliveries, and invoices are created in your systems',
+    'howItWorks.step4.title': 'Track',
+    'howItWorks.step4.body': 'Every gap stays visible until it is resolved',
+    'howItWorks.exampleLabel': 'A real example: one order, from receipt to invoice',
+
+    // Procol Flow map
+    'procolFlow.brand': 'Procol',
+    'procolFlow.brandAccent': 'Flow',
+    'procolFlow.tagline': 'Intelligent business automation',
+    'procolFlow.orders.title': 'Order Flow',
+    'procolFlow.orders.body': 'From order to invoice',
+    'procolFlow.purchases.title': 'Purchase Flow',
+    'procolFlow.purchases.body': 'Purchasing and supplier invoices',
+    'procolFlow.deliveries.title': 'Delivery Flow',
+    'procolFlow.deliveries.body': 'Delivery management',
+    'procolFlow.finance.title': 'Financial Intelligence',
+    'procolFlow.finance.body': 'Spot financial leakage early',
+    'procolFlow.engineTitle': 'Shared AI engine',
+    'procolFlow.engineBody': 'Extraction · Reconciliation · Workflows · ERP integrations',
+
+    // Solutions
+    'solutions.headline': 'Three solutions, one platform',
+    'solutions.subheadline': 'Start with the process that costs you the most. Add the others when you are ready.',
+    'solutions.orders.title': 'Order automation',
+    'solutions.orders.body': 'Customer orders received by email, PDF, or EDI are read and created in your ERP.',
+    'solutions.orders.point1': 'No manual re-keying',
+    'solutions.orders.point2': 'Prices and quantities checked',
+    'solutions.orders.point3': 'Exceptions flagged to your team',
+    'solutions.deliveries.title': 'Delivery automation',
+    'solutions.deliveries.body': 'Routes, confirmations, and proof of delivery collected on the driver’s phone.',
+    'solutions.deliveries.point1': 'Confirmation in one action',
+    'solutions.deliveries.point2': 'Signature and photos linked to the order',
+    'solutions.deliveries.point3': 'Invoice ready as soon as it is delivered',
+    'solutions.suppliers.title': 'Purchasing and supplier invoice automation',
+    'solutions.suppliers.body': 'Supplier invoices matched against your purchase orders and receipts.',
+    'solutions.suppliers.point1': 'Automatic three-way matching',
+    'solutions.suppliers.point2': 'Discrepancies flagged before payment',
+    'solutions.suppliers.point3': 'Synced with your accounting software',
+    'solutions.learnMore': 'Learn more',
+    'solutionPages.roiLink': 'Estimate my automation gains',
+    'solutionPages.integrationsLink': 'See compatible systems',
+
+    'solutionPages.orders.eyebrow': 'Order automation',
+    'solutionPages.orders.headline': 'Customer order automation in your ERP',
+    'solutionPages.orders.intro':
+      'Orders arrive by email, PDF, or EDI. Procol reads them and creates them in the business software you already use. Your team only handles exceptions.',
+    'solutionPages.orders.problemTitle': 'The cost of re-keying every order',
+    'solutionPages.orders.problemBody':
+      'Each order keyed by hand costs time and creates errors. Prices drift, quantities slip, and billing waits until someone finishes the pile.',
+    'solutionPages.orders.howTitle': 'How order automation works',
+    'solutionPages.orders.step1.title': 'Capture',
+    'solutionPages.orders.step1.body': 'Email, PDF, EDI, or photo: Procol reads the order as it arrives.',
+    'solutionPages.orders.step2.title': 'Check',
+    'solutionPages.orders.step2.body': 'Prices, quantities, and customer data are checked against your catalog.',
+    'solutionPages.orders.step3.title': 'Create',
+    'solutionPages.orders.step3.body': 'The order is created in your ERP. Exceptions are flagged to your team.',
+    'solutionPages.orders.benefitsTitle': 'What you gain',
+    'solutionPages.orders.systemsTitle': 'Works with your existing systems',
+    'solutionPages.orders.systemsBody':
+      'Procol writes into the ERP and accounting tools you already use. No migration, no new software for your team to learn.',
+    'solutionPages.orders.faq.headline': 'Questions about order automation',
+    'solutionPages.orders.faq.q1': 'Which order formats does Procol read?',
+    'solutionPages.orders.faq.a1':
+      'Emails, PDFs, EDI, scans, and photos. Every source lands in the same flow and is checked the same way.',
+    'solutionPages.orders.faq.q2': 'Do we have to change our ERP?',
+    'solutionPages.orders.faq.a2':
+      'No. Procol creates orders in the systems you already use. Your team keeps working where it already works.',
+    'solutionPages.orders.faq.q3': 'What happens when something does not match?',
+    'solutionPages.orders.faq.a3':
+      'The exception is flagged. Your team decides. Everything else continues automatically.',
+
+    'solutionPages.deliveries.eyebrow': 'Delivery automation',
+    'solutionPages.deliveries.headline': 'Delivery automation and proof of delivery',
+    'solutionPages.deliveries.intro':
+      'Routes, confirmations, and proof of delivery are collected on the driver’s phone. The invoice is ready as soon as the goods are delivered.',
+    'solutionPages.deliveries.problemTitle': 'Paper that comes back too late',
+    'solutionPages.deliveries.problemBody':
+      'When drivers return with paper notes in the evening, billing waits days. Cash stays tied up and deliveries without invoices stay invisible.',
+    'solutionPages.deliveries.howTitle': 'How delivery automation works',
+    'solutionPages.deliveries.step1.title': 'Confirm',
+    'solutionPages.deliveries.step1.body': 'The recipient confirms on the driver’s phone, in one action.',
+    'solutionPages.deliveries.step2.title': 'Record',
+    'solutionPages.deliveries.step2.body': 'Signature and photos are linked to the order right away.',
+    'solutionPages.deliveries.step3.title': 'Invoice',
+    'solutionPages.deliveries.step3.body': 'Proof is complete. The invoice can leave the same day.',
+    'solutionPages.deliveries.benefitsTitle': 'What you gain',
+    'solutionPages.deliveries.systemsTitle': 'Works with your existing systems',
+    'solutionPages.deliveries.systemsBody':
+      'Confirmations and proofs sync with your TMS, ERP, and accounting software. Paper stays the exception.',
+    'solutionPages.deliveries.faq.headline': 'Questions about delivery automation',
+    'solutionPages.deliveries.faq.q1': 'Do drivers need a tablet?',
+    'solutionPages.deliveries.faq.a1':
+      'No. Confirmation happens on the phone they already carry. No hardware to buy or train on.',
+    'solutionPages.deliveries.faq.q2': 'What if a customer still wants a paper slip?',
+    'solutionPages.deliveries.faq.a2':
+      'Paper remains available when someone asks for it. Phone confirmation stays the rule.',
+    'solutionPages.deliveries.faq.q3': 'Can we invoice the same day?',
+    'solutionPages.deliveries.faq.a3':
+      'Yes. Once the delivery is confirmed and proof is recorded, the invoice can leave the same day.',
+
+    'solutionPages.suppliers.eyebrow': 'Supplier invoice automation',
+    'solutionPages.suppliers.headline': 'Purchasing and supplier invoice automation',
+    'solutionPages.suppliers.intro':
+      'Supplier invoices are matched against your purchase orders and receipts. Discrepancies are flagged before payment.',
+    'solutionPages.suppliers.problemTitle': 'Manual matching that delays payment',
+    'solutionPages.suppliers.problemBody':
+      'When invoices, POs, and receipts live in different places, someone spends hours matching them. Errors slip through and payments stall.',
+    'solutionPages.suppliers.howTitle': 'How supplier invoice automation works',
+    'solutionPages.suppliers.step1.title': 'Read',
+    'solutionPages.suppliers.step1.body': 'Supplier invoices arrive by email or PDF and are read automatically.',
+    'solutionPages.suppliers.step2.title': 'Match',
+    'solutionPages.suppliers.step2.body': 'Three-way matching against purchase orders and receipts.',
+    'solutionPages.suppliers.step3.title': 'Flag',
+    'solutionPages.suppliers.step3.body': 'Discrepancies are flagged before payment. Clean invoices sync to accounting.',
+    'solutionPages.suppliers.benefitsTitle': 'What you gain',
+    'solutionPages.suppliers.systemsTitle': 'Works with your existing systems',
+    'solutionPages.suppliers.systemsBody':
+      'Matched invoices sync with your accounting software. Your AP team only reviews exceptions.',
+    'solutionPages.suppliers.faq.headline': 'Questions about supplier invoice automation',
+    'solutionPages.suppliers.faq.q1': 'What is three-way matching?',
+    'solutionPages.suppliers.faq.a1':
+      'The invoice is checked against the purchase order and the receipt. All three must agree before payment.',
+    'solutionPages.suppliers.faq.q2': 'Which invoice formats are supported?',
+    'solutionPages.suppliers.faq.a2':
+      'Emails and PDFs today, with the same exception flow your team already uses for orders and deliveries.',
+    'solutionPages.suppliers.faq.q3': 'Does this replace our accounting software?',
+    'solutionPages.suppliers.faq.a3':
+      'No. Procol prepares clean, matched invoices and writes them into the tools you already use.',
+
+    // ROI calculator
+    'roi.headline': 'What would automation bring you?',
+    'roi.subtext': 'Adjust the figures to your operations. The result updates instantly.',
+    'roi.inputs.documentsPerMonth': 'Documents processed per month',
+    'roi.inputs.minutesPerDocument': 'Minutes per document',
+    'roi.inputs.hourlyRate': 'Loaded hourly rate',
+    'roi.inputs.automatableShare': 'Automatable share',
+    'roi.inputs.monthlyCost': 'Monthly Procol cost',
+    'roi.results.hoursFreed': 'Hours freed per month',
+    'roi.results.monthlyValue': 'Value of that time per month',
+    'roi.results.annualNet': 'Net annual gain',
+    'roi.results.annualGross': 'Gross annual value',
+    'roi.results.manualCost': 'Manual processing cost per month',
+    'roi.results.costAfter': 'Cost after automation per month',
+    'roi.disclaimer':
+      'Estimate for illustration. Freed time is not a cash saving: it is capacity your team can put back into growth. Integration costs are not included.',
+    'roi.form.success': 'Report sent. Book a demo to validate these figures on your real processes.',
+
+    // Demo offer
+    'demoOffer.headline': 'What if you handed us one of your most manual processes?',
+    'demoOffer.body':
+      'Send us a few samples of orders, delivery notes, or invoices. We will show you how Procol would automate them inside your existing systems.',
+    'demoOffer.check1': 'Analysis of your real process',
+    'demoOffer.check2': 'Personalized demonstration',
+    'demoOffer.check3': 'Estimated productivity gains',
+    'demoOffer.check4': 'No commitment',
+    'demoOffer.cta': 'Get my personalized demo',
+    'demoOffer.secondaryTitle': 'Not ready for a call?',
+    'demoOffer.secondaryBody': 'Leave your email and we will send you an automation example for your industry.',
 
     // Dirty Data Section
     'dirtydata.headline': 'Orders and delivery notes, read as they arrive',
@@ -210,73 +485,66 @@ const translations: Record<Language, Record<string, string>> = {
     'whyQuebec.p4.title': 'A few days, not a project',
     'whyQuebec.p4.body': 'In production in a few days. No setup fee. No months-long rollout.',
 
-    'cases.headline': 'From delayed invoices to same-day billing',
-    'cases.subtext': 'Some real situations we see every day.',
+    'cases.headline': 'What automation changes day to day',
+    'cases.subtext': 'Real situations we see at distributors, carriers, manufacturers, and producers.',
+    'cases.study1.solution': 'Order automation',
+    'cases.study2.solution': 'Delivery automation',
+    'cases.study3.solution': 'From order to invoice',
     'cases.labelSituation': 'Situation',
     'cases.labelComplication': 'Complication',
     'cases.labelResolution': 'Resolution',
     'cases.study1.situation':
-      'Quebec carrier: 300 deliveries per week, drivers returning with paper delivery notes in the evening.',
+      'Quebec food distributor: daily orders and deliveries for Metro, Loblaw, and IGA.',
     'cases.study1.complication':
-      'Paper comes back in the evening. The invoice waits 3 to 4 days. Cash stays tied up until someone re-keys the note.',
+      'Orders and delivery notes are re-keyed into the ERP and the EDI system. The invoice leaves 3 to 4 days after the delivery.',
     'cases.study1.resolution':
-      'The recipient confirms on the driver’s phone. The shipper is invoiced the same day. Paper only if someone asks for it.',
+      'Procol reads the orders, creates them in the ERP, and sends the 810 EDI as soon as the delivery is confirmed. The team only handles exceptions.',
     'cases.study2.situation':
-      'Quebec food distributor: daily deliveries to Metro, Loblaw, and IGA.',
+      'Quebec carrier: 300 deliveries per week, drivers returning with paper delivery notes in the evening.',
     'cases.study2.complication':
-      'Delivery notes are re-keyed into the EDI system. The invoice leaves 3 to 4 days after the delivery.',
+      'Paper comes back in the evening. The invoice waits 3 to 4 days. Cash stays tied up until someone re-keys the note.',
     'cases.study2.resolution':
-      'Order, confirmed delivery, and 810 EDI the same day. A delivery with no invoice stays visible.',
+      'The recipient confirms on the driver’s phone. Proof is linked to the order and the shipper is invoiced the same day.',
     'cases.study3.situation':
-      'Producer who delivers their own goods: invoicing still starts when the truck is back.',
+      'Manufacturer or producer who delivers their own goods: orders arrive by email, PDF, or message.',
     'cases.study3.complication':
-      'The order lived in a call or a message. The invoice waits until someone rebuilds it from paper.',
+      'Every order is re-keyed by hand. Billing only starts when someone rebuilds the order from paper.',
     'cases.study3.resolution':
-      'The customer confirms receipt. The goods are invoiced the same day. A delivery with no invoice stays visible.',
-    'cases.cta': 'See if Procol matches your reality →',
+      'Orders are created automatically in the existing software. The invoice goes out as soon as the delivery is confirmed.',
+    'cases.cta': 'See what Procol would automate for you',
 
     'faq.headline': 'Frequently asked questions',
-    'faq.q1': 'Do we still need paper delivery notes?',
+    'faq.q1': 'Do we have to replace our ERP or accounting software?',
     'faq.a1':
-      'Paper is the exception. The recipient confirms on the driver’s phone, and that confirmation is required before the invoice. A paper note exists only when someone still asks for one.',
-    'faq.q2': 'Does Procol replace our accounting?',
+      'No. Procol works inside the business software you already use: ERP, QuickBooks, Sage, Acomba, or EDI. If you have no system for sales, Procol can hold the sales books itself.',
+    'faq.q2': 'Who is Procol for?',
     'faq.a2':
-      'Procol can connect to the accounting you already use, or hold the sales books itself: invoices, receivables, and taxes collected. Payroll, suppliers, and financial statements stay outside the product.',
+      'Quebec manufacturers, distributors, and carriers who process a high volume of orders, delivery notes, or invoices and want to grow without adding admin staff.',
     'faq.q3': 'How soon can we get started?',
     'faq.a3':
-      'The audit of your documents is ready in 48 hours. You are in production in a few days, not a multi-month implementation project.',
-    'faq.q4': 'How much does it cost?',
+      'We start with one process, usually the most manual one. You are in production in a few weeks, not a multi-month implementation project.',
+    'faq.q4': 'What formats does Procol read?',
     'faq.a4':
-      'The cycle covers order taking and invoicing. From $500/month for deliveries and invoices, plus $300/month for inbound orders (email or WhatsApp). Most clients start with a free audit, no commitment.',
+      'Emails, PDFs, EDI, scans, and photos. Every source lands in the same flow and is checked the same way.',
     'faq.q5': 'Where is my data stored?',
     'faq.a5':
-      'Exclusively in Canada: AWS servers in Montreal (ca-central-1). Your data never leaves the country. Native Law 25 compliance. NDA available before you start. Quebec company since 1978. We understand local market requirements.',
-    'faq.q6': 'Does Procol work in French?',
+      'Exclusively in Canada, on AWS servers in Montreal. Law 25 compliance. NDA available before you start.',
+    'faq.q6': 'Can Procol send EDI invoices to Metro, Loblaw, or IGA?',
     'faq.a6':
-      'Yes. Procol was built for the Quebec francophone market. Notes annotated by drivers in French are read and understood natively. Our support team is francophone. The interface is available in French and English.',
-    'faq.q7':
-      'Orders and delivery notes arrive by email, WhatsApp, scan, and photo: can Procol handle everything at once?',
-    'faq.a7':
-      'Yes. Email, WhatsApp, scan, or photo all land in the same cycle and are processed the same way, through to the invoice.',
-    'faq.q8': 'Can Procol receive orders from my restaurant customers?',
-    'faq.a8':
-      'Yes. Order taking is part of the cycle. Customers order by email or WhatsApp. Procol reads the order, checks it against your catalog, and confirms on the same channel. Your team only steps in for exceptions.',
-    'faq.q9': 'Can Procol send EDI invoices directly to Metro or Loblaw?',
-    'faq.a9':
-      'Yes. We are certified via EDI Gateway Montreal, the local EDI network with 7,000+ trading partner connections including Metro, Loblaw, and IGA. The 810 EDI goes out the same day as the validated delivery. You no longer key it into Faxinating by hand.',
+      'Yes. Procol is certified through EDI Gateway Montreal, with connections to Metro, Loblaw, IGA, and thousands of other trading partners.',
 
     'common.line': 'Line',
     'common.total': 'Total',
     'common.days': 'days',
 
     // Integrations
-    'integrations.headline': 'Connect to the books you have, or let Procol hold the sales books.',
+    'integrations.headline': 'Procol works inside the software you already use.',
     'integrations.tagline':
-      'QuickBooks · Sage · Acomba · Faxinating · EDI Gateway · Your TMS · Your ERP: possible connections. The invoice still goes out the day of the delivery.',
-    'integrations.cta': 'See how it works on your cycle →',
-    'integrations.driver': 'Your systems',
-    'integrations.logic': 'Procol Logic',
-    'integrations.erp': 'Billing & accounting',
+      'ERP, accounting software, EDI: Procol reads, checks, and writes directly into your systems. No migration, no new software for your team to learn.',
+    'integrations.cta': 'See how it works with your systems',
+    'integrations.driver': 'Emails, PDFs, EDI',
+    'integrations.logic': 'Procol Flow',
+    'integrations.erp': 'Your ERP and accounting',
 
     // Manual task reduction
     'manual.headline': 'Invoiced the day of the delivery. Your team only sees what does not match.',
@@ -297,7 +565,8 @@ const translations: Record<Language, Record<string, string>> = {
 
     // CTAs
     'cta.demo': 'Start the free audit →',
-    'cta.demoShort': 'Free audit →',
+    'cta.bookDemo': 'Book a demo',
+    'cta.demoShort': 'Demo',
     'cta.audit': 'Estimate your impact',
     'cta.contact': 'Talk to the team',
     'cta.riskReversal': 'Result in 48 hours. No commitment.',
@@ -307,9 +576,9 @@ const translations: Record<Language, Record<string, string>> = {
     'sticky.cta.primary': 'Calculate your hours and cash',
     'sticky.cta.demo': 'Get a free audit',
     'calculator.trustLine': '15-minute intro call. No commitment.',
-    'footer.ctaTitle': 'See the cycle on your own documents.',
+    'footer.ctaTitle': 'See Procol on your own processes.',
     'footer.ctaLine':
-      'Send us 10 recent documents from your cycle. In 48 hours we show what Procol can automate, on your own operation, not a generic sample. Free.',
+      'Send us a few orders, delivery notes, or invoices. We show you what Procol can automate in your existing systems. No commitment.',
 
     // Calculator
     'calculator.headline': 'How many hours and how much money is your cycle costing you?',
@@ -390,6 +659,8 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.distributors': 'Distributors',
     'nav.producers': 'Producers',
     'nav.menu': 'Menu',
+    'nav.byNeed': 'By need',
+    'nav.industries': 'By industry',
 
     'team.headline': 'The team',
     'team.subheadline':
@@ -457,11 +728,11 @@ const translations: Record<Language, Record<string, string>> = {
     'whitepaper.bullet1': 'What Procol reads from your real orders and delivery notes',
     'whitepaper.bullet2': 'How same-day invoicing works, including EDI for Metro, Loblaw, and IGA',
     'whitepaper.bullet3': 'Same-day invoicing on your own cycle, without a months-long project',
-    'whitepaper.cta': 'Get my free audit →',
+    'whitepaper.cta': 'Send me an example',
     'whitepaper.emailLabel': 'Your email address',
-    'whitepaper.emailHint': 'Enter your email to receive your report',
+    'whitepaper.emailHint': 'One email, with an example from your industry',
     'whitepaper.emailPlaceholder': 'you@company.com',
-    'whitepaper.trust': "We'll only send you this report",
+    'whitepaper.trust': 'No spam. Unsubscribe in one click.',
     'whitepaper.pill': 'Get a free audit',
 
     // Thank-you page
@@ -546,13 +817,47 @@ const translations: Record<Language, Record<string, string>> = {
   fr: {
     // Hero
     'hero.taglineLead': "Livré aujourd'hui. Facturé aujourd'hui.",
-    'hero.headline': 'De la commande à la facture. Automatiquement.',
+    'hero.eyebrow': 'La plateforme IA des manufacturiers et distributeurs',
+    'hero.line1': 'Augmentez vos ventes.',
+    'hero.line2': 'Pas vos coûts administratifs.',
+    'hero.line3': 'Automatisez davantage.',
+    'hero.headline': 'Augmentez vos ventes.',
+    'hero.headlineAccent': 'Pas vos coûts administratifs.',
     'hero.subheadline':
-      "Procol Flow automatise la réception des commandes, le suivi des livraisons et l'envoi des factures. Moins de saisie, moins de papier et une facturation plus rapide.",
+      "L'agent qui optimise vos ventes, vos achats et votre facturation.",
+    'hero.cta.erpNote': 'Sans remplacer votre ERP ni vos logiciels existants.',
+    'pillars.sales.title': 'Développez vos ventes',
+    'pillars.sales.body': 'Anticipez les commandes et fidélisez vos clients.',
+    'pillars.margins.title': 'Protégez vos marges',
+    'pillars.margins.body': 'Détectez et prévenez les pertes financières.',
+    'pillars.cash.title': 'Accélérez vos encaissements',
+    'pillars.cash.body': 'Facturez plus vite et automatisez vos relances.',
+    'pillars.ops.title': 'Simplifiez vos opérations',
+    'pillars.ops.body': 'Éliminez les tâches manuelles répétitives.',
     'hero.audience':
-      'Conçu pour les distributeurs, les producteurs et les transporteurs québécois.',
+      'Conçu pour les manufacturiers, les distributeurs et les transporteurs québécois.',
+    'hero.benefit1.title': 'Moins de saisie',
+    'hero.benefit1.body': 'Libérez vos équipes',
+    'hero.benefit2.title': "Moins d'erreurs",
+    'hero.benefit2.body': 'Contrôlez vos opérations',
+    'hero.benefit3.title': 'Facturation rapide',
+    'hero.benefit3.body': 'Améliorez votre trésorerie',
+    'orchestration.title': 'Vos opérations, connectées.',
+    'orchestration.active': 'Automatisation active',
+    'orchestration.email': 'Courriels',
+    'orchestration.pdf': 'PDF / EDI',
+    'orchestration.erp': 'ERP',
+    'orchestration.mobile': 'Mobile',
+    'orchestration.hub': 'Procol Flow',
+    'orchestration.hubTagline': 'Comprend · Vérifie · Automatise',
+    'orchestration.orders': 'Commandes',
+    'orchestration.ordersStatus': 'créées',
+    'orchestration.deliveries': 'Livraisons',
+    'orchestration.deliveriesStatus': 'coordonnées',
+    'orchestration.invoices': 'Factures',
+    'orchestration.invoicesStatus': 'vérifiées',
     'hero.contrast':
-      'Votre système enregistre ce qui s’est passé. Procol fait en sorte que ça se passe.',
+      'Réduisez les tâches manuelles, accélérez votre facturation et reprenez le contrôle de vos coûts.',
     'hero.stat1': 'Facturé le jour même',
     'hero.stat2': 'Une action pour le chauffeur',
     'hero.stat3': 'Aucun matériel',
@@ -561,11 +866,10 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.seg.distributors': 'distributeur',
     'hero.seg.producers': 'producteur',
     'hero.seg.carriers': 'transporteur',
-    'hero.cta.primary': "Démarrer l'audit gratuit →",
-    'hero.cta.note': 'Appel de 20 minutes, sans engagement',
-    'hero.cta.secondary': 'Voir comment ça marche',
-    'hero.trust':
-      'Entreprise québécoise depuis 1978 · Données hébergées au Canada · Configuré pour vous en quelques jours',
+    'hero.cta.primary': 'Découvrir mon potentiel',
+    'hero.cta.note': '30 minutes · Sans engagement · Sur vos processus réels',
+    'hero.cta.secondary': 'Voir la démo',
+    'hero.trust': 'Entreprise québécoise depuis 1978 · Données hébergées au Canada',
     'hero.flow1.time': '08 h 42',
     'hero.flow1.status': 'Commande reçue',
     'hero.flow1.detail': 'Courriel client → commande créée automatiquement',
@@ -619,18 +923,177 @@ const translations: Record<Language, Record<string, string>> = {
     'foundMoney.close': 'Fermer',
 
     // How it works
-    'howItWorks.headline': 'De la commande à la facture',
-    'howItWorks.time': 'Sans ressaisie, sans papier obligatoire',
-    'howItWorks.step1.title': 'Commande captée',
-    'howItWorks.step1.body': 'Courriel, WhatsApp ou photo',
-    'howItWorks.step2.title': 'Préparation confirmée par exception',
-    'howItWorks.step2.body': 'L’équipe n’intervient que si quelque chose ne concorde pas',
-    'howItWorks.step3.title': 'Livraison confirmée',
-    'howItWorks.step3.body': 'Le destinataire confirme sur le téléphone du chauffeur',
-    'howItWorks.step4.title': 'Facture le jour même',
-    'howItWorks.step4.body': 'Dans QuickBooks ou directement dans Procol',
-    'howItWorks.step5.title': 'Les écarts restent visibles',
-    'howItWorks.step5.body': 'Une livraison sans facture se voit. L’équipe n’intervient que pour cet écart.',
+    'howItWorks.headline': 'Comment ça marche',
+    'howItWorks.time': 'Procol se branche à vos outils existants. Sans ressaisie.',
+    'howItWorks.step1.title': 'Capter',
+    'howItWorks.step1.body': 'Courriels, PDF, EDI ou photo : Procol lit vos documents dès leur arrivée',
+    'howItWorks.step2.title': 'Vérifier',
+    'howItWorks.step2.body': 'Votre équipe n’intervient que si quelque chose ne concorde pas',
+    'howItWorks.step3.title': 'Automatiser',
+    'howItWorks.step3.body': 'Commandes, livraisons et factures sont créées dans vos systèmes',
+    'howItWorks.step4.title': 'Suivre',
+    'howItWorks.step4.body': 'Chaque écart reste visible jusqu’à sa résolution',
+    'howItWorks.exampleLabel': 'Exemple concret : une commande, de la réception à la facture',
+
+    // Procol Flow map
+    'procolFlow.brand': 'Procol',
+    'procolFlow.brandAccent': 'Flow',
+    'procolFlow.tagline': 'Automatisation intelligente des opérations',
+    'procolFlow.orders.title': 'Order Flow',
+    'procolFlow.orders.body': 'Commande à la facturation',
+    'procolFlow.purchases.title': 'Purchase Flow',
+    'procolFlow.purchases.body': 'Achats et factures fournisseurs',
+    'procolFlow.deliveries.title': 'Delivery Flow',
+    'procolFlow.deliveries.body': 'Gestion des livraisons',
+    'procolFlow.finance.title': 'Financial Intelligence',
+    'procolFlow.finance.body': 'Détection des pertes financières',
+    'procolFlow.engineTitle': 'Moteur IA commun',
+    'procolFlow.engineBody': 'Extraction · Réconciliation · Workflows · Intégrations ERP',
+
+    // Solutions
+    'solutions.headline': 'Trois solutions, une seule plateforme',
+    'solutions.subheadline':
+      'Commencez par le processus qui vous coûte le plus. Ajoutez les autres quand vous êtes prêts.',
+    'solutions.orders.title': 'Automatisation des commandes',
+    'solutions.orders.body':
+      'Les commandes clients reçues par courriel, PDF ou EDI sont lues et créées dans votre ERP.',
+    'solutions.orders.point1': 'Aucune ressaisie manuelle',
+    'solutions.orders.point2': 'Prix et quantités vérifiés',
+    'solutions.orders.point3': 'Exceptions signalées à votre équipe',
+    'solutions.deliveries.title': 'Automatisation des livraisons',
+    'solutions.deliveries.body':
+      'Tournées, confirmations et preuves de livraison captées sur le téléphone du chauffeur.',
+    'solutions.deliveries.point1': 'Confirmation en une action',
+    'solutions.deliveries.point2': 'Signature et photos liées à la commande',
+    'solutions.deliveries.point3': 'Facture prête dès la livraison',
+    'solutions.suppliers.title': 'Automatisation des achats et factures fournisseurs',
+    'solutions.suppliers.body':
+      'Les factures fournisseurs sont rapprochées de vos bons de commande et de vos réceptions.',
+    'solutions.suppliers.point1': 'Rapprochement automatique à trois voies',
+    'solutions.suppliers.point2': 'Écarts signalés avant le paiement',
+    'solutions.suppliers.point3': 'Synchronisé avec votre logiciel comptable',
+    'solutions.learnMore': 'En savoir plus',
+    'solutionPages.roiLink': 'Estimer mes gains d’automatisation',
+    'solutionPages.integrationsLink': 'Voir les systèmes compatibles',
+
+    'solutionPages.orders.eyebrow': 'Automatisation des commandes',
+    'solutionPages.orders.headline': 'Automatisation des commandes clients dans votre ERP',
+    'solutionPages.orders.intro':
+      'Les commandes arrivent par courriel, PDF ou EDI. Procol les lit et les crée dans les logiciels de gestion que vous utilisez déjà. Votre équipe ne traite que les exceptions.',
+    'solutionPages.orders.problemTitle': 'Le coût de ressaisir chaque commande',
+    'solutionPages.orders.problemBody':
+      'Chaque commande saisie à la main coûte du temps et crée des erreurs. Les prix dérivent, les quantités glissent et la facturation attend que quelqu’un termine la pile.',
+    'solutionPages.orders.howTitle': 'Comment fonctionne l’automatisation des commandes',
+    'solutionPages.orders.step1.title': 'Capter',
+    'solutionPages.orders.step1.body': 'Courriel, PDF, EDI ou photo : Procol lit la commande dès son arrivée.',
+    'solutionPages.orders.step2.title': 'Vérifier',
+    'solutionPages.orders.step2.body': 'Prix, quantités et données client sont vérifiés contre votre catalogue.',
+    'solutionPages.orders.step3.title': 'Créer',
+    'solutionPages.orders.step3.body': 'La commande est créée dans votre ERP. Les exceptions sont signalées à votre équipe.',
+    'solutionPages.orders.benefitsTitle': 'Ce que vous gagnez',
+    'solutionPages.orders.systemsTitle': 'Fonctionne avec vos systèmes existants',
+    'solutionPages.orders.systemsBody':
+      'Procol écrit dans l’ERP et les outils comptables que vous utilisez déjà. Pas de migration, pas de nouveau logiciel à apprendre pour votre équipe.',
+    'solutionPages.orders.faq.headline': 'Questions sur l’automatisation des commandes',
+    'solutionPages.orders.faq.q1': 'Quels formats de commandes Procol peut-il lire ?',
+    'solutionPages.orders.faq.a1':
+      'Courriels, PDF, EDI, numérisations et photos. Chaque source arrive dans le même flux et est vérifiée de la même façon.',
+    'solutionPages.orders.faq.q2': 'Faut-il changer notre ERP ?',
+    'solutionPages.orders.faq.a2':
+      'Non. Procol crée les commandes dans les systèmes que vous utilisez déjà. Votre équipe continue de travailler où elle travaille déjà.',
+    'solutionPages.orders.faq.q3': 'Que se passe-t-il si quelque chose ne concorde pas ?',
+    'solutionPages.orders.faq.a3':
+      'L’exception est signalée. Votre équipe décide. Tout le reste continue automatiquement.',
+
+    'solutionPages.deliveries.eyebrow': 'Automatisation des livraisons',
+    'solutionPages.deliveries.headline': 'Automatisation des livraisons et preuves de livraison',
+    'solutionPages.deliveries.intro':
+      'Tournées, confirmations et preuves de livraison sont captées sur le téléphone du chauffeur. La facture est prête dès que la marchandise est livrée.',
+    'solutionPages.deliveries.problemTitle': 'Le papier qui revient trop tard',
+    'solutionPages.deliveries.problemBody':
+      'Quand les chauffeurs rentrent avec des bons papier le soir, la facturation attend des jours. La trésorerie reste immobilisée et les livraisons sans facture restent invisibles.',
+    'solutionPages.deliveries.howTitle': 'Comment fonctionne l’automatisation des livraisons',
+    'solutionPages.deliveries.step1.title': 'Confirmer',
+    'solutionPages.deliveries.step1.body': 'Le destinataire confirme sur le téléphone du chauffeur, en une action.',
+    'solutionPages.deliveries.step2.title': 'Enregistrer',
+    'solutionPages.deliveries.step2.body': 'Signature et photos sont liées à la commande immédiatement.',
+    'solutionPages.deliveries.step3.title': 'Facturer',
+    'solutionPages.deliveries.step3.body': 'La preuve est complète. La facture peut partir le jour même.',
+    'solutionPages.deliveries.benefitsTitle': 'Ce que vous gagnez',
+    'solutionPages.deliveries.systemsTitle': 'Fonctionne avec vos systèmes existants',
+    'solutionPages.deliveries.systemsBody':
+      'Confirmations et preuves se synchronisent avec votre TMS, votre ERP et votre logiciel comptable. Le papier reste l’exception.',
+    'solutionPages.deliveries.faq.headline': 'Questions sur l’automatisation des livraisons',
+    'solutionPages.deliveries.faq.q1': 'Les chauffeurs ont-ils besoin d’une tablette ?',
+    'solutionPages.deliveries.faq.a1':
+      'Non. La confirmation se fait sur le téléphone qu’ils ont déjà. Aucun matériel à acheter ni à former.',
+    'solutionPages.deliveries.faq.q2': 'Et si un client veut encore un bon papier ?',
+    'solutionPages.deliveries.faq.a2':
+      'Le papier reste disponible si quelqu’un le demande. La confirmation sur le téléphone reste la règle.',
+    'solutionPages.deliveries.faq.q3': 'Peut-on facturer le jour même ?',
+    'solutionPages.deliveries.faq.a3':
+      'Oui. Dès que la livraison est confirmée et que la preuve est enregistrée, la facture peut partir le jour même.',
+
+    'solutionPages.suppliers.eyebrow': 'Automatisation des factures fournisseurs',
+    'solutionPages.suppliers.headline': 'Automatisation des achats et factures fournisseurs',
+    'solutionPages.suppliers.intro':
+      'Les factures fournisseurs sont rapprochées de vos bons de commande et de vos réceptions. Les écarts sont signalés avant le paiement.',
+    'solutionPages.suppliers.problemTitle': 'Le rapprochement manuel qui retarde les paiements',
+    'solutionPages.suppliers.problemBody':
+      'Quand factures, bons de commande et réceptions vivent à des endroits différents, quelqu’un passe des heures à les faire correspondre. Des erreurs passent et les paiements stagnent.',
+    'solutionPages.suppliers.howTitle': 'Comment fonctionne l’automatisation des factures fournisseurs',
+    'solutionPages.suppliers.step1.title': 'Lire',
+    'solutionPages.suppliers.step1.body': 'Les factures fournisseurs arrivent par courriel ou PDF et sont lues automatiquement.',
+    'solutionPages.suppliers.step2.title': 'Rapprocher',
+    'solutionPages.suppliers.step2.body': 'Rapprochement à trois voies avec les bons de commande et les réceptions.',
+    'solutionPages.suppliers.step3.title': 'Signaler',
+    'solutionPages.suppliers.step3.body': 'Les écarts sont signalés avant le paiement. Les factures propres partent en comptabilité.',
+    'solutionPages.suppliers.benefitsTitle': 'Ce que vous gagnez',
+    'solutionPages.suppliers.systemsTitle': 'Fonctionne avec vos systèmes existants',
+    'solutionPages.suppliers.systemsBody':
+      'Les factures rapprochées se synchronisent avec votre logiciel comptable. Votre équipe AP ne revoit que les exceptions.',
+    'solutionPages.suppliers.faq.headline': 'Questions sur l’automatisation des factures fournisseurs',
+    'solutionPages.suppliers.faq.q1': 'Qu’est-ce que le rapprochement à trois voies ?',
+    'solutionPages.suppliers.faq.a1':
+      'La facture est vérifiée contre le bon de commande et la réception. Les trois doivent concorder avant le paiement.',
+    'solutionPages.suppliers.faq.q2': 'Quels formats de factures sont pris en charge ?',
+    'solutionPages.suppliers.faq.a2':
+      'Courriels et PDF aujourd’hui, avec le même flux d’exceptions que pour les commandes et les livraisons.',
+    'solutionPages.suppliers.faq.q3': 'Est-ce que ça remplace notre logiciel comptable ?',
+    'solutionPages.suppliers.faq.a3':
+      'Non. Procol prépare des factures propres et rapprochées, puis les écrit dans les outils que vous utilisez déjà.',
+
+    // ROI calculator
+    'roi.headline': "Que vous rapporterait l'automatisation ?",
+    'roi.subtext': 'Ajustez les chiffres à vos opérations. Le résultat se met à jour instantanément.',
+    'roi.inputs.documentsPerMonth': 'Documents traités par mois',
+    'roi.inputs.minutesPerDocument': 'Minutes par document',
+    'roi.inputs.hourlyRate': 'Taux horaire chargé',
+    'roi.inputs.automatableShare': 'Part automatisable',
+    'roi.inputs.monthlyCost': 'Coût mensuel Procol',
+    'roi.results.hoursFreed': 'Heures libérées par mois',
+    'roi.results.monthlyValue': 'Valeur de ce temps par mois',
+    'roi.results.annualNet': 'Gain annuel net',
+    'roi.results.annualGross': 'Valeur annuelle brute',
+    'roi.results.manualCost': 'Coût du traitement manuel par mois',
+    'roi.results.costAfter': "Coût après automatisation par mois",
+    'roi.disclaimer':
+      "Estimation à titre indicatif. Le temps libéré n'est pas une économie de trésorerie : c'est une capacité que votre équipe peut réinvestir dans la croissance. Les coûts d'intégration ne sont pas inclus.",
+    'roi.form.success':
+      'Rapport envoyé. Réservez une démo pour valider ces chiffres sur vos processus réels.',
+
+    // Demo offer
+    'demoOffer.headline': 'Et si vous nous confiiez un de vos processus les plus manuels ?',
+    'demoOffer.body':
+      'Envoyez-nous quelques exemples de commandes, de bons de livraison ou de factures. Nous vous montrerons comment Procol les automatiserait dans vos systèmes existants.',
+    'demoOffer.check1': 'Analyse de votre processus réel',
+    'demoOffer.check2': 'Démonstration personnalisée',
+    'demoOffer.check3': 'Estimation des gains de productivité',
+    'demoOffer.check4': 'Aucun engagement',
+    'demoOffer.cta': 'Obtenir ma démonstration personnalisée',
+    'demoOffer.secondaryTitle': 'Pas prêt pour un appel ?',
+    'demoOffer.secondaryBody':
+      "Laissez votre courriel et nous vous enverrons un exemple d'automatisation adapté à votre secteur.",
 
     // Nav
     'nav.solutions': 'Solutions',
@@ -645,6 +1108,8 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.distributors': 'Distributeurs',
     'nav.producers': 'Producteurs',
     'nav.menu': 'Menu',
+    'nav.byNeed': 'Par besoin',
+    'nav.industries': 'Par secteur',
 
     'team.headline': "L'équipe",
     'team.subheadline':
@@ -753,75 +1218,67 @@ const translations: Record<Language, Record<string, string>> = {
     'whyQuebec.p4.title': 'Quelques jours, pas un projet',
     'whyQuebec.p4.body': 'En production en quelques jours. Aucun frais d’installation. Pas de déploiement de plusieurs mois.',
 
-    'cases.headline': 'Des factures retardées à la facturation le jour même',
-    'cases.subtext': 'Quelques situations réelles que nous voyons au quotidien.',
+    'cases.headline': 'Ce que l’automatisation change au quotidien',
+    'cases.subtext':
+      'Des situations réelles que nous voyons chez les distributeurs, transporteurs, manufacturiers et producteurs.',
+    'cases.study1.solution': 'Automatisation des commandes',
+    'cases.study2.solution': 'Automatisation des livraisons',
+    'cases.study3.solution': 'De la commande à la facture',
     'cases.labelSituation': 'Situation',
     'cases.labelComplication': 'Complication',
     'cases.labelResolution': 'Résolution',
     'cases.study1.situation':
-      'Transporteur québécois : 300 livraisons par semaine, chauffeurs qui rentrent avec des bons papier le soir.',
+      'Distributeur alimentaire québécois : commandes et livraisons quotidiennes pour Metro, Loblaw et IGA.',
     'cases.study1.complication':
-      'Le papier revient le soir. La facture attend 3 à 4 jours. La trésorerie reste immobilisée tant que quelqu’un n’a pas ressaisi le bon.',
+      'Les commandes et les bons sont ressaisis dans l’ERP et dans le système EDI. La facture part 3 à 4 jours après la livraison.',
     'cases.study1.resolution':
-      'Le destinataire confirme sur le téléphone du chauffeur. L’expéditeur est facturé le jour même. Le papier seulement si quelqu’un le demande.',
+      'Procol lit les commandes, les crée dans l’ERP et envoie l’EDI 810 dès que la livraison est confirmée. L’équipe ne traite que les exceptions.',
     'cases.study2.situation':
-      'Distributeur alimentaire québécois : livraisons quotidiennes à Metro, Loblaw et IGA.',
+      'Transporteur québécois : 300 livraisons par semaine, chauffeurs qui rentrent avec des bons papier le soir.',
     'cases.study2.complication':
-      'Les bons sont ressaisis dans le système EDI. La facture part 3 à 4 jours après la livraison.',
+      'Le papier revient le soir. La facture attend 3 à 4 jours. La trésorerie reste immobilisée tant que quelqu’un n’a pas ressaisi le bon.',
     'cases.study2.resolution':
-      'Commande, livraison confirmée et EDI 810 le jour même. Une livraison sans facture reste visible.',
+      'Le destinataire confirme sur le téléphone du chauffeur. La preuve est liée à la commande et l’expéditeur est facturé le jour même.',
     'cases.study3.situation':
-      'Producteur qui livre sa marchandise : la facturation commence encore au retour du camion.',
+      'Manufacturier ou producteur qui livre sa marchandise : les commandes arrivent par courriel, PDF ou message.',
     'cases.study3.complication':
-      'La commande a vécu dans un appel ou un message. La facture attend que quelqu’un la reconstruise à partir du papier.',
+      'Chaque commande est ressaisie à la main. La facturation ne commence que lorsque quelqu’un reconstruit la commande à partir du papier.',
     'cases.study3.resolution':
-      'Le client confirme la réception. La marchandise est facturée le jour même. Une livraison sans facture reste visible.',
-    'cases.cta': 'Voir si Procol correspond à votre réalité →',
+      'Les commandes sont créées automatiquement dans le logiciel existant. La facture part dès que la livraison est confirmée.',
+    'cases.cta': 'Voir ce que Procol automatiserait chez vous',
 
     'faq.headline': 'Foire aux questions',
-    'faq.q1': 'Est-ce qu’on a encore besoin de bons papier ?',
+    'faq.q1': 'Faut-il remplacer notre ERP ou notre logiciel comptable ?',
     'faq.a1':
-      'Le papier est l’exception. Le destinataire confirme sur le téléphone du chauffeur, et cette confirmation est exigée avant la facture. Un bon papier n’existe que si quelqu’un le demande encore.',
-    'faq.q2': 'Est-ce que Procol remplace notre comptabilité ?',
+      "Non. Procol travaille dans les logiciels de gestion que vous utilisez déjà : ERP, QuickBooks, Sage, Acomba ou EDI. Si vous n'avez pas de système pour les ventes, Procol peut tenir lui-même les livres de ventes.",
+    'faq.q2': 'À qui s’adresse Procol ?',
     'faq.a2':
-      'Procol peut se brancher à la comptabilité déjà en place, ou tenir lui-même les livres de ventes : factures, comptes clients et taxes perçues. La paie, les fournisseurs et les états financiers restent hors du produit.',
+      'Aux manufacturiers, distributeurs et transporteurs québécois qui traitent un grand volume de commandes, de bons de livraison ou de factures, et qui veulent grandir sans ajouter de personnel administratif.',
     'faq.q3': "En combien de temps est-ce qu'on peut commencer ?",
     'faq.a3':
-      "L'audit de vos documents est prêt en 48 heures. La mise en production se fait en quelques jours, pas un projet de plusieurs mois.",
-    'faq.q4': 'Combien ça coûte ?',
+      'On commence par un seul processus, souvent le plus manuel. La mise en production se fait en quelques semaines, pas un projet de plusieurs mois.',
+    'faq.q4': 'Quels formats Procol peut-il lire ?',
     'faq.a4':
-      'Le cycle couvre la prise de commande et la facturation. À partir de 500 $/mois pour les livraisons et les factures, plus 300 $/mois pour les commandes entrantes (courriel ou WhatsApp). La plupart des clients commencent par un audit gratuit, sans engagement.',
+      'Courriels, PDF, EDI, numérisations et photos. Chaque source arrive dans le même flux et est vérifiée de la même façon.',
     'faq.q5': 'Où sont stockées mes données ?',
     'faq.a5':
-      "Exclusivement au Canada : serveurs AWS à Montréal (ca-central-1). Vos données ne quittent jamais le pays. Conformité Loi 25 native. Accord de confidentialité signable avant de commencer. Entreprise québécoise depuis 1978. On comprend les exigences du marché local.",
-    'faq.q6': 'Est-ce que Procol fonctionne en français ?',
+      'Exclusivement au Canada, sur des serveurs AWS à Montréal. Conformité à la Loi 25. Accord de confidentialité possible avant de commencer.',
+    'faq.q6': 'Procol peut-il envoyer les factures EDI à Metro, Loblaw ou IGA ?',
     'faq.a6':
-      "Oui. Procol a été conçu pour le marché québécois francophone. Les bons annotés par les chauffeurs en français sont lus et compris nativement. Notre équipe de support est francophone. L'interface est disponible en français et en anglais.",
-    'faq.q7':
-      'Les commandes et les bons arrivent par courriel, WhatsApp, scan et photo : est-ce que Procol peut tout gérer en même temps ?',
-    'faq.a7':
-      "Oui. Courriel, WhatsApp, scan ou photo : tout arrive dans le même cycle et est traité de la même façon, jusqu'à la facture.",
-    'faq.q8':
-      'Est-ce que Procol peut recevoir les commandes de mes clients restaurants ?',
-    'faq.a8':
-      "Oui. La prise de commande fait partie du cycle. Vos clients commandent par courriel ou WhatsApp. Procol lit la commande, la vérifie contre votre catalogue et confirme sur le même canal. Votre équipe n'intervient que pour les exceptions.",
-    'faq.q9':
-      'Procol peut-il envoyer les factures EDI directement à Metro ou Loblaw ?',
-    'faq.a9':
-      "Oui. On est certifié via EDI Gateway Montréal, le réseau EDI local avec 7 000+ connexions trading partner incluant Metro, Loblaw et IGA. Le 810 EDI part le jour même de la livraison validée. Vous n'avez plus à le saisir dans Faxinating à la main.",
+      'Oui. Procol est certifié via EDI Gateway Montréal, avec des connexions à Metro, Loblaw, IGA et des milliers d’autres partenaires commerciaux.',
 
     'common.line': 'Ligne',
     'common.total': 'Total',
     'common.days': 'jours',
 
     // Integrations
-    'integrations.headline': 'Branchez-vous à vos livres, ou laissez Procol tenir les livres de ventes.',
+    'integrations.headline': 'Procol travaille dans les logiciels que vous utilisez déjà.',
     'integrations.tagline':
-      'QuickBooks · Sage · Acomba · Faxinating · EDI Gateway · Votre TMS · Votre ERP : des connexions possibles. La facture part quand même le jour de la livraison.',
-    'integrations.cta': 'Voir comment ça fonctionne sur votre cycle →',
-    'integrations.driver': 'Vos systèmes',
-    'integrations.logic': 'Logique Procol',
-    'integrations.erp': 'Facturation et comptabilité',
+      'ERP, logiciel comptable, EDI : Procol lit, vérifie et écrit directement dans vos systèmes. Pas de migration, pas de nouveau logiciel à apprendre pour votre équipe.',
+    'integrations.cta': 'Voir comment ça fonctionne avec vos systèmes',
+    'integrations.driver': 'Courriels, PDF, EDI',
+    'integrations.logic': 'Procol Flow',
+    'integrations.erp': 'Votre ERP et votre comptabilité',
 
     // Manual task reduction
     'manual.headline':
@@ -846,7 +1303,8 @@ const translations: Record<Language, Record<string, string>> = {
 
     // CTAs
     'cta.demo': "Démarrer l'audit gratuit →",
-    'cta.demoShort': 'Audit gratuit →',
+    'cta.bookDemo': 'Réserver une démo',
+    'cta.demoShort': 'Démo',
     'cta.audit': 'Estimer votre impact',
     'cta.contact': "Parler à l'équipe",
     'cta.riskReversal': 'Résultat en 48 heures. Aucun engagement.',
@@ -856,9 +1314,9 @@ const translations: Record<Language, Record<string, string>> = {
     'sticky.cta.primary': 'Calculez vos heures et votre trésorerie',
     'sticky.cta.demo': 'Obtenir un audit gratuit',
     'calculator.trustLine': 'Appel exploratoire de 15 min. Sans engagement.',
-    'footer.ctaTitle': 'Voyez le cycle sur vos propres documents.',
+    'footer.ctaTitle': 'Voyez Procol sur vos propres processus.',
     'footer.ctaLine':
-      "Envoyez-nous 10 documents récents de votre cycle. En 48 heures, on vous dit ce que Procol peut automatiser, sur votre réalité, pas sur un exemple générique. Gratuit.",
+      'Envoyez-nous quelques commandes, bons de livraison ou factures. Nous vous montrons ce que Procol peut automatiser dans vos systèmes existants. Sans engagement.',
 
     // Calculator
     'calculator.headline': 'Combien d’heures et d’argent votre cycle vous coûte-t-il ?',
@@ -973,11 +1431,11 @@ const translations: Record<Language, Record<string, string>> = {
     'whitepaper.bullet2':
       'Comment la facturation le jour même fonctionne, y compris l’EDI pour Metro, Loblaw et IGA',
     'whitepaper.bullet3': 'La facturation le jour même, sur votre propre cycle, sans projet de plusieurs mois',
-    'whitepaper.cta': 'Recevoir mon audit gratuit →',
+    'whitepaper.cta': "M'envoyer un exemple",
     'whitepaper.emailLabel': 'Votre adresse courriel',
-    'whitepaper.emailHint': 'Entrez votre courriel pour recevoir votre rapport',
+    'whitepaper.emailHint': 'Un seul courriel, avec un exemple tiré de votre secteur',
     'whitepaper.emailPlaceholder': 'votre@courriel.com',
-    'whitepaper.trust': 'Nous ne vous enverrons que ce rapport',
+    'whitepaper.trust': 'Aucun pourriel. Désabonnement en un clic.',
     'whitepaper.pill': 'Obtenir un audit gratuit',
 
     // Thank-you page
@@ -1061,45 +1519,53 @@ const translations: Record<Language, Record<string, string>> = {
   },
 };
 
-const LANGUAGE_STORAGE_KEY = 'procol-lang';
-
-function getStoredLanguage(): Language {
-  try {
-    const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    if (stored === 'en' || stored === 'fr') return stored;
-  } catch {
-    // ignore
-  }
-  return 'fr';
-}
-
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguageState] = useState<Language>(() => getStoredLanguage());
+type LanguageProviderProps = {
+  children: ReactNode;
+  language: Language;
+  onLanguageChange?: (lang: Language) => void;
+};
+
+export const LanguageProvider = ({
+  children,
+  language,
+  onLanguageChange,
+}: LanguageProviderProps) => {
+  const location = useLocation();
 
   useEffect(() => {
-    syncDocumentMeta(language);
-  }, [language]);
+    const route =
+      getRouteByPath(location.pathname) ??
+      ({
+        path: location.pathname || '/',
+        lang: language,
+        alternatePath: language === 'fr' ? '/en' : '/',
+        pageKey: 'notFound' as const,
+        metaKey: 'home',
+        indexable: false,
+      });
+    syncClientDocumentMeta(route, PAGE_META);
+  }, [language, location.pathname]);
 
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    try {
-      localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
-    } catch {
-      // ignore
-    }
-  };
-
-  const t = (key: string): string => {
-    return translations[language][key] ?? key;
-  };
+  const value = useMemo<LanguageContextType>(
+    () => ({
+      language,
+      setLanguage: (lang) => onLanguageChange?.(lang),
+      t: (key: string) => translations[language][key] ?? key,
+    }),
+    [language, onLanguageChange]
+  );
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
-      {children}
-    </LanguageContext.Provider>
+    <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
   );
+};
+
+export const LanguageFromRoute = ({ children }: { children: ReactNode }) => {
+  const location = useLocation();
+  const language = getLanguageFromPath(location.pathname);
+  return <LanguageProvider language={language}>{children}</LanguageProvider>;
 };
 
 export const useLanguage = () => {
@@ -1109,3 +1575,6 @@ export const useLanguage = () => {
   }
   return context;
 };
+
+export const translate = (language: Language, key: string): string =>
+  translations[language][key] ?? key;

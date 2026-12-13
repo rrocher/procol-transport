@@ -1,8 +1,10 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Header } from "@/components/Header";
 import { FooterSection } from "@/components/sections/FooterSection";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { getHomePath } from "@/lib/constants";
+import { openDemoCta } from "@/lib/demoCta";
 import { ArrowRight } from "lucide-react";
 
 type SegmentId = "carriers" | "distributors" | "producers";
@@ -11,8 +13,9 @@ const flowKeys = ["flow1", "flow2", "flow3", "flow4"] as const;
 const statKeys = ["stat1", "stat2", "stat3"] as const;
 
 export const SegmentLayout = ({ segment }: { segment: SegmentId }) => {
-  const { t } = useLanguage();
-  const navigate = useNavigate();
+  const { t, language } = useLanguage();
+  const bookDemo = () => openDemoCta({ location: "segment" });
+  const homePath = getHomePath(language);
   const key = (suffix: string) => t(`${segment}.${suffix}`);
 
   const stats = statKeys.map((suffix) => ({
@@ -34,9 +37,9 @@ export const SegmentLayout = ({ segment }: { segment: SegmentId }) => {
             <Button
               size="lg"
               className="bg-primary hover:bg-primary/90"
-              onClick={() => navigate("/#whitepaper")}
+              onClick={bookDemo}
             >
-              {key("cta")}
+              {t("demoOffer.cta")}
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </div>
@@ -86,13 +89,13 @@ export const SegmentLayout = ({ segment }: { segment: SegmentId }) => {
             <Button
               size="lg"
               className="bg-primary hover:bg-primary/90"
-              onClick={() => navigate("/#whitepaper")}
+              onClick={bookDemo}
             >
-              {key("cta")}
+              {t("demoOffer.cta")}
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
             <Button size="lg" variant="outline" asChild>
-              <Link to="/">{t("thankYou.back")}</Link>
+              <Link to={homePath}>{t("thankYou.back")}</Link>
             </Button>
           </div>
         </div>

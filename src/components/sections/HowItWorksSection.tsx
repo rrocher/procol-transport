@@ -1,3 +1,4 @@
+import { DeliveryFlowExample } from "@/components/diagrams/DeliveryFlowExample";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -7,7 +8,6 @@ const steps = [
   { titleKey: "howItWorks.step2.title", bodyKey: "howItWorks.step2.body" },
   { titleKey: "howItWorks.step3.title", bodyKey: "howItWorks.step3.body" },
   { titleKey: "howItWorks.step4.title", bodyKey: "howItWorks.step4.body" },
-  { titleKey: "howItWorks.step5.title", bodyKey: "howItWorks.step5.body" },
 ] as const;
 
 export const HowItWorksSection = () => {
@@ -29,7 +29,7 @@ export const HowItWorksSection = () => {
           <p className="mt-4 text-lg text-muted-foreground">{t("howItWorks.time")}</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
           {steps.map(({ titleKey, bodyKey }, index) => (
             <motion.div
               key={titleKey}
@@ -55,6 +55,8 @@ export const HowItWorksSection = () => {
             </motion.div>
           ))}
         </div>
+
+        <DeliveryFlowExample />
       </div>
     </section>
   );

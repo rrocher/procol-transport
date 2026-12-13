@@ -1,229 +1,150 @@
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
-import {
-  getCarriersPath,
-  getFoodDistributorsPath,
-  getProducersPath,
-} from "@/lib/constants";
-import { motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { openDemoCta } from "@/lib/demoCta";
+import { motion, useReducedMotion } from "framer-motion";
 
-const proofKeys = ["hero.stat1", "hero.stat2", "hero.stat3", "hero.stat4"] as const;
+const HERO_VIDEO_SRC = "/videos/hero-background.mp4";
+
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 const scrollTo = (id: string) => {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 };
 
-const FlowStep = ({ time, status }: { time: string; status: string }) => (
-  <p className="text-sm font-semibold">
-    <span className="tabular-nums text-primary">{time}</span>
-    <span className="text-primary/40"> · </span>
-    <span className="text-foreground">{status}</span>
-  </p>
-);
-
-const FlowArrow = () => (
-  <div className="flex justify-center py-0.5 text-primary" aria-hidden>
-    <ChevronDown className="h-5 w-5" strokeWidth={2.5} />
-  </div>
-);
-
-const OrderCard = ({ time, status, detail }: { time: string; status: string; detail: string }) => (
-  <div className="w-full rounded-xl border border-primary/25 bg-primary/5 px-4 py-3 shadow-sm">
-    <FlowStep time={time} status={status} />
-    <p className="mt-2 text-sm text-muted-foreground">{detail}</p>
-  </div>
-);
-
-const DeliveryCard = ({
-  time,
-  status,
-  detail,
-  company,
-}: {
-  time: string;
-  status: string;
-  detail: string;
-  company: string;
-}) => (
-  <div className="w-full rounded-[1.6rem] border-[6px] border-foreground bg-card px-4 pb-5 pt-2 shadow-md">
-    <div className="mx-auto mb-3 h-4 w-16 rounded-full bg-foreground" aria-hidden />
-    <div
-      className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground"
-      aria-hidden
-    >
-      ✓
-    </div>
-    <p className="mt-3 text-center text-sm font-semibold">
-      <span className="tabular-nums text-primary">{time}</span>
-      <span className="text-primary/40"> · </span>
-      <span className="text-foreground">{status}</span>
-    </p>
-    <p className="mt-1 text-center text-sm text-muted-foreground">{detail}</p>
-    <p className="mt-1 text-center text-xs text-muted-foreground">{company}</p>
-  </div>
-);
-
-const ProofCard = ({
-  time,
-  status,
-  detail,
-  name,
-}: {
-  time: string;
-  status: string;
-  detail: string;
-  name: string;
-}) => (
-  <div className="w-full rounded-xl border border-primary/25 bg-primary/5 px-4 py-3 shadow-sm">
-    <FlowStep time={time} status={status} />
-    <svg viewBox="0 0 280 72" className="mt-1 h-10 w-full text-primary" aria-hidden>
-      <path
-        d="M8 46 C 28 44, 36 18, 52 28 C 64 36, 58 52, 78 40 C 96 28, 88 16, 110 34 C 124 46, 132 22, 150 30 C 168 38, 160 58, 186 36 C 204 20, 214 48, 236 32 C 250 22, 258 40, 272 28"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-    <p className="sr-only">{name}</p>
-    <p className="text-sm text-muted-foreground">{detail}</p>
-  </div>
-);
-
-const InvoiceCard = ({
-  time,
-  status,
-  amount,
-  detail,
-}: {
-  time: string;
-  status: string;
-  amount: string;
-  detail: string;
-}) => (
-  <div className="w-full rounded-xl border-2 border-primary bg-primary/5 px-4 py-3 shadow-sm">
-    <FlowStep time={time} status={status} />
-    <p className="mt-2 font-display text-2xl font-semibold leading-none text-primary">{amount}</p>
-    <p className="mt-2 text-sm text-muted-foreground">{detail}</p>
-  </div>
-);
-
 export const HeroSection = () => {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const [reduceMotion, setReduceMotion] = useState(false);
 
-  const segments = [
-    { to: getFoodDistributorsPath(language), label: t("hero.seg.distributors") },
-    { to: getProducersPath(language), label: t("hero.seg.producers") },
-    { to: getCarriersPath(language), label: t("hero.seg.carriers") },
-  ];
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduceMotion(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (reduceMotion) {
+      video.pause();
+      return;
+    }
+    void video.play().catch(() => {
+      // Autoplay can be blocked; muted + playsInline usually succeeds.
+    });
+  }, [reduceMotion]);
+
+  const reveal = prefersReducedMotion
+    ? { hidden: { opacity: 1 }, visible: { opacity: 1 } }
+    : {
+        hidden: { opacity: 0, y: 16 },
+        visible: (i: number) => ({
+          opacity: 1,
+          y: 0,
+          transition: { delay: 0.08 * i, duration: 0.5, ease: EASE_OUT },
+        }),
+      };
 
   return (
-    <section id="home" className="section-full bg-background pt-8 pb-16 relative overflow-hidden">
+    <section
+      id="home"
+      className="section-full relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden bg-zinc-900 py-16 md:py-20"
+    >
+      {!reduceMotion && (
+        <video
+          ref={videoRef}
+          className="absolute inset-0 h-full w-full object-cover"
+          src={HERO_VIDEO_SRC}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden
+          tabIndex={-1}
+        />
+      )}
       <div
-        className="absolute inset-0 bg-[linear-gradient(to_bottom_right,var(--background),hsl(var(--primary)/0.03))] pointer-events-none"
+        className="pointer-events-none absolute inset-0 bg-zinc-950/50"
         aria-hidden
       />
-      <div className="section-full-inner relative z-10">
-        <div className="grid items-stretch gap-10 lg:grid-cols-2 lg:gap-16">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+      <div
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgb(9_9_11/0.4),transparent_45%,rgb(9_9_11/0.65))]"
+        aria-hidden
+      />
+
+      <div className="section-full-inner relative z-10 w-full">
+        <motion.div
+          className="mx-auto max-w-4xl text-center"
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.p
+            custom={0}
+            variants={reveal}
+            className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-teal-300"
           >
-            <p className="mb-3 inline-flex rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-sm font-semibold text-primary">
-              {t("hero.taglineLead")}
-            </p>
-            <h1
-              id="hero-heading"
-              className="font-display text-4xl lg:text-[2.6rem] font-bold text-foreground leading-[1.08] mb-3 text-balance"
+            {t("hero.eyebrow")}
+          </motion.p>
+          <h1
+            id="hero-heading"
+            className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.1] text-balance drop-shadow-sm"
+          >
+            <motion.span custom={1} variants={reveal} className="block">
+              {t("hero.line1")}
+            </motion.span>
+            <motion.span
+              custom={2}
+              variants={reveal}
+              className="mt-1 block text-teal-300 md:mt-2"
             >
-              {t("hero.headline")}
-            </h1>
-            <p className="text-base md:text-lg text-muted-foreground mb-2 leading-snug text-pretty">
-              {t("hero.subheadline")}
-            </p>
-            <p className="text-base md:text-lg text-muted-foreground mb-2 leading-snug text-pretty">
-              {t("hero.audience")}
-            </p>
-            <p className="text-base font-medium text-foreground mb-4 leading-snug">
-              {t("hero.contrast")}
-            </p>
-
-            <p className="mb-4 text-sm leading-relaxed text-foreground">
-              {proofKeys.map((key, index) => (
-                <span key={key}>
-                  {index > 0 ? " · " : ""}
-                  <span aria-hidden>✓ </span>
-                  {t(key)}
-                </span>
-              ))}
-            </p>
-
-            <p className="mb-5 text-sm text-muted-foreground">
-              {t("hero.youAre")}{" "}
-              {segments.map((segment, index) => (
-                <span key={segment.to}>
-                  {index > 0 ? " · " : ""}
-                  <Link to={segment.to} className="font-medium text-primary underline underline-offset-4">
-                    {segment.label}
-                  </Link>
-                </span>
-              ))}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <Button
-                size="lg"
-                onClick={() => scrollTo("whitepaper")}
-                className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
-              >
-                {t("cta.demo")}
-              </Button>
-              <Button size="lg" variant="outline" onClick={() => scrollTo("how-it-works")}>
-                {t("hero.cta.secondary")}
-              </Button>
-            </div>
-            <p className="mt-2 text-sm text-muted-foreground">{t("hero.cta.note")}</p>
-            <p className="mt-4 text-sm text-muted-foreground">{t("hero.trust")}</p>
-          </motion.div>
+              {t("hero.line2")}
+            </motion.span>
+            <motion.span custom={3} variants={reveal} className="mt-1 block md:mt-2">
+              {t("hero.line3")}
+            </motion.span>
+          </h1>
+          <motion.p
+            custom={4}
+            variants={reveal}
+            className="mx-auto mt-6 max-w-2xl text-base md:text-lg text-white/85 leading-snug text-pretty"
+          >
+            {t("hero.subheadline")}
+          </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mx-auto flex h-full w-full max-w-sm flex-col justify-between"
+            custom={5}
+            variants={reveal}
+            className="mt-8 flex flex-wrap items-center justify-center gap-3"
           >
-            <OrderCard
-              time={t("hero.flow1.time")}
-              status={t("hero.flow1.status")}
-              detail={t("hero.flow1.detail")}
-            />
-            <FlowArrow />
-            <DeliveryCard
-              time={t("hero.flow2.time")}
-              status={t("hero.flow2.status")}
-              detail={t("hero.flow2.detail")}
-              company={t("hero.flow.company")}
-            />
-            <FlowArrow />
-            <ProofCard
-              time={t("hero.flow3.time")}
-              status={t("hero.flow3.status")}
-              detail={t("hero.flow3.detail")}
-              name={t("hero.flow.signed")}
-            />
-            <FlowArrow />
-            <InvoiceCard
-              time={t("hero.flow4.time")}
-              status={t("hero.flow4.status")}
-              amount={t("hero.flow.amount")}
-              detail={t("hero.flow4.detail")}
-            />
+            <Button
+              size="lg"
+              onClick={() => scrollTo("calculator")}
+              className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
+            >
+              {t("hero.cta.primary")}
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="border-white/40 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
+              onClick={() => openDemoCta({ location: "hero" })}
+            >
+              {t("hero.cta.secondary")}
+            </Button>
           </motion.div>
-        </div>
+          <motion.p
+            custom={6}
+            variants={reveal}
+            className="mt-4 text-sm text-white/65"
+          >
+            {t("hero.cta.erpNote")}
+          </motion.p>
+        </motion.div>
       </div>
     </section>
   );

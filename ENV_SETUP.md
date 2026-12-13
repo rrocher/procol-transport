@@ -2,6 +2,25 @@
 
 This guide explains how to configure environment variables for the Procol landing page.
 
+## VITE_HUBSPOT_PORTAL_ID
+
+Loads the HubSpot Conversations (chat) widget on every page.
+
+1. In HubSpot: **Settings → Tracking & Analytics → Tracking code** (or **Inbox → Chatflows**).
+2. Copy your **Portal ID** (numeric, e.g. `45901234`).
+3. Enable a live chat / chatflow targeting your website domain.
+4. Add to `.env` and `.env.production`:
+   ```env
+   VITE_HUBSPOT_PORTAL_ID=149723635
+   VITE_HUBSPOT_SCRIPT_HOST=js-eu1.hs-scripts.com
+   ```
+   Use `js.hs-scripts.com` (default) for US portals, or `js-eu1.hs-scripts.com` for EU.
+5. Restart the dev server (or rebuild for production).
+
+If the portal ID is empty, the chat script is not loaded.
+
+---
+
 ## VITE_CALENDAR_URL
 
 The `VITE_CALENDAR_URL` environment variable is used to configure the calendar link for the "Réserver une démo" (Book a Demo) buttons throughout the site.

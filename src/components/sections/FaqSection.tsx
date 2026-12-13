@@ -7,13 +7,23 @@ import {
 import { useLanguage } from "@/contexts/LanguageContext";
 import { motion } from "framer-motion";
 
-const FAQ_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
+type FaqSectionProps = {
+  id?: string;
+  prefix?: string;
+  ids?: number[];
+  headlineKey?: string;
+};
 
-export const FaqSection = () => {
+export const FaqSection = ({
+  id = "faq",
+  prefix = "faq",
+  ids = [1, 2, 3, 4, 5, 6],
+  headlineKey = "faq.headline",
+}: FaqSectionProps) => {
   const { t } = useLanguage();
 
   return (
-    <section id="faq" className="section-full py-16 md:py-20 bg-background">
+    <section id={id} className="section-full py-16 md:py-20 bg-background">
       <div className="section-full-inner">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -22,9 +32,7 @@ export const FaqSection = () => {
           viewport={{ once: true }}
           className="section-heading"
         >
-          <h2 className="section-title">
-            {t("faq.headline")}
-          </h2>
+          <h2 className="section-title">{t(headlineKey)}</h2>
         </motion.div>
 
         <motion.div
@@ -34,13 +42,13 @@ export const FaqSection = () => {
           viewport={{ once: true }}
         >
           <Accordion type="single" collapsible className="mx-auto w-full max-w-5xl">
-            {FAQ_IDS.map((n) => (
+            {ids.map((n) => (
               <AccordionItem key={n} value={`item-${n}`}>
                 <AccordionTrigger className="text-left text-xl text-foreground hover:no-underline py-5">
-                  {t(`faq.q${n}`)}
+                  {t(`${prefix}.q${n}`)}
                 </AccordionTrigger>
                 <AccordionContent className="text-base text-muted-foreground leading-relaxed">
-                  {t(`faq.a${n}`)}
+                  {t(`${prefix}.a${n}`)}
                 </AccordionContent>
               </AccordionItem>
             ))}

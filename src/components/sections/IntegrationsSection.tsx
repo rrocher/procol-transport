@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { motion } from "framer-motion";
-import { ArrowRight, Cpu, Database, Truck } from "lucide-react";
+import { ArrowRight, Cpu, Database, Inbox } from "lucide-react";
 
 const logos = [
   { name: "QuickBooks", subtitle: "" },
@@ -42,7 +42,7 @@ export const IntegrationsSection = () => {
         >
           <div className="flex flex-col items-center">
             <div className="w-20 h-20 rounded-lg bg-muted flex items-center justify-center">
-              <Truck className="w-10 h-10 text-muted-foreground" />
+              <Inbox className="w-10 h-10 text-muted-foreground" />
             </div>
             <span className="mt-2 text-base font-medium text-foreground">
               {t("integrations.driver")}

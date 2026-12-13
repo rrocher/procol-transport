@@ -5,6 +5,8 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
@@ -18,31 +20,41 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import {
   getAboutPath,
   getCarriersPath,
+  getDeliveriesPath,
   getFoodDistributorsPath,
+  getHomePath,
+  getOrdersPath,
   getProducersPath,
+  getSuppliersPath,
 } from "@/lib/constants";
+import { openDemoCta } from "@/lib/demoCta";
+import { getRouteByPath } from "@/lib/routes";
 import { ChevronDown, Menu } from "lucide-react";
 
 const scrollTo = (id: string) => {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 };
 
-const leadLinks = [{ hash: "how-it-works", key: "nav.dirtydata" }] as const;
-const tailLinks = [
-  { hash: "integrations", key: "nav.integrations" },
-  { hash: "calculator", key: "nav.calculator" },
-] as const;
-
 const linkClass =
   "inline-flex h-full items-center whitespace-nowrap leading-none text-foreground underline-offset-4 hover:text-primary hover:underline transition-colors";
 
+const mobileLinkClass =
+  "py-2 text-foreground underline-offset-4 hover:text-primary hover:underline transition-colors";
+
 export const Header = () => {
-  const { t, language, setLanguage } = useLanguage();
+  const { t, language } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
-  const isHome = location.pathname === "/";
+  const homePath = getHomePath(language);
+  const isHome = location.pathname === "/" || location.pathname === "/en";
   const aboutPath = getAboutPath(language);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const solutionLinks = [
+    { to: getOrdersPath(language), key: "solutions.orders.title" },
+    { to: getDeliveriesPath(language), key: "solutions.deliveries.title" },
+    { to: getSuppliersPath(language), key: "solutions.suppliers.title" },
+  ];
 
   const segments = [
     { to: getFoodDistributorsPath(language), label: t("nav.distributors") },
@@ -50,28 +62,25 @@ export const Header = () => {
     { to: getCarriersPath(language), label: t("nav.carriers") },
   ];
 
-  const handleSectionClick = (e: React.MouseEvent, id: string) => {
+  const handleIntegrationsClick = (e: React.MouseEvent) => {
     if (isHome) {
       e.preventDefault();
-      scrollTo(id);
+      scrollTo("integrations");
     }
     setMobileOpen(false);
   };
 
-  const openAudit = () => {
-    if (isHome) {
-      scrollTo("whitepaper");
-      return;
-    }
-    navigate("/#whitepaper");
+  const bookDemo = () => {
     setMobileOpen(false);
+    openDemoCta({ location: "header" });
   };
 
-  const sectionLink = (hash: string, key: "nav.dirtydata" | "nav.integrations" | "nav.calculator") => (
-    <Link key={hash} to={`/#${hash}`} className={linkClass} onClick={(e) => handleSectionClick(e, hash)}>
-      {t(key)}
-    </Link>
-  );
+  const switchLanguage = () => {
+    const route = getRouteByPath(location.pathname);
+    const nextPath = route?.alternatePath ?? (language === "fr" ? "/en" : "/");
+    navigate(`${nextPath}${location.hash}`);
+    setMobileOpen(false);
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background">
@@ -81,7 +90,7 @@ export const Header = () => {
             <Button
               variant="ghost"
               size="icon"
-              className="xl:hidden shrink-0 rounded-md"
+              className="xl:hidden shrink-0 self-center rounded-md"
               aria-label={t("nav.menu")}
             >
               <Menu className="h-6 w-6" />
@@ -92,44 +101,40 @@ export const Header = () => {
               <SheetTitle className="text-left">{t("nav.menu")}</SheetTitle>
             </SheetHeader>
             <nav className="flex flex-col gap-1 mt-6 text-base font-medium text-foreground">
-              {leadLinks.map(({ hash, key }) => (
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                {t("nav.solutions")}
+              </p>
+              {solutionLinks.map(({ to, key }) => (
                 <Link
-                  key={hash}
-                  to={`/#${hash}`}
-                  className="py-2 text-foreground underline-offset-4 hover:text-primary hover:underline transition-colors"
-                  onClick={(e) => handleSectionClick(e, hash)}
+                  key={to}
+                  to={to}
+                  className={`${mobileLinkClass} pl-3`}
+                  onClick={() => setMobileOpen(false)}
                 >
                   {t(key)}
                 </Link>
               ))}
-              <p className="pt-3 text-xs font-semibold uppercase tracking-wide text-foreground">
-                {t("nav.solutions")}
+              <p className="pt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                {t("nav.industries")}
               </p>
               {segments.map((segment) => (
                 <Link
                   key={segment.to}
                   to={segment.to}
-                  className="py-2 pl-3 text-foreground underline-offset-4 hover:text-primary hover:underline transition-colors"
+                  className={`${mobileLinkClass} pl-3`}
                   onClick={() => setMobileOpen(false)}
                 >
                   {segment.label}
                 </Link>
               ))}
-              {tailLinks.map(({ hash, key }) => (
-                <Link
-                  key={hash}
-                  to={`/#${hash}`}
-                  className="py-2 text-foreground underline-offset-4 hover:text-primary hover:underline transition-colors"
-                  onClick={(e) => handleSectionClick(e, hash)}
-                >
-                  {t(key)}
-                </Link>
-              ))}
               <Link
-                to={aboutPath}
-                className="py-2 text-foreground underline-offset-4 hover:text-primary hover:underline transition-colors"
-                onClick={() => setMobileOpen(false)}
+                to={`${homePath}#integrations`}
+                className={`${mobileLinkClass} pt-4`}
+                onClick={handleIntegrationsClick}
               >
+                {t("nav.integrations")}
+              </Link>
+              <Link to={aboutPath} className={mobileLinkClass} onClick={() => setMobileOpen(false)}>
                 {t("nav.about")}
               </Link>
             </nav>
@@ -137,18 +142,15 @@ export const Header = () => {
               <Button
                 size="sm"
                 className="w-full justify-center bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
-                onClick={openAudit}
+                onClick={bookDemo}
               >
-                {t("cta.demo")}
+                {t("cta.bookDemo")}
               </Button>
               <Button
                 variant="outline"
                 size="sm"
                 className="w-full justify-center"
-                onClick={() => {
-                  setLanguage(language === "en" ? "fr" : "en");
-                  setMobileOpen(false);
-                }}
+                onClick={switchLanguage}
               >
                 {t("lang.switch")}
               </Button>
@@ -156,18 +158,25 @@ export const Header = () => {
           </SheetContent>
         </Sheet>
 
-        <Link to="/" className="flex items-center self-center shrink-0">
-          <img src="/logoprocol-home.png" alt="Procol" className="h-9 w-auto" />
+        <Link to={homePath} className="flex items-center self-center shrink-0">
+          <img src="/logoprocol-home.png" alt="Procol" className="h-11 w-auto" />
         </Link>
 
-        <nav className="hidden items-stretch gap-6 text-sm font-medium leading-none text-foreground xl:flex">
-          {leadLinks.map(({ hash, key }) => sectionLink(hash, key))}
+        <nav className="hidden items-stretch gap-7 text-sm font-medium leading-none text-foreground xl:flex">
           <DropdownMenu>
             <DropdownMenuTrigger className={`${linkClass} gap-1 outline-none`}>
               {t("nav.solutions")}
               <ChevronDown className="h-4 w-4" aria-hidden />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
+            <DropdownMenuContent align="start" className="min-w-64">
+              <DropdownMenuLabel>{t("nav.byNeed")}</DropdownMenuLabel>
+              {solutionLinks.map(({ to, key }) => (
+                <DropdownMenuItem key={to} asChild>
+                  <Link to={to}>{t(key)}</Link>
+                </DropdownMenuItem>
+              ))}
+              <DropdownMenuSeparator />
+              <DropdownMenuLabel>{t("nav.industries")}</DropdownMenuLabel>
               {segments.map((segment) => (
                 <DropdownMenuItem key={segment.to} asChild>
                   <Link to={segment.to}>{segment.label}</Link>
@@ -175,8 +184,14 @@ export const Header = () => {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
-          {tailLinks.map(({ hash, key }) => sectionLink(hash, key))}
-          <Link to={aboutPath} className={linkClass} onClick={() => setMobileOpen(false)}>
+          <Link
+            to={`${homePath}#integrations`}
+            className={linkClass}
+            onClick={handleIntegrationsClick}
+          >
+            {t("nav.integrations")}
+          </Link>
+          <Link to={aboutPath} className={linkClass}>
             {t("nav.about")}
           </Link>
         </nav>
@@ -185,16 +200,16 @@ export const Header = () => {
           <Button
             size="sm"
             className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-3 sm:px-4"
-            onClick={openAudit}
+            onClick={bookDemo}
           >
             <span className="sm:hidden">{t("cta.demoShort")}</span>
-            <span className="hidden sm:inline">{t("cta.demo")}</span>
+            <span className="hidden sm:inline">{t("cta.bookDemo")}</span>
           </Button>
           <Button
             variant="outline"
             size="sm"
             className="font-semibold border-border bg-card"
-            onClick={() => setLanguage(language === "en" ? "fr" : "en")}
+            onClick={switchLanguage}
           >
             {t("lang.switch")}
           </Button>

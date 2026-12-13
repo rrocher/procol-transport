@@ -17,6 +17,15 @@ export const getFoodDistributorsPath = (language: string) =>
 export const getProducersPath = (language: string) =>
   language === "fr" ? "/producteurs" : "/producers";
 
+export {
+  getDeliveriesPath,
+  getHomePath,
+  getOrdersPath,
+  getPrivacyPath,
+  getSuppliersPath,
+  getTermsPath,
+} from "@/lib/routes";
+
 // Lead magnet: CRM form action URL (ConvertKit, Mailchimp, etc.)
 export const LEADMAGNET_FORM_ACTION =
   import.meta.env.VITE_LEADMAGNET_FORM_ACTION ||
@@ -51,7 +60,7 @@ export function getMailchimpHoneypotName(formAction: string): string | null {
 }
 
 export const getThankYouPath = (lang: string) =>
-  `/thank-you?lang=${lang}`;
+  lang === "fr" ? "/merci" : "/thank-you";
 
 export const WHITEPAPER_PDF_EN = "/whitepapers/procol-transport-en.pdf";
 export const WHITEPAPER_PDF_FR = "/whitepapers/procol-transport-fr.pdf";

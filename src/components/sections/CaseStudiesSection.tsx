@@ -40,6 +40,9 @@ export const CaseStudiesSection = () => {
               viewport={{ once: true }}
               className="rounded-xl border border-border bg-card p-6 flex flex-col shadow-sm"
             >
+              <p className="mb-4 self-start rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                {t(`cases.study${n}.solution`)}
+              </p>
               <div className="space-y-4 flex-1 text-base text-muted-foreground leading-relaxed">
                 <p>{t(`cases.study${n}.situation`)}</p>
                 <p>{t(`cases.study${n}.complication`)}</p>
